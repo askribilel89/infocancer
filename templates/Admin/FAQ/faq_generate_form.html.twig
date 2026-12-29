@@ -1,0 +1,170 @@
+{# templates/Admin/FAQ/faq_generate_form.html.twig #}
+{% extends '@EasyAdmin/page/content.html.twig' %}
+
+{% block content_title %}Générer des FAQ
+{% endblock %}
+
+{# On charge Tom Select (CSS Bootstrap 5) sans dépendre des assets EasyAdmin #}
+{% block head_stylesheets %}
+	{{ parent() }}
+	<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/tom-select/dist/css/tom-select.bootstrap5.min.css">
+{% endblock %}
+
+{% block head_javascript %}
+	{{ parent() }}
+	<script src="https://cdn.jsdelivr.net/npm/tom-select/dist/js/tom-select.complete.min.js" defer></script>
+{% endblock %}
+
+{% block main %}
+	<style>
+		.panel-title {
+            font-weight: 500; 
+			display: block;
+		}
+        .panel-title-information{
+            font-style: italic;
+            color: gray;
+            display: block;
+        }
+		.generate-files-btn {
+			margin-top: 10px;
+		}
+		.generate-faq {
+			margin-top: 50px;
+		}
+
+        #loader {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 10px;
+            margin-top: 30px;
+        }
+
+        #message {
+            margin-top: 30px;
+        }
+	</style>
+
+	<div class="content-panel">
+		<div class="generate-files">
+			<span class="panel-title">Générer les fichiers de données</span>
+			<span class="panel-title-information">À utiliser uniquement si mise à jour du contenu des pages du site</span>
+			<div class="generate-files-btn">
+				<a href="{{ path('generate_files') }}" class="btn btn-secondary">Générer les fichiers de données</a>
+			</div>
+		</div>
+
+		<div class="generate-faq">
+			{# tu mettras method="post" si besoin #}
+			<form id="faq-form" action="{{ path('app_openai_generate_faq') }}" method="POST">
+                <input type="hidden" name="_token" value="{{ csrf_token('faq_ajax') }}"/>
+				
+				<div class="form-group field-select">
+					<label for="cancer-type" class="form-control-label">Sélectionner un type de cancer</label>
+					<div class="form-widget">
+						<select id="cancer-type" name="cancer-type[]" class="form-select js-ea-tags" multiple data-placeholder="Sélectionner un ou plusieurs types">
+							{% for item in cancersTypes %}
+								<option value="{{ item.id }}" data-parent="{{ item.parent }}">{{ item.title }}</option>
+							{% endfor %}
+						</select>
+					</div>
+				</div>
+
+				<div class="form-group field-select">
+					<label for="additional-information" class="form-control-label">Sélectionner les informations supplémentaires</label>
+					<div class="form-widget">
+						<select id="additional-information" name="additional-information[]" class="form-select js-ea-tags" multiple data-placeholder="Sélectionner les informations supplémentaires">
+							{% for item in additionalInformation %}
+								<option value="{{ item.id }}" data-parent="{{ item.parent }}">{{ item.title }}</option>
+							{% endfor %}
+						</select>
+					</div>
+				</div>
+
+				<div class="form-group-submit">
+					<button type="submit" id="btn-submit" class="btn btn-primary">Générer la page FAQ</button>
+				</div>
+			</form>
+
+            <!-- Loader -->
+            <div id="loader" style="display:none;">
+                <div class="spinner-border text-primary" role="status">
+                    <span class="visually-hidden">Chargement...</span>
+                </div>
+                <span>Génération en cours...</span>
+            </div>
+
+            <!-- Message -->
+            <div id="message"></div>
+		</div>
+	</div>
+{% endblock %}
+
+{% block body_javascript %}
+	{{ parent() }}
+	<script>
+		// Init Tom Select une fois que le script CDN est chargé
+        window.addEventListener('load', function () {
+            if (typeof TomSelect === 'undefined') {
+                console.error('TomSelect non chargé — vérifie le <script> CDN dans head_javascript');
+                return;
+            }
+
+            document.querySelectorAll('.js-ea-tags').forEach(function (el) {
+                if (el.tomselect) 
+                return;
+
+                new TomSelect(el, {
+                    plugins: ['remove_button'],
+                    create: false,
+                    persist: false,
+                    allowEmptyOption: true,
+                    placeholder: el.getAttribute('data-placeholder') || 'Sélectionner…',
+                    hideSelected: true,
+                    closeAfterSelect: false,
+                    maxOptions: 10000,
+                });
+            });
+
+            // Generate FAQ AJAX
+            $('#faq-form').on('submit', function (e) {
+                e.preventDefault();
+
+                $('#loader').show();
+                $('#message').empty();
+
+                const cancers   = $('#cancer-type').val() || [];
+                const additionalInformation = $('#additional-information').val() || [];
+                const token     = $('input[name="_token"]').val();
+
+                if (cancers.length > 0 || additionalInformation.length > 0) {
+                    $.ajax({
+                        url: $(this).attr('action'),
+                        method: 'POST',
+                        contentType: 'application/json',
+                        dataType: 'json',
+                        data: JSON.stringify({
+                            _token: token,
+                            cancers: cancers,
+                            additionalInformation: additionalInformation
+                        })
+                    })
+                    .done(function (res) {
+                        $('#loader').hide();
+                        $('#cancer-type')[0].tomselect.clear();
+                        $('#additional-information')[0].tomselect.clear();
+                        $('#message').html('<div class="alert alert-success">✅ FAQ générée avec succès !</div>');
+                    })
+                    .fail(function (xhr) {
+                        $('#loader').hide();
+                        $('#message').html('<div class="alert alert-danger">❌ Erreur lors de la génération de la FAQ.</div>');
+                    });
+                } else {
+                    $('#loader').hide();
+                    $('#message').html('<div class="alert alert-danger">❌ Il faut séléctionner au moins un type de cancer ou une information supplémentaire !</div>');
+                }
+            });
+        });
+	</script>
+{% endblock %}

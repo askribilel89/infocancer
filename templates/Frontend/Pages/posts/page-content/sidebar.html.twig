@@ -1,0 +1,34 @@
+{% if scientificPage.sidebar is not empty %}
+	<div class="content-menu-single">
+		<ul class="list-menu-page">
+			{% for itemOne in scientificPage.sidebar %}
+				<li class="item-menu-page open-menu{% if itemOne.slug == scientificPage.canonicalUrl %} active{% endif %}" {% if itemOne.has_children %} tabindex="0" {% endif %}>
+
+					{% if itemOne.has_children %}
+						<span class="link-item-menu-page text-upp raleway-semibold font-size-12 black">{{ itemOne.label }}</span>
+						<ul class="sub-menu-page" style="{% if itemOne.slug in scientificPage.canonicalUrl %} display:block {% endif %} ">
+							{% for itemTwo in itemOne.children %}
+								<li class="item-sub-menu-page{% if itemTwo.slug == scientificPage.canonicalUrl %} active{% endif %}" >
+									{% if itemTwo.has_children %}
+										<span class="link-item-sub-menu-page raleway-semibold font-size-12 black">{{ itemTwo.label }}</span>
+										<ul class="sub-menu-page-5" style="{% if itemTwo.slug in scientificPage.canonicalUrl %} display:block {% endif %}">
+											{% for ithemThree in itemTwo.children %}
+												<li class="item-sub-menu-page-5{% if ithemThree.slug == scientificPage.canonicalUrl %} active{% endif %}" >
+													<a href="{{ siteUrl ~ ithemThree.slug }}.html/" class="link-item-sub-menu-page-5 raleway-semibold font-size-12 black text-upp">{{ ithemThree.label }}</a>
+												</li>
+											{% endfor %}
+										</ul>
+									{% else %}
+										<a href="{{ siteUrl ~ itemTwo.slug }}.html/" class="link-item-sub-menu-page raleway-semibold font-size-12 black">{{ itemTwo.label }}</a>
+									{% endif %}
+								</li>
+							{% endfor %}
+						</ul>
+					{% else %}
+						<a href="{{ siteUrl ~ itemOne.slug }}.html/" class="link-item-menu-page text-upp raleway-semibold font-size-12 black">{{ itemOne.label }}</a>
+					{% endif %}
+				</li>
+			{% endfor %}
+		</ul>
+	</div>
+{% endif %}

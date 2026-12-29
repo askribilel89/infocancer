@@ -1,0 +1,31 @@
+//Padding
+$padding-sizes: 0; // Padding top left bottom right
+$py-sizes: 0, 10, 15, 20; // Padding top and bottom
+$px-sizes: 0, 10, 15, 20; // Padding left and right
+$pb-sizes: 15, 25, 30; // Padding bottom
+$pt-sizes: 18, 36; // Padding top
+$pl-sizes: 20; // Padding left
+$pr-sizes: 20; // Padding right
+
+//Margin
+$margin-sizes: 0; // Margin top left bottom right
+$my-sizes: 0; // Margin top and bottom
+$mx-sizes: 0; // Margin left and right
+$mb-sizes: 0; // Margin bottom
+$mt-sizes: 10, 15, 25, 35; // Margin top
+$ml-sizes: 10, 15, 20; // Margin left
+$mr-sizes: 0; // Margin right
+
+// Max-width
+$max-w-sizes: 30, 37, 50, 155, 167, 175, 290, 355, 490, 547, 580, 905, 1155;
+
+// Font-size
+$font-size: 11, 12, 13, 14, 15, 16, 18, 20, 22, 24, 26, 30, 56, 57;
+
+// line-height
+$line-height: 100, 120, 130, 150;
+// Grid Column
+$cols-sizes: 2, 3;
+
+// Grid Gap
+$gap-sizes: 10, 35, 40, 55, 85, 96, 110;

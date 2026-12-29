@@ -1,0 +1,80 @@
+$white: #fff;
+$orange: #d96c39;
+$merino: #f7f0e8;
+$blue: #66b8dc;
+$black: #344545;
+$pinky: #fad3d6;
+$grey-light: #dadada;
+$grey: #cccccc;
+
+.transparent {
+    color: transparent;
+}
+
+.bg-transparent {
+    background-color: transparent;
+}
+
+.grey {
+    color: $grey;
+}
+
+.bg-grey {
+    background-color: $grey;
+}
+
+.grey-light {
+    color: $grey-light ;
+}
+
+.bg-grey-light {
+    background-color: $grey-light;
+}
+
+.white {
+    color: #fff;
+}
+
+.bg-white {
+    background-color: #fff;
+}
+
+.orange {
+    color: #d96c39;
+}
+
+.bg-orange {
+    background-color: #d96c39;
+}
+
+.merino {
+    color: #f7f0e8;
+}
+
+.bg-merino {
+    background-color: #f7f0e8;
+}
+
+.blue {
+    color: #66b8dc;
+}
+
+.bg-blue {
+    background-color: #66b8dc;
+}
+
+.black {
+    color: #344545;
+}
+
+.bg-black {
+    background-color: #344545;
+}
+
+.pinky {
+    color: #fad3d6;
+}
+
+.bg-pinky {
+    background-color: #fad3d6;
+}

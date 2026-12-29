@@ -1,0 +1,8 @@
+<section class="editor last-section">
+	<div class="content-editor">
+		<h2 class="title">RÉVISION</h2>
+		<p class="date-revision">
+			{{ (scientificPage.updateAt ?? scientificPage.createdAt)|format_date(pattern='d MMMM yyyy', locale='fr') }}
+		</p>
+	</div>
+</section>

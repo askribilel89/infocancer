@@ -1,0 +1,33 @@
+{% set lastPosts = global_service.getLastPosts() %}
+
+<section class="bloc-columns">
+	<div class="center-content">
+		<h2 class="title stix-medium font-size-30 orange text-center">Dernières mises à jour</h2>
+		<div class="columns-list-items flex">
+			{% for key, infosLastpost in lastPosts['infosLastposts'] %}
+				{% set classLastPost = 'bg-orange-medium' %}
+				{% if key == 1 %}
+					{% set classLastPost = 'bg-orange-low' %}
+				{% elseif key == 2 %}
+					{% set classLastPost = 'bg-orange' %}
+				{% endif %}
+
+				<a href="{{ siteUrl ~ infosLastpost.slug }}.html/" class="item bg-merino">
+					<div class="title-item {{ classLastPost }}  text-center">
+						<span class="text raleway-semibold font-size-13 white text-upp">{{ infosLastpost.parentLibelle }}</span>
+					</div>
+					<div class="content-item">
+						<span class="text-content-item block stix-semibold font-size-20 black">{{ infosLastpost.libelle }}</span>
+						<div class="editor">
+							<p>{{ infosLastpost.text|raw }}...</p>
+							<p></p>
+						</div>
+						<span class="link-see-more black">
+							<span class="see-more stix-bold font-size-17">[lire la suite]</span>
+						</span>
+					</div>
+				</a>
+			{% endfor %}
+		</div>
+	</div>
+</section>

@@ -1,0 +1,75 @@
+.second-popup-sub-menu {
+    display: none;
+}
+
+@media (max-width:1023px) {
+    .second-popup-sub-menu {
+        display: block;
+        position: absolute;
+        // min-height: 120vh !important;
+        width: auto;
+        background-color: $white;
+        left: 0;
+        bottom: 0;
+        top: 0;
+        right: 30px;
+        // padding: 0 15px;
+        -webkit-box-shadow: 26px 6px 24px -24px rgba(0, 0, 0, 0.3);
+        -moz-box-shadow: 26px 6px 24px -24px rgba(0, 0, 0, 0.3);
+        box-shadow: 26px 6px 24px -24px rgba(0, 0, 0, 0.3);
+        transform: translateX(-110%);
+        transition: all 0.5s;
+
+        .title-popup {
+            display: block;
+            margin-top: 25px;
+            margin-left: 0;
+            cursor: pointer;
+
+            &::before {
+                width: 5px;
+                height: 10px;
+                content: '';
+                background-image: url('../inc/img/arrow-right.svg');
+                background-position: center;
+                background-repeat: no-repeat;
+                background-size: cover;
+                transform: rotate(180deg);
+                color: $orange;
+                display: inline-flex;
+                margin-right: 15px;
+                @include transitions;
+            }
+        }
+
+        .menu-popup {
+            padding-top: 35px;
+
+            .items-menu-popup {
+
+                .item-popup:first-child {
+                    border-top: none;
+                }
+
+                .item-popup:last-child {
+                    border-bottom: none;
+                }
+
+                .item-popup {
+                    padding: 15px 0;
+                    border-top: 1px solid $grey-light;
+                    border-bottom: 1px solid $grey-light;
+
+                    .title-menu-popup {
+                        letter-spacing: 2px;
+                    }
+                }
+            }
+        }
+
+        &.active {
+            transform: translateX(0);
+            transition: all 0.5s;
+        }
+    }
+}

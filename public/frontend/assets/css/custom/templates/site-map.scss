@@ -1,0 +1,320 @@
+.site-map {
+    padding: 30px 0;
+
+    .title-page {
+        width: calc(100% - (370px + 115px));
+        margin-left: auto;
+    }
+
+    .body-site-map {
+        margin-top: 60px;
+
+        .content-single-left {
+            width: 100%;
+            max-width: 370px;
+
+            .content-menu-single {
+
+
+                .list-menu-page {
+                    width: 100%;
+                    max-width: 335px;
+
+                    .item-list-menu-page {
+                        border-bottom: 1px solid $grey-light;
+
+                        &:last-child {
+                            border-bottom: none;
+                        }
+
+                        .item-menu-page {
+                            cursor: pointer;
+                            letter-spacing: 1.6px;
+                            padding: 10px 20px;
+                            @include transitions;
+
+                            &:hover {
+                                color: $orange;
+                                @include transitions;
+                            }
+
+                            &.active {
+                                background-color: $blue;
+                                color: white;
+                            }
+                        }
+
+
+                    }
+                }
+            }
+        }
+
+        .content-single-right {
+            width: calc(100% - (370px + 115px));
+            padding-top: 11px;
+
+            .content-menu {
+                width: 100%;
+                max-width: 715px;
+
+                .list-content-menu {
+                    display: none;
+
+                    .item-list-content-menu {
+                        margin-top: 15px;
+
+                        &:first-child {
+                            margin-top: 0;
+                        }
+
+                        .link-item-menu {
+                            cursor: pointer;
+
+                            &:hover {
+                                color: $orange;
+                                @include transitions;
+                            }
+                        }
+
+                        .sub-menu {
+                            margin-top: 5px;
+                            margin-left: 30px;
+                            max-width: 530px;
+
+                            .item-sub-menu {
+                                padding: 5px 10px;
+                                border-bottom: 1px solid $grey;
+
+                                .link-item-sub-menu {
+                                    padding-left: 15px;
+                                    @include transitions;
+
+                                    &:hover {
+                                        color: $orange;
+                                        @include transitions;
+                                    }
+                                }
+
+                                &:last-child {
+                                    border-bottom: none;
+                                }
+
+                                // order 4
+                                .sub-menu-order-4 {
+                                    margin-top: 5px;
+                                    margin-left: 30px;
+
+                                    .item-sub-menu-order-4 {
+                                        padding: 5px 10px;
+                                        border-bottom: 1px solid $grey;
+
+                                        .link-item-sub-menu-order-4 {
+                                            padding-left: 15px;
+                                            @include transitions;
+
+                                            &:hover {
+                                                color: $orange;
+                                                @include transitions;
+                                            }
+                                        }
+
+                                        &:last-child {
+                                            border-bottom: none;
+                                        }
+
+                                        // order 5
+                                        .sub-menu-order-5 {
+                                            margin-top: 5px;
+                                            margin-left: 30px;
+
+                                            .item-sub-menu-order-5 {
+                                                padding: 5px 10px;
+                                                border-bottom: 1px solid $grey;
+
+                                                .link-item-sub-menu-order-5 {
+                                                    padding-left: 15px;
+                                                    @include transitions;
+
+                                                    &:hover {
+                                                        color: $orange;
+                                                        @include transitions;
+                                                    }
+                                                }
+
+                                                &:last-child {
+                                                    border-bottom: none;
+                                                }
+
+                                                // order 6
+                                                .sub-menu-order-6 {
+                                                    margin-top: 5px;
+                                                    margin-left: 30px;
+
+                                                    .item-sub-menu-order-6 {
+                                                        padding: 5px 10px;
+                                                        border-bottom: 1px solid $grey;
+
+                                                        .link-item-sub-menu-order-6 {
+                                                            padding-left: 15px;
+                                                            @include transitions;
+
+                                                            &:hover {
+                                                                color: $orange;
+                                                                @include transitions;
+                                                            }
+                                                        }
+
+                                                        &:last-child {
+                                                            border-bottom: none;
+                                                        }
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+
+                    &.active {
+                        display: block;
+                    }
+                }
+            }
+        }
+    }
+}
+
+@media (max-width:1023px) {
+    .site-map {
+        padding: 30px 0;
+
+        .title-page {
+            width: calc(100% - (250px));
+            margin-left: auto;
+        }
+
+        .body-site-map {
+            margin-top: 30px;
+
+            .content-single-left {
+                margin-top: 30px;
+                width: 100%;
+                max-width: 200px;
+
+                .content-menu-single {
+                    .list-menu-page {
+                        width: 100%;
+                        max-width: 100%;
+
+                        .item-menu-page {
+                            border-bottom: 1px solid $grey-light;
+                        }
+                    }
+                }
+            }
+
+            .content-single-right {
+                width: calc(100% - (250px));
+
+                .content-menu {
+                    .list-content-menu {
+
+                        .item-list-content-menu {
+                            margin-top: 15px;
+
+                            .sub-menu {
+                                margin-top: 10px;
+                                margin-left: 30px;
+
+                                .item-sub-menu {
+                                    padding: 5px 10px;
+                                    border-bottom: 1px solid $grey;
+
+                                    .link-item-sub-menu-site-map {
+                                        padding-left: 0;
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+@media (max-width:767px) {
+    .site-map {
+        padding: 30px 0;
+
+        .title-page {
+            width: 100%;
+            text-align: center;
+        }
+
+        .body-site-map {
+            margin-top: 30px;
+            display: block;
+
+            .content-single-left {
+                margin-top: 20px;
+                width: 100%;
+                max-width: 100%;
+                overflow: auto;
+
+                .content-menu-single {
+                    .list-menu-page {
+                        width: 100%;
+                        max-width: 100%;
+                        display: flex;
+                        justify-content: space-between;
+
+                        // flex-wrap: wrap;
+                        .item-list-menu-page {
+                            border-bottom: none;
+
+                            .item-menu-page {
+                                font-size: 17px;
+                                margin-left: 0;
+                                padding: 5px 20px;
+
+                                white-space: nowrap;
+                            }
+                        }
+                    }
+                }
+            }
+
+            .content-single-right {
+                width: 100%;
+                margin-top: 20px;
+
+                .content-menu {
+                    width: 100%;
+                    max-width: 715px;
+
+                    .list-content-menu {
+
+
+                        .item-list-content-menu {
+                            margin-top: 15px;
+
+                            .link-item-menu {
+                                font-size: 14px;
+                            }
+
+                            .sub-menu {
+                                margin-top: 10px;
+                                margin-left: 30px;
+                                max-width: 530px;
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

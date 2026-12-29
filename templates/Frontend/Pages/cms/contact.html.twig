@@ -1,0 +1,135 @@
+{% extends 'Frontend/_layouts.html.twig' %}
+
+{% block title %}{% if page.metaTitle is not null %}{{ page.metaTitle|raw }}{% endif %}{% endblock %}
+{% block canonical %}{{ siteUrl }}/cms/contact{% endblock %}
+{% block description %}{% if page.metaDescription is not null %}{{ page.metaDescription|raw }}{% endif %}{% endblock %}
+{% block OgTitle %}{% if page.metaTitle is not null %}{{ page.metaTitle|raw }}{% endif %}{% endblock %}
+{% block OgDescription %}{% if page.metaDescription is not null %}{{ page.metaDescription|raw }}{% endif %}{% endblock %}
+{% block imageSeo %}{% if page.pathImage %}{{ page.pathImage }}{% else %}{{siteUrl}}uploads/images/img/LOCALISATIONS/IMAGE-HOME-INFOCANCER.png{% endif %}{% endblock %}
+
+{% block content %}
+
+{% if app.user %}
+	{% include 'Frontend/generale/__button_edit_page.html.twig' %}
+{% endif %}
+
+	<section class="contact">
+		<div class="breadcrumb">
+			<div class="center-content">
+				<ul class="items-breadcrumb flex" itemscope itemtype="https://schema.org/BreadcrumbList">
+					<li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
+						<a href="{{ path('cms_page', {url: 'contact'}) }}" itemprop="item" class="item">
+							<span class="title-item raleway-medium font-size-16 black" itemprop="name">{{page.libelle}}</span>
+						</a>
+						<meta itemprop="position" content="0">
+					</li>
+				</ul>
+			</div>
+		</div>
+		<div class="center-content">
+			<div class="editor">
+				{% for content in page.contents %}
+					<h1>{{content.title}}</h1>
+					&nbsp;
+					{{content.text|raw}}
+				{% endfor %}
+			</div>
+			<div id="form">
+				{{ form_start(form, { 'attr' : {'class': 'form-contact' ,'id' : 'form-contact', 'action' : path('send_message') }}) }}
+				{# <form class="form-contact" action=""> #}
+					<div class="item select select-filter">
+						<label for="contact_type" class="subject">Vous êtes*</label>
+						{{ form_widget(form.type, { 'attr' : {'class' : 'select-filter', 'id' : 'select-filter'}}
+						)}}
+					</div>
+					<div class="item select show-element">
+						<label for="contact_Localisation" class="location">Localisation concernée*
+						</label>
+						{{ form_widget(form.Localisation, { 'attr' : {'class' : 'select-Localisation', 'id' : 'select-Localisation'}}
+						)}}
+					</div>
+				{# </div> #}
+				<div class="item show-element">
+					<label for="contact_centerName" class="name-center">{{ form_label(form.centerName) }}</label>
+					{{ form_widget(form.centerName, { 'attr' : {'class': 'input-name-center'}}) }}
+				</div>
+				<div class="item">
+					<label for="contact_nom" class="first-name">Nom</label>
+					{{ form_widget(form.nom, {'attr' : {'class': 'input-first-name'}}) }}
+				</div>
+				<div class="item">
+					<label for="contact_prenom" class="last-name">Prénom</label>
+					{{ form_widget(form.prenom,{ 'attr' : {'class': 'input-last-name'}}) }}
+				</div>
+				<div class="item">
+					<label for="contact_email" class="label-email">E-mail*</label>
+					{{ form_widget(form.email , {'attr' : {'class': 'input-email', 'required': 'true'}}) }}
+				</div>
+
+				<div class="item">
+					<label for="contact_adresse" class="adress">Adresse</label>
+					{{ form_widget(form.adresse, {'attr' : {'class': 'input-adress'}}) }}
+				</div>
+				<div class="item">
+					<label for="contact_codePostal" class="code-post">Code postal</label>
+					{{ form_widget(form.codePostal , {'attr' : {'class': 'input-code-post', 'pattern':'[0-9]*'}}) }}
+				</div>
+				<!--  -->
+				<div class="item">
+					<label for="contact_ville" class="label-ville">Ville</label>
+					{{ form_widget(form.ville , {'attr' : {'class': 'input-ville'}}) }}
+				</div>
+				<div class="item">
+					<label for="contact_pays" class="label-pays">Pays</label>
+					{{ form_widget(form.pays , {'attr' : {'class': 'input-pays'}}) }}
+				</div>
+				<div class="item">
+					<label for="contact_telephone" class="label-tel">Téléphone</label>
+					{{ form_widget(form.telephone , {'attr' : {'class': 'input-tel', 'pattern':'[0-9]*'}}) }}
+				</div>
+				<div class="item item-msg hidden-element">
+					<label for="contact_message" class="msg">Votre message*</label>
+					{{ form_widget(form.message, {'attr' : {'class': 'input-msg' ,'cols' : 30 , 'rows' : 5, 'required': 'true'}}
+					) }}
+				</div>
+				<!-- show element -->
+
+				<div class="item show-element">
+					<label for="contact_questions" class="quiz">Vos questions*</label>
+					{{ form_widget(form.questions, {'attr' : {'class': 'input-quiz' ,'cols' : 30 , 'rows' : 5}}
+					) }}
+				</div>
+				<div class="item show-element">
+					<label for="contact_propositions" class="propositions">Vos propositions</label>
+					{{ form_widget(form.propositions, {'attr' : {'class': 'input-propositions' ,'cols' : 30 , 'rows' : 5}}
+					) }}
+				</div>
+				<div class="item-checkbox show-element">
+				<input id="personal-id" class="personal-id" type="checkbox" name="personal-id">
+			{# 		{{ form_widget(form.newsletter, {'attr' : {'class': 'input-checkbox'}}
+					) }}
+					<label for="contact_newsletter" class="label-checkbox">{{configPageContact['sentenceChecked']}}</label> #}
+				</div>
+				<div class="msg-input">
+					<span class="message-text message-error">Veuillez renseigner les champs obligatoires !</span>
+				</div>
+				<div class="alert-message">
+					<span class="message-text"></span>
+					{#  <span class="message-text message-error">message failed !!!</span> #}
+				</div>
+				<div class="item-infos">
+					<span class="text-item-infos">
+
+						{{configPageContact['sentenceFormContact']}}
+					</span>
+				</div>
+				<!-- end show element -->
+				<div class="item button-submit">
+					<input type="button" class="btn-submit send-contact btn-contact-tag-GA4" value="envoyer">
+				</div>
+
+				{{ form_end(form) }}
+			</div>
+		</div>
+	</section>
+{% endblock %}

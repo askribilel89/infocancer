@@ -1,0 +1,14 @@
+<div class="content-single-right">
+  {% if contenuCmsPage is not empty %}
+    <div class="editor">
+      <div class="content-editor">
+      <h1>{{ contenuCmsPage.libelle }}</h1>
+      {% for content in contenuCmsPage.contents %}
+        <h2>{{ content.title }}</h2>
+        {{ content.text|raw }}
+        &nbsp;
+      {% endfor %}
+    </div>
+    </div>
+  {% endif %}
+</div>

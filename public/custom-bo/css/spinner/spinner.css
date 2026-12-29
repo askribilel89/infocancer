@@ -1,0 +1,31 @@
+.spinner {
+    /*     display: grid;
+    grid-template-columns: repeat(3, 20px);
+    grid-template-rows: repeat(3, 20px);
+    grid-gap: 5px;
+    justify-items: center;
+    align-items: center; */
+    grid-gap: 5px;
+    justify-items: center;
+    align-items: center;
+    display: flex;
+    justify-content: center;
+}
+
+.square {
+    width: 20px;
+    height: 20px;
+    border-radius: 3px;
+    box-shadow: 3px -3px 8px 4px rgb(102 184 220);
+    animation: scaleInOut 1s infinite;
+}
+
+@keyframes scaleInOut {
+    0%,
+    100% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(0.7);
+    }
+}

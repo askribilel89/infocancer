@@ -1,0 +1,53 @@
+{% extends 'Admin/Auth/_layout_login.html.twig' %}
+    {% block body %}
+         <div class="animate form login_form" >
+             <section class="login_content">
+               <form method="post" action="{{ path('security.login') }}">
+                 <h1>Connexion</h1>
+                 {% for message in app.flashes('erreur') %}
+                  <div class="alert alert-danger">{{ message }}.</div>
+                 {% endfor %}
+                 {% set dangerMessages = app.flashes('danger') %}
+                 {% for message in dangerMessages %}
+                  <div class="alert alert-danger">{{ message }}</div>
+                 {% endfor %}
+                 {% if error and dangerMessages is empty %}
+                  <div class="alert alert-danger">Identifiant ou mot de passe erroné(s).</div>
+                 {% endif %}
+                 <div>
+                   <input type="email" name="_username" class="form-control" required placeholder="Email ou Identifiant"  />
+                 </div>
+                 <div>
+                   <input type="password" name="_password" required class="form-control" placeholder="Mot de passe"  />
+                 </div>
+                 <div>
+                   <button type="submit" class="btn btn-default submit">Connexion</button>
+                   <a class="reset_pass" data-toggle="modal" href="#myModal">Mot de passe oublié ?</a>
+                 </div>
+                 <div class="clearfix"></div>
+               </form>
+             </section>
+           </div>
+           <div aria-hidden="true" aria-labelledby="myModalLabel" role="dialog" tabindex="-1" id="myModal" class="modal fade">
+               <div class="modal-dialog">
+                 <div class="modal-content">
+                  {{ form_start(requestForm, {'attr' : { 'class': 'form-request-password','method': 'post' , 'action' : path('app_forgot_password_request')}}) }}
+                     <div class="modal-header">
+                         <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+                         <h4 class="modal-title">Mot de passe oublié ?</h4>
+                     </div>
+                     <div class="modal-body">
+                         <div class="rep"></div>
+                         <div class="content_email">
+                           <p>Veuillez saisir votre adresse email. Un lien permettant de créer un nouveau mot de passe vous sera envoyé par e-mail.</p>
+                           {{ form_row(requestForm.email, {'attr' : { 'class' : 'form-control placeholder-no-fix', 'autocomplete': 'off' , 'placeholder': 'Email', 'id': "email" }}) }}                         </div>
+                     </div>
+                     <div class="modal-footer">
+                         <button data-dismiss="modal" class="btn btn-default" type="button">Annuler</button>
+                         <button class="btn btn-theme" id="mdp_oublie" rel="" type="submit">Valider</button>
+                     </div>
+                 </div>
+                 {{ form_end(requestForm) }}
+               </div>
+           </div>
+    {% endblock %}

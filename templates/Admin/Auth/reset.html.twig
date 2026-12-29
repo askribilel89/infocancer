@@ -1,0 +1,29 @@
+{% extends 'Admin/Auth/_layout_login.html.twig' %}
+
+{% block body %}
+  <div class="animate form login_form">
+    <section class="login_content">
+        <div class="errorpwd">
+
+        </div>
+{#         <div class="alert alert-danger error-check"></div>
+ #}
+      {{ form_start(resetForm,  {'attr': {'class': 'form-restPawd' , 'action': path('app_reset_password') , 'method':"POST" }})}}
+      
+      <h2>Choisissez un nouveau mot de passe</h2>
+      <div class="">
+        {{ form_row(resetForm.plainPassword, {'attr': {'class': 'form-control' , 'placeholder' : 'Nouveau mot de passe' , 'minlength': 6 }}) }}
+      </div>
+      <div class="">
+        <button type="submit" class="btn btn-default  btn-restPwd submit">Valider</button>
+      </div>
+      <div class="clearfix"></div>
+
+      {{ form_end(resetForm) }}
+
+   
+
+
+    </section>
+  </div>
+{% endblock %}

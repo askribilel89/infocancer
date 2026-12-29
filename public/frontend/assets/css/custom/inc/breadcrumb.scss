@@ -1,0 +1,128 @@
+.breadcrumb {
+    border-top: 1px solid $grey;
+    border-bottom: 1px solid $grey;
+
+    .items-breadcrumb {
+        max-width: 1376px;
+        width: 100%;
+        margin: 0 auto;
+        padding: 0 25px;
+        align-items: center;
+        flex-wrap: wrap;
+        column-gap: 10px;
+
+        .item {
+            display: flex;
+            padding: 10px 0;
+            cursor: default;
+
+            .title-item {
+                line-height: 1.2;
+                @include transitions;
+            }
+
+            &.active {
+                background-color: $blue;
+                padding-left: 5px;
+                padding-right: 5px;
+
+                .title-item {
+                    color: $white;
+                }
+            }
+
+            &:focus-visible,
+            &:focus-within:focus-visible {
+                outline: 2px solid $orange !important;
+            }
+
+        }
+
+        .after {
+            color: #344545;
+            font-size: 16px;
+            display: flex;
+            align-items: center;
+            &:last-child {
+                display: none;
+            }
+        }
+    }
+
+    &.fixed {
+        position: fixed;
+        width: 100%;
+        z-index: 2;
+        background-color: white;
+        top: 39px;
+    }
+}
+
+@media (max-width: 1090px) {
+    .breadcrumb {
+        .items-breadcrumb {
+            .item {
+                .title-item {
+                    font-size: 13px;
+                }
+            }
+        }
+    }
+}
+
+@media (min-width: 1000px) {
+    .breadcrumb .items-breadcrumb a.item {
+        cursor: pointer;
+
+        &:not(.active):hover {
+            .title-item {
+                color: $orange;
+                @include transitions;
+            }
+        }
+    }
+}
+
+@media (max-width: 1023px) {
+    .breadcrumb {
+        .items-breadcrumb {
+            flex-wrap: wrap;
+            padding: 0 15px;
+
+            .item {
+                padding-top: 5px;
+                padding-bottom: 5px;
+
+                .title-item {}
+
+                &::after {
+                    width: 7px;
+                    margin-left: 5px;
+                    margin-right: 5px;
+                }
+
+                &:last-child {
+                    background-color: transparent;
+
+                    .title-item {
+                        color: $blue;
+                    }
+                }
+
+                &.active {
+                    background-color: $blue !important;
+                    padding-left: 5px;
+                    padding-right: 5px;
+
+                    .title-item {
+                        color: $white !important;
+                    }
+                }
+            }
+        }
+
+        // &.fixed {
+        //     top: 45px;
+        // }
+    }
+}

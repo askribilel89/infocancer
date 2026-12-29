@@ -1,0 +1,73 @@
+.hero-home {
+    .content-hero-home {
+        position: relative;
+
+        .content-left {
+            min-height: 450px;
+
+            .text-hero-home {
+                position: relative;
+                z-index: 1;
+                max-width: 975px;
+                width: 100%;
+
+                .title {
+                    line-height: 1.2;
+                }
+            }
+
+            .last-date {
+                span {
+                    letter-spacing: 1.2px;
+                }
+            }
+        }
+
+        .content-right {
+            position: absolute;
+            top: 0;
+            right: 0;
+            bottom: 0;
+            max-width: 370px;
+            width: 100%;
+        }
+    }
+}
+
+@media (max-width: 767px) {
+    .hero-home {
+        .content-hero-home {
+            .content-left {
+                display: block;
+                padding-top: 20px;
+                min-height: 255px;
+
+                .text-hero-home {
+                    max-width: 223px;
+
+                    .title {
+                        font-size: 22px;
+                    }
+                }
+
+                .last-date {
+                    margin-top: 30px;
+
+                    .text {
+                        font-family: $Raleway-Medium;
+                    }
+
+                    .date {
+                        font-family: $STIX-Medium;
+                        display: block;
+                    }
+                }
+            }
+
+            .content-right {
+                top: 25%;
+                max-width: 170px;
+            }
+        }
+    }
+}

@@ -1,0 +1,9 @@
+<div class="summary-button-container active " >
+	<span class="show-summary-button" tabindex="0" data-article-id="{{ scientificPage.id }}" data-summary-url="{{ path('article_summary', {id: scientificPage.id}) }}">Résumer la page</span>
+</div>
+<div class="summary-content-container">
+	<div class="header-summary">
+		<h2 class="title-summary">Résumé</h2>
+	</div>
+	<div class="content">{{ scientificPage.summary|raw }}</div>
+</div>

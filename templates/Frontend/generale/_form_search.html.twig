@@ -1,0 +1,18 @@
+{% set classFormDiv = 'search flex content-space-between py-10' %}
+{% if positionForm == 'footer' %}
+	{% set classFormDiv = 'search search-mobile bg-orange flex content-space-between px-20 py-10' %}
+{% endif %}
+
+<div class="{{classFormDiv}}">
+	<div class="loop-search flex content-space-between items-center" tabindex="0">
+		<span class=" triangle"></span>
+		<span class="loop"></span>
+	</div>
+	{{ form_start(form, { 'attr' : {'class': 'form-search flex', 'autocomplete': 'off' , 'action': path('search', {'page': 1}) }}
+	) }}
+	<label for="search_query" aria-label="Recherche"></label>
+	{{ form_widget(form.query, {'attr' : {'class': 'input-text-search bg-blue raleway-medium' }}
+	) }}
+	<input class="submit-search raleway-bold bg-transparent text-upp" type="submit" value="ok">
+	{{ form_end(form) }}
+</div>

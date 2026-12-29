@@ -1,0 +1,25 @@
+{# {{ dump(scientificPage.breadcrumb) }} #}
+{% if scientificPage.breadcrumb is not empty %}
+	<div class="breadcrumb">
+		<ul class="items-breadcrumb flex" itemscope itemtype="https://schema.org/BreadcrumbList">
+			<li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
+				<a itemprop="item" href="{{siteUrl}}/" class="item">
+					<span itemprop="name" class="title-item raleway-medium font-size-16 black">Accueil</span>
+				</a>
+				<meta itemprop="position" content="0">
+			</li>
+			<span class="after{% if scientificPage.breadcrumb|length == 1 %} two-pages{% endif %}">></span>
+			{% for scientificPage_item in scientificPage.breadcrumb %}
+				<li itemprop="itemListElement" data-id="{{scientificPage_item.id}}" itemscope itemtype="https://schema.org/ListItem">
+					<a itemprop="item" href="{{siteUrl ~ scientificPage_item.url}}.html/" class="item{% if loop.last %} active{% endif %}">
+						<span itemprop="name" class="title-item raleway-medium font-size-16 black">{{scientificPage_item.label}}</span>
+					</a>
+					<meta itemprop="position" content="{{scientificPage_item.level}}">
+				</li>
+				{% if loop.revindex != 2 %}
+					<span class="after">></span>
+				{% endif %}
+			{% endfor %}
+		</ul>
+	</div>
+{% endif %}

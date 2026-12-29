@@ -1,0 +1,28 @@
+.cky-consent-container,
+.cky-consent-container .cky-consent-bar,
+.cky-modal.cky-modal-open,
+.cky-preference-center {
+    border-radius: 0 !important;
+}
+
+.cky-notice .cky-title,
+.cky-preference-header .cky-preference-title,
+.cky-accordion-header .cky-accordion-btn,
+.cky-cookie-des-table li div:first-child{
+    font-family: $Raleway-Bold !important;
+}
+
+.cky-notice-des p,
+.cky-modal.cky-modal-open{
+    font-family: $Raleway-Medium;
+}
+
+.cky-notice-btn-wrapper .cky-btn,
+.cky-accordion-header .cky-always-active,
+.cky-prefrence-btn-wrapper .cky-btn{
+    font-family: $Raleway-SemiBold;
+}
+
+.cky-preference-content-wrapper .cky-show-desc-btn{
+    color: #d96c39 !important;
+}

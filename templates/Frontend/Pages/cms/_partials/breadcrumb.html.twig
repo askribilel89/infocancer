@@ -1,0 +1,22 @@
+{% if breadcrumb is not empty %}
+	<div class="breadcrumb">
+		<ul class="items-breadcrumb flex" itemscope itemtype="https://schema.org/BreadcrumbList">
+			<li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
+				<a itemprop="item" href="{{path('cms_page', {'url' : page.url })}}" class="item active">
+					<span class="title-item raleway-medium font-size-16 black" itemprop="name">{{ page.libelle }}</span>
+				</a>
+				<meta itemprop="position" content="0">
+			</li>
+			<span class="after">/</span>
+			{% for key, glossary_item in breadcrumb %}
+            <li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
+                <a itemprop="item" href="{{path('glossary_item', {'slug' : glossary_item.url})}}" class="item">
+                    <span class="title-item raleway-medium font-size-16 black" itemprop="name">{{ glossary_item.libelle|upper }}</span>
+                </a>
+				<meta itemprop="position" content="{{ key + 1 }}">
+            </li>
+            <span class="after">/</span>
+			{% endfor %}
+		</ul>
+	</div>
+{% endif %}

@@ -1,0 +1,59 @@
+{% extends 'Frontend/_layouts.html.twig' %}
+
+{% block title %}{% if glossary_item.metaTitle is not null %}{{ glossary_item.metaTitle|raw }}{% endif %}{% endblock %}
+{% block canonical %}{{ siteUrl }}/glossaire/{{ slug }}.html/{% endblock %}
+{% block description %}{% if glossary_item.metaDescription is not null %}{{ glossary_item.metaDescription|raw }}{% endif %}{% endblock %}
+{% block OgTitle %}{% if glossary_item.metaTitle is not null %}{{ glossary_item.metaTitle|raw }}{% endif %}{% endblock %}
+{% block OgDescription %}{% if glossary_item.metaDescription is not null %}{{ glossary_item.metaDescription|raw }}{% endif %}{% endblock %}
+{% block imageSeo %}
+	{% if glossary_item.pathImage %}
+		{{ glossary_item.pathImage }}
+	{% else %}
+		{{siteUrl}}uploads/images/img/LOCALISATIONS/IMAGE-HOME-INFOCANCER.png
+	{% endif %}
+{% endblock %}
+
+{% block content %}
+{% if app.user %}
+	{% include 'Frontend/generale/__button_edit_page.html.twig' %}
+{% endif %}
+
+	<section class="page-single">
+		{% include 'Frontend/Pages/glossary/_partials/breadcrumb.html.twig' %}
+		<div class="center-content">
+			<div class="body-single flex content-space-between">
+				<div class="content-single-left">
+					<div class="content-menu-single">
+						<ul class="list-menu-page">
+							{% for item in breadcrumb %}
+								<li class="item-menu-page{% if item.id == glossary_item.id %} active{% endif %}">
+									<a href="{{path('glossary_item', {'slug' : item.url})}}" class="link-item-menu-page link-is-active text-upp raleway-semibold font-size-12 black">{{ item.libelle|upper }}</a>
+								</li>
+							{% endfor %}
+
+						</ul>
+					</div>
+				</div>
+				<div class="content-single-right">
+					<div class="editor">
+						<div class="content-editor">
+							<h1>{{ glossary_item.libelle }}</h1>
+							{% for content in glossary_item.contents %}
+								<h2>{{ content.title }}</h2>
+								{{ content.text|raw }}
+							{% if  content.toDownload and  content.file %}
+									<div class="box-btn-download">
+										<a href="{{asset('uploads/pdf/glossaire/'~content.file)}}" target="_blank" class="link-download">
+											{{'Télécharger le PDF'}}
+										</a>
+									</div>
+								{% endif %} 
+
+							{% endfor %}
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</section>
+{% endblock %}

@@ -1,0 +1,335 @@
+//Display
+.flex {
+	display: flex;
+
+	&.content-space-between {
+		justify-content: space-between;
+	}
+
+	&.content-flex-end {
+		justify-content: flex-end;
+	}
+
+	&.content-center {
+		justify-content: center;
+	}
+
+	&.items-center {
+		align-items: center;
+	}
+
+	&.items-flex-end {
+		align-items: flex-end;
+	}
+
+	&.direction-column {
+		flex-direction: column;
+	}
+
+	&.items-flex-start {
+		align-items: flex-start;
+	}
+
+	&.wrap {
+		flex-wrap: wrap;
+	}
+}
+
+.block {
+	display: block;
+}
+
+
+
+
+.inline-block {
+	display: inline-block;
+}
+
+.text-upp {
+	text-transform: uppercase;
+}
+
+.text-center {
+	text-align: center;
+}
+
+.text-right {
+	text-align: right;
+}
+
+.grid {
+	display: grid;
+
+	@each $size in $gap-sizes {
+		&.gap-#{$size} {
+			gap: #{$size}px;
+		}
+	}
+
+	@each $size in $cols-sizes {
+		&.grid-cols-#{$size} {
+			grid-template-columns: repeat(#{$size}, minmax(0, 1fr));
+		}
+	}
+
+	&.grid-cols-2 {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+
+		&.reverse {
+			:first-child {
+				order: 1;
+			}
+		}
+	}
+}
+
+.w-1\/2 {
+	width: 50%;
+}
+
+.w-2\/5 {
+	width: 40%;
+}
+
+.w-3\/5 {
+	width: 60%;
+}
+
+.w-58 {
+	width: 58%;
+}
+
+.w-42 {
+	width: 42%;
+}
+
+.w-auto {
+	width: auto;
+}
+
+//Position
+.relative {
+	position: relative;
+}
+
+.fixed {
+	position: fixed;
+}
+
+.absolute {
+	position: absolute;
+
+	&.top-right {
+		top: 0;
+		right: 0;
+	}
+}
+
+.index-9 {
+	z-index: 9;
+}
+
+//Hover
+.hover {
+	transition: all .4s;
+}
+
+.height-100 {
+	height: 100%;
+}
+
+.img-bg {
+	img {
+		-o-object-fit: cover;
+		object-fit: cover;
+		-o-object-position: center;
+		object-position: center;
+		height: 100%;
+		width: 100%;
+	}
+}
+
+// line-height
+@each $size in $line-height {
+	.line-height-#{$size} {
+		line-height: calc(#{$size}/100);
+
+	}
+}
+
+//Start Margin
+@each $size in $my-sizes {
+	.my-#{$size} {
+		margin-top: #{$size}px;
+		margin-bottom: #{$size}px;
+	}
+}
+
+@each $size in $mx-sizes {
+	.mx-#{$size} {
+		margin-left: #{$size}px;
+		margin-right: #{$size}px;
+	}
+}
+
+@each $size in $mb-sizes {
+	.mb-#{$size} {
+		margin-bottom: #{$size}px;
+	}
+}
+
+@each $size in $mt-sizes {
+	.mt-#{$size} {
+		margin-top: #{$size}px;
+	}
+}
+
+@each $size in $ml-sizes {
+	.ml-#{$size} {
+		margin-left: #{$size}px;
+	}
+}
+
+@each $size in $mr-sizes {
+	.mr-#{$size} {
+		margin-right: #{$size}px;
+	}
+}
+
+@each $size in $margin-sizes {
+	.margin-#{$size} {
+		margin-top: #{$size}px;
+	}
+}
+
+.m-0-auto {
+	margin: 0 auto;
+}
+
+.m-top-auto {
+	margin-top: auto;
+}
+
+.m-left-auto {
+	margin-left: auto;
+}
+
+//!End Margin
+
+//Start Padding
+@each $size in $py-sizes {
+	.py-#{$size} {
+		padding-top: #{$size}px;
+		padding-bottom: #{$size}px;
+	}
+}
+
+@each $size in $px-sizes {
+	.px-#{$size} {
+		padding-left: #{$size}px;
+		padding-right: #{$size}px;
+	}
+}
+
+@each $size in $pb-sizes {
+	.pb-#{$size} {
+		padding-bottom: #{$size}px;
+	}
+}
+
+@each $size in $pt-sizes {
+	.pt-#{$size} {
+		padding-top: #{$size}px;
+	}
+}
+
+@each $size in $pl-sizes {
+	.pl-#{$size} {
+		padding-left: #{$size}px;
+	}
+}
+
+@each $size in $pr-sizes {
+	.pr-#{$size} {
+		padding-top: #{$size}px;
+	}
+}
+
+@each $size in $padding-sizes {
+	.padding-#{$size} {
+		padding: #{$size}px;
+	}
+}
+
+//!End Padding
+
+//Max-width
+@each $size in $max-w-sizes {
+	.max-w-#{$size} {
+		max-width: #{$size}px;
+	}
+}
+
+//Font-size
+@each $size in $font-size {
+	.font-size-#{$size} {
+		font-size: #{$size}px;
+	}
+}
+
+@media (min-width: 1000px) {
+	.hover:hover {
+		transition: all .4s;
+	}
+}
+
+@media (max-width: 1023px) {
+	.mobile-pb-30 {
+		padding-bottom: 30px;
+	}
+
+	.mobile-static {
+		position: static;
+	}
+
+	.mobile-text-left {
+		text-align: left;
+	}
+
+	.grid {
+		&.mobile-grid-cols-1 {
+			grid-template-columns: repeat(1, minmax(0, 1fr));
+
+			&.reverse {
+				:first-child {
+					order: 0;
+				}
+			}
+		}
+
+		@each $size in $gap-sizes {
+			&.mobile-gap-#{$size} {
+				gap: #{$size}px;
+			}
+		}
+	}
+
+	.mobile-wrap {
+		flex-wrap: wrap;
+	}
+
+	.mobile-w-1\/1 {
+		width: 100%;
+	}
+
+	@each $size in $font-size {
+		.mobile-font-size-#{$size} {
+			font-size: #{$size}px;
+		}
+	}
+
+	.mobile-max-w-full {
+		max-width: 100%;
+	}
+}

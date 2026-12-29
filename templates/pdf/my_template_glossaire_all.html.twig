@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="fr">
+	<head>
+		<meta charset="UTF-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1.0">
+		<title>{{data['urlPage']}}
+		</title>
+		<style>
+			@page {
+				size: A4;
+				margin: 20px 40px;
+			}
+			div span {
+				text-align: left !important;
+
+			}
+
+
+			.pageNumber:before {}
+			.pageCount:before {}
+			.link {
+				text-decoration: none;
+			}
+			table {
+				width: 710px !important;
+				max-width: 710px !important;
+				margin-left: auto;
+				margin-right: auto;
+				border-collapse: collapse; /* Pour un style de bordure plus net */
+				margin-top: 15px !important;
+
+			}
+
+			tr,
+			td {
+				width: auto !important;
+
+			}
+
+
+			table,
+			th,
+			td {
+				border: 1px solid black; /* Ajouter des bordures aux tables et aux cellules */
+			}
+
+
+			tr:first-child td p,
+			tr:first-child td span,
+			tr:first-child th,
+			tr:first-child th span,
+			tr:first-child th p strong,
+
+			tr:first-child td {
+				background-color: #d96c39;
+				color: white !important;
+				text-align: center;
+				font-weight: bold;
+			}
+			td {
+				padding: 15px;
+				text-align: left !important;
+
+
+			}
+			ul {
+				list-style: none;
+			}
+
+			ul,
+			ol {
+				padding-left: 5px; /* Ajustez selon vos besoins */
+				text-align: left; /* Assure l'alignement à gauche */
+				list-style-position: inside; /* Garde les puces à l'intérieur du padding */
+			}
+			/**
+			*/
+
+			h1 {
+				font-family: 'STIXTwoText-Regular';
+				font-size: 56px;
+				color: #66b8dc;
+				line-height: 1;
+				margin-bottom: 25px;
+			}
+			h1 span,
+			h1 div,
+
+			h1 p,
+
+			h1 a,
+
+			h1 li,
+
+			h1 b,
+
+			h1 strong {
+
+				font-family: 'STIXTwoText-Regular';
+
+			}
+
+			h2 {
+				font-family: "Raleway-SemiBold";
+				font-size: 23px;
+				color: #d96c39;
+				line-height: 1.2;
+				text-transform: uppercase;
+				margin-bottom: 15px;
+				margin-top: 30px;
+				text-align: left !important;
+
+			}
+			h2 span,
+			h2 div,
+
+			h2 p,
+
+			h2 a,
+
+			h2 li,
+
+			h2 b,
+
+			h2 strong {
+
+				font-family: "Raleway-SemiBold";
+				text-align: left !important;
+
+
+			}
+			h3 {
+				font-family: "STIXTwoText-Bold";
+				font-size: 23px;
+				color: #66b8dc;
+				text-align: left !important;
+
+			}
+			h3 span,
+
+			h3 div,
+
+			h3 p,
+
+			h3 a,
+			h3 li,
+			h3 b,
+			h3 strong {
+
+				font-family: "STIXTwoText-Bold";
+				text-align: left !important;
+
+			}
+			h6,
+			h5,
+			h4 {
+				font-family: "Raleway-SemiBold";
+				font-size: 19px;
+				line-height: 1.2;
+				color: #344545;
+			}
+			p {
+				font-family: 'STIXTwoText-Regular';
+				font-size: 19px;
+				line-height: 1.2;
+				color: #344545 !important;
+				margin-bottom: 10px;
+
+
+			}
+			p a {
+				font-family: 'STIXTwoText-Regular';
+				font-size: 19px;
+				line-height: 1.2;
+				text-decoration: underline;
+				font-weight: normal;
+				word-wrap: break-word;
+			}
+			p strong {
+				color: #344545 !important;
+			}
+			p span {
+				font-family: 'STIXTwoText-Regular';
+				font-size: 19px;
+				line-height: 1.2;
+				color: #344545 !important;
+				margin-bottom: 15px;
+			}
+			p span a {
+				color: #344545;
+			}
+			a {
+				font-family: 'STIXTwoText-Regular';
+				font-size: 19px;
+				line-height: 1.2;
+				color: #344545;
+				text-decoration: underline;
+				word-wrap: break-word;
+			}
+
+			hr {
+				color: #cccccc;
+			}
+
+
+			h2+span:first-of-type {
+				font-size: 18px;
+			}
+			span {
+				font-family: 'STIXTwoText-Regular';
+				font-size: 19px;
+				line-height: 1.2;
+				color: #344545 !important;
+			}
+
+			font {
+				color: #344545 !important;
+			}
+
+			div {
+				font-family: 'STIXTwoText-Regular';
+				color: #344545 !important;
+				margin-top: 10px;
+			}
+			/* 		div span span {
+				color: #66b8dc !important;
+				font-family: "STIXTwoText-Bold";
+			} */
+			div span span a {
+				color: #344545 !important;
+			}
+
+			ul li {
+				font-family: 'STIXTwoText-Regular';
+
+				color: #344545 !important;
+			}
+			ul li font {
+				font-family: 'STIXTwoText-Regular';
+
+				color: #344545 !important;
+			}
+			ul li font i {
+				font-family: 'STIXTwoText-Regular';
+
+				color: #344545 !important;
+			}
+			ul li a {
+				font-family: 'STIXTwoText-Regular';
+
+				color: #344545 !important;
+				text-decoration: underline;
+			}
+			ul li span {
+				font-family: 'STIXTwoText-Regular';
+
+				color: #344545 !important;
+			}
+			ol li {
+				font-family: 'STIXTwoText-Regular';
+
+				color: #344545 !important;
+			}
+			ol li font {
+				font-family: 'STIXTwoText-Regular';
+
+				color: #344545 !important;
+			}
+			ol li font i {
+				font-family: 'STIXTwoText-Regular';
+
+				color: #344545 !important;
+			}
+			ol li a {
+				font-family: 'STIXTwoText-Regular';
+				font-size: 19px;
+				line-height: 1.2;
+				color: #344545 !important;
+				text-decoration: underline;
+			}
+			ol li span {
+				font-family: 'STIXTwoText-Regular';
+				font-size: 19px;
+				line-height: 1.2;
+				color: #344545 !important;
+			}
+
+			/**
+			* encadree css
+			*/
+			.encadrer {
+				background-color: #66b8dc;
+				padding: 15px;
+				border-radius: 10px;
+				margin-bottom: 15px;
+			}
+			.encadrer h1,
+			.encadrer h2,
+			.encadrer h3,
+			.encadrer h4,
+			.encadrer h5,
+			.encadrer h6 {
+				color: #fff;
+				margin-bottom: 15px;
+				margin-left: 6px;
+				margin-right: 6px;
+			}
+			.encadrer h2,
+			.encadrer h3 {
+				border-bottom: 1px dashed #fff;
+			}
+			.encadrer h2 {
+				margin-top: 15px !important;
+			}
+			.encadrer ul li {
+				font-family: 'STIXTwoText-Regular';
+				font-size: 19px;
+				line-height: 1.2;
+				color: #fff !important;
+			}
+			.encadrer ul li font {
+				font-family: 'STIXTwoText-Regular';
+				font-size: 19px;
+				line-height: 1.2;
+				color: #fff !important;
+			}
+			.encadrer ul li font i {
+				font-family: 'STIXTwoText-Regular';
+				font-size: 19px;
+				line-height: 1.2;
+				color: #fff !important;
+			}
+			.encadrer ul li a {
+				font-family: 'STIXTwoText-Regular';
+				font-size: 19px;
+				line-height: 1.2;
+				text-decoration: underline;
+				font-weight: bold;
+			}
+			.encadrer ul li span {
+				font-family: 'STIXTwoText-Regular';
+				font-size: 19px;
+				line-height: 1.2;
+				color: #fff !important;
+			}
+			.encadrer ol li {
+				font-family: 'STIXTwoText-Regular';
+				font-size: 19px;
+				line-height: 1.2;
+				color: #fff !important;
+			}
+			.encadrer ol li font {
+				font-family: 'STIXTwoText-Regular';
+				font-size: 19px;
+				line-height: 1.2;
+				color: #fff !important;
+			}
+			.encadrer ol li font i {
+				font-family: 'STIXTwoText-Regular';
+				font-size: 19px;
+				line-height: 1.2;
+				color: #fff !important;
+			}
+			.encadrer ol li a {
+				font-family: 'STIXTwoText-Regular';
+				font-size: 19px;
+				line-height: 1.2;
+				text-decoration: underline;
+			}
+			.encadrer ol li span {
+				font-family: 'STIXTwoText-Regular';
+				font-size: 19px;
+				line-height: 1.2;
+				color: #fff !important;
+			}
+			.encadrer p span {
+				font-size: 19px !important;
+			}
+			.encadrer div,
+			.encadrer a,
+			.encadrer br,
+			.encadrer p,
+			.encadrer li,
+			.encadrer span,
+			.encadrer b,
+			.encadrer strong {
+				font-size: 19px !important;
+				color: #fff !important;
+			}
+
+			/**
+			* end encadree css
+			*/
+		</style>
+
+		<style>
+			img {
+				margin: 0 auto !important;
+			}
+			/* 	header.img-logo {
+
+				width: 100px !important; 
+				height: auto; 
+			} */
+			header hr {
+				width: 100%
+			}
+			.medias {
+				padding: 25px !important;
+			}
+			.image-media {
+				display: block;
+				margin-left: auto;
+				margin-right: auto;
+				width: 50%; /* ou une largeur fixe en px */
+				text-align: center;
+			}
+		</style>
+
+
+	</head>
+	<body>
+		<header>
+			<div class="img-logo">
+				<img src="data:{{data['imageLogo']['mimeType']}};base64,{{ data['imageLogo']['base64Image'] }}"/>
+
+			</div>
+			<hr>
+
+
+		</header>
+
+		<h1 style="text-align: center;">{{data['titlePage']}}</h1>
+
+		{% for item in data['contenu'] %}
+
+			<h2>{{item.title}}</h2>
+
+			<div class="contenu">
+				{{item.text|raw}}
+			</div>
+
+		{% endfor %}
+<footer>
+	<script type="text/php">
+		if (isset($pdf)) {
+		$currentDate = 'Téléchargé le '.date("d/m/y"); // Obtenez la date du jour et stockez-la dans une variable
+		
+			        $pdf->page_script('
+			            if ($PAGE_COUNT > 1) {
+			                $font = $fontMetrics->get_font("Arial, Helvetica, sans-serif", "normal");
+			                $size = 10;
+			                $width = $pdf->get_width();
+			                $height = $pdf->get_height();
+			                $color = array(0.50, 0.50, 0.50);
+			                // Définissez le texte pour le lien et la date
+			                $linkText = "{{data['sourcePage']}}";
+							$dateText = "{{data['lastParag']}}"; // Utilisez la variable contenant la date
+		
+			                $xPosLink = 15; // Marge gauche
+			                $yPos = $height - 30; // Ajustez pour déplacer verticalement
+			                // Dessinez le texte pour le lien
+			                $pdf->text($xPosLink, $yPos, $linkText, $font, $size, $color);
+			                // Dessinez le texte pour la date juste sous le lien
+			                $pdf->text($xPosLink, $yPos + 15, $dateText, $font, $size, $color);
+			                // Dessinez le texte pour le numéro de page
+			                $pageText = "{$PAGE_NUM}/{$PAGE_COUNT}";
+			                $textWidth = $fontMetrics->getTextWidth($pageText, $font, $size);
+			                $xPosPageNum = $width - $textWidth - 50;
+			                $pdf->text($xPosPageNum, $yPos, $pageText, $font, $size, $color);
+			            } else {
+			                $font = $fontMetrics->get_font("Arial, Helvetica, sans-serif", "normal");
+			                $size = 10;
+			                $width = $pdf->get_width();
+			                $height = $pdf->get_height();
+			                $color = array(0.50, 0.50, 0.50);
+			                // Définissez le texte pour le lien et la date
+			                $linkText = "{{data['sourcePage']}}";
+			                $dateText = "{{data['lastParag']}}"; // Utilisez la variable contenant la date
+			                $xPosLink = 15; // Marge gauche
+			                $yPos = $height - 30; // Ajustez pour déplacer verticalement
+			                // Dessinez le texte pour le lien
+			                $pdf->text($xPosLink, $yPos, $linkText, $font, $size, $color);
+			                // Dessinez le texte pour la date juste sous le lien
+			                $pdf->text($xPosLink, $yPos + 15, $dateText, $font, $size, $color);
+			                // Dessinez le texte pour le numéro de page
+			                $pageText = "{$PAGE_NUM}/{$PAGE_COUNT}";
+			                $textWidth = $fontMetrics->getTextWidth($pageText, $font, $size);
+			                $xPosPageNum = $width - $textWidth - 50;
+			                $pdf->text($xPosPageNum, $yPos, $pageText, $font, $size, $color);	      
+		
+		
+							      }
+			        ');
+			    }
+	</script>
+
+
+</footer>
+
+
+	</body>
+
+
+</html>

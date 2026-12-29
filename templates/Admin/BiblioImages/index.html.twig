@@ -1,0 +1,37 @@
+
+{% extends '@EasyAdmin/page/content.html.twig' %}
+
+{% block configured_stylesheets %}
+    {{ parent() }}
+    <link rel="stylesheet" href="{{ asset('bundles/fmelfinder/css/elfinder.min.css') }}">
+    <link rel="stylesheet" href="{{ asset('bundles/fmelfinder/css/theme.css') }}">
+{% endblock %}
+
+{% block configured_javascripts %}
+    {{ parent() }}
+    <script src="{{ asset('bundles/fmelfinder/js/elfinder.min.js') }}"></script>
+    <script src="{{ asset('bundles/fmelfinder/js/i18n/elfinder.fr.js') }}"></script>
+{% endblock %}
+
+{% block main %}
+    <h1>Toutes les images</h1>
+    <div id="elfinder" style="min-height: 80vh;"></div>
+{% endblock %}
+
+{% block body_javascript %}
+    {{ parent() }}
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            if (typeof jQuery === 'undefined' || !jQuery.fn.elfinder) {
+                console.error('elFinder: jQuery ou le plugin elFinder est indisponible.');
+                return;
+            }
+
+            jQuery('#elfinder').elfinder({
+                url: '{{ path('ef_connect', { instance: 'default', homeFolder: '' }) }}',
+                lang: 'fr',
+                height: '80vh'
+            });
+        });
+    </script>
+{% endblock %}

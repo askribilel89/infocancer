@@ -1,0 +1,16 @@
+{% extends 'Admin/Auth/_layout_login.html.twig' %}
+{% block body %}
+    <div class="animate form login_form">
+        <section class="login_content">
+            <h1>
+                Connexion
+            </h1>
+            {% for message in app.flashes('success') %}
+                <div class="alert alert-success">
+                    {{ message }}
+                </div>
+            {% endfor %}
+            <div class="clearfix"></div>
+        </section>
+    </div>
+{% endblock %}

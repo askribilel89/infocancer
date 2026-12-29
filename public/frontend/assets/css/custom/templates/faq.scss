@@ -1,0 +1,201 @@
+.header-faq {
+    max-width: 1376px;
+    width: 100%;
+    margin: 0 auto;
+    padding: 0 25px;
+
+    .header-faq-content {
+        padding-top: 60px;
+        // width: calc(100% - 485px);
+        //margin-left: auto;
+        // text-align: center;
+        width: 100%;
+        max-width: 1010px;
+        margin: 0 auto;
+
+        .header-title {
+            font-family: $STIX-Regular;
+            font-size: 56px;
+            color: $blue;
+            line-height: 1;
+        }
+
+        .header-description {
+            margin-top: 10px;
+            p {
+                // font-family: $Raleway-SemiBold;
+                font-family: $STIX-Regular;
+                font-size: 23px;
+                color: $black;
+                line-height: 1.4;
+            }
+        }
+    }
+}
+
+.faq {
+    .faq-content {
+        // width: calc(100% - 485px);
+        // margin-left: auto;
+        width: 100%;
+        max-width: 1010px;
+        margin: 0 auto;
+
+        .item {
+            .question {
+
+                font-family: $Raleway-SemiBold;
+                font-size: 23px;
+                color: $orange;
+                line-height: 1.4;
+                text-transform: uppercase;
+                margin-bottom: 15px;
+                margin-top: 30px;
+
+            }
+
+            .answer {
+
+                h1,
+                h2,
+                h3,
+                h4,
+                h5,
+                h6,
+                font,
+                i,
+                li,
+                span,
+                p {
+                    font-family: $STIX-Regular;
+                    font-size: 19px;
+                    line-height: 1.2;
+                    color: $black;
+                    margin-bottom: 10px;
+
+                }
+
+                a {
+                    font-family: $STIX-Regular;
+                    font-size: 19px;
+                    line-height: 1.2;
+                    color: $black;
+                    text-decoration: underline;
+                }
+
+                ul {
+                    list-style: disc;
+                    padding-left: 25px;
+
+                    li {
+                        font-family: $STIX-Regular;
+                        font-size: 19px;
+                        line-height: 1.2;
+                        color: $black;
+                        margin-bottom: 10px;
+                    }
+                }
+
+                ol {
+                    padding-left: 25px;
+
+                    li {
+                        font-family: $STIX-Regular;
+                        font-size: 19px;
+                        line-height: 1.2;
+                        color: $black;
+                        margin-bottom: 10px;
+                    }
+                }
+
+                b,
+                strong {
+                    font-family: $STIX-Bold;
+                    font-size: 19px;
+                    line-height: 1.2;
+                    color: $black;
+                }
+
+
+            }
+        }
+
+    }
+}
+
+.faq-sources {
+    margin-top: 50px;
+
+    .faq-sources-content {
+        max-width: 1010px;
+        margin: 0 auto;
+
+        .sources-title {
+            font-family: $STIX-Regular;
+            font-size: 38px;
+            color: $blue;
+            line-height: 1.2;
+        }
+
+        .sources-listing {
+            .source-item {
+                margin-top: 5px;
+
+                .source-item-link {
+                    font-family: $STIX-Regular;
+                    font-size: 22px;
+                    line-height: 1.2;
+                    color: $black;
+                    text-decoration: underline;
+                }
+            }
+        }
+    }
+}
+
+.faqlisting {
+    margin-top: 40px;
+
+    .faqlisting-content {
+        max-width: 1010px;
+        margin: 0 auto;
+
+        .item {
+            margin-top: 10px;
+            .item-link {
+                font-family: $STIX-Regular;
+                font-size: 22px;
+                line-height: 1.2;
+                color: $black;
+                text-decoration: underline;
+                @include transitions;
+            }
+        }
+    }
+}
+
+@media (min-width:1024px) {
+    .faqlisting .faqlisting-content .item .item-link:hover {
+        color: $orange;
+        @include transitions;
+    }
+}
+
+@media (max-width:1023px) {
+    .header-faq {
+        .header-faq-content {
+            .header-title {
+                font-size: 28px;
+
+            }
+        }
+
+    }
+
+    .faq {
+        .faq-content {
+            width: 100%;
+
+        }
+    }
+}

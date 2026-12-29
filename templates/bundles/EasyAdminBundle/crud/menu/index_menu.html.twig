@@ -1,0 +1,34 @@
+{% set Menus = menu_service.getMenusTwig() %}
+
+{% extends '@EasyAdmin/page/content.html.twig' %}
+{% block configured_stylesheets %}
+  {{ parent() }}
+  <link rel="stylesheet" href="{{ asset('custom-bo/css/spinner/spinner.css') }}?v={{versioning}}" />
+  <link rel="stylesheet" href="{{ asset('custom-bo/js/biblio/toastr/css/toastr.min.css') }}?v={{versioning}}" />
+  <link rel="stylesheet" href="{{ asset('custom-bo/css/menu/index-menu.css') }}?v={{versioning}}" />
+{% endblock %}
+
+{% block configured_javascripts %}
+  {{ parent() }}
+  <script src="{{ asset('bundles/fosjsrouting/js/router.js') }}?v={{versioning}}"></script>
+  <script src="{{ path('fos_js_routing_js', { callback: 'fos.Router.setData' }) }}"></script>
+  <script src="{{ asset('custom-bo/js/biblio/Sortable.min.js')}}?v={{versioning}}"></script>
+  <script src="{{ asset('custom-bo/js/biblio/toastr/js/toastr.min.js') }}?v={{versioning}}"></script>
+  <script src="{{ asset('custom-bo/js/biblio/Sortable.min.js') }}?v={{versioning}}"></script>
+  <script src="{{ asset('custom-bo/js/spinner/spinner.js') }}?v={{versioning}}"></script>
+  <script src="{{ asset('custom-bo/js/menu/index-menu.js') }}?v={{versioning}}"></script>
+  <script src="{{ asset('custom-bo/js/menu/index-function-menu.js') }}?v={{versioning}}"></script>
+  <script src="{{ asset('custom-bo/js/functions/callApi.js') }}?v={{versioning}}"></script>
+{% endblock %}
+{% block main %}
+  <h1>Menu principal</h1>
+  <div class="x_content menu-content">
+    {% include 'bundles/EasyAdminBundle/crud/menu/include/levelOne.html.twig' with Menus['childLevelOne'] %}
+    {% include 'bundles/EasyAdminBundle/crud/menu/include/levelTwo.html.twig' with Menus['childLevelTwo'] %}
+    {% include 'bundles/EasyAdminBundle/crud/menu/include/levelThree.html.twig' with Menus['childLevelThree'] %}
+    {% include 'bundles/EasyAdminBundle/crud/menu/include/levelFour.html.twig' with Menus['childLevelFour'] %}
+    {% include 'bundles/EasyAdminBundle/crud/menu/include/levelFive.html.twig' with Menus['childLevelFive'] %}
+    {% include 'bundles/EasyAdminBundle/crud/menu/include/levelSix.html.twig' with Menus['childLevelSix'] %}
+    {% include 'bundles/EasyAdminBundle/crud/menu/include/_modal-new-menu.html.twig' %}
+  </div>
+{% endblock %}

@@ -1,0 +1,24 @@
+<section class="hero-page block bg-merino">
+	<div class="bg-content">
+		{% if scientificPage.coverPosition is not null and scientificPage.cover is not null %}
+			<div class="background{% if scientificPage.coverPosition is not null %} {{ scientificPage.coverPosition }}" {% endif %} {% if scientificPage.cover is not null %} style="background-image: url({{ scientificPage.cover }});" {% endif %}></div>
+		{% endif %}
+		<div class="center-content">
+			<div class="content flex">
+				<div class="content-menu">
+					{% include 'Frontend/Pages/posts/page-portail/sidebar.html.twig' %}
+				</div>
+				<div class="content-right">
+					<div class="content-index{% if scientificPage.positionText is not null %} {{ scientificPage.positionText }}{% endif %}">
+						{% if scientificPage.titleBanner is not null or scientificPage.descriptionBanner is not null %}
+							<div class="text-hero-page">
+								{% if scientificPage.titleBanner is not null %}<h1>{{ scientificPage.titleBanner }}</h1>{% endif %}
+								{{ scientificPage.descriptionBanner|raw }}
+							</div>
+						{% endif %}
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+</section>

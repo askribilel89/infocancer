@@ -1,0 +1,96 @@
+{% set positions = ['', 'small-img-right', 'small-img-left', 'small-img', 'small-img','','', 'grand-img-right', 'grand-img-left', 'grand-img', 'grand-img'] %}
+
+{% for key , item in scientificPage.paragraphes %}
+	{% set positionTop = '' %}
+	{% set positionBottom = '' %}
+	{% if item.style == 1 and item.images|length != 0 %}
+		{% for element in item.images %}
+			{% if element.style != 4 and element.style != 10 %}
+				{% set positionTop = positions[element.style] %}
+			{% else %}
+				{% set positionBottom = positions[element.style] %}
+			{% endif %}
+		{% endfor %}
+	{% endif %}
+
+	<div class="editor">
+		{% if loop.first %}
+			<div class="content-editor">
+				<h1>{{ scientificPage.title }}</h1>
+			</div>
+			{# Summary #}
+			{% if scientificPage.showSummary %}
+				{% include 'Frontend/Pages/posts/page-content/summary.html.twig' %}
+			{% endif %}
+		{% endif %}
+
+		{# bloc type 1 : Afficher les images #}
+		{# tous les stype d'image, sauf 4 et 10 #}
+		{% if item.style == 1 and item.images|length != 0 %}
+			<div class="list-img {{positionTop}}">
+				{% for image in item.images %}
+					{% if image.style != 4 and image.style != 10 %}
+						<div class="bloc-img-single img-bg">
+							<img src="{{ image.imageMedia }}" 
+							{% if not image.nonPopup %} 
+							class="imagePopup" 
+							data-src-popup="{{ image.imageMedia }}" {% endif %} alt="{{ image.altImage }}">
+						</div>
+					{% endif %}
+				{% endfor %}
+			</div>
+		{% endif %}
+
+		{% if (item.title is not null or item.text is not null)%}
+			<div class="content-editor{% if item.styleCouleur %} encadrer{% endif %}">
+				<h2 style="">{{ item.title|raw }}
+				</h2>
+				{{ item.text|raw }}
+			</div>
+
+			{% if  item.toDownload and  item.file %}
+				<div class="box-btn-download">
+					<a href="{{asset('uploads/pdf/'~item.file)}}" target="_blank" class="link-download">
+						{{'Télécharger le PDF' }}
+					</a>
+				</div>
+			{% endif %}
+
+		{% endif %}
+		{# bloc type 1 : Afficher les images #}
+		{# seulement les type 4 et 10 #}
+
+		{% if item.style == 1 and item.images|length != 0 %}
+			<div class="list-img {{positionBottom}}">
+				{% for image in item.images %}
+					{% if image.style == 4 or image.style == 10 %}
+						<div class="bloc-img-single img-bg">
+							<img src="{{ image.imageMedia }}" {% if not image.nonPopup %} class="imagePopup" data-src-popup="{% if image.imageMedia is not null %}{{ image.imageMedia }}{% else %}{{ image.imagePopUp }}{% endif %}" {% endif %} alt="{{ image.altImage }}">
+						</div>
+					{% endif %}
+				{% endfor %}
+			</div>
+		{% endif %}
+	</div>
+	{# bloc type 5 : Galerie #}
+	{% if item.style == 5 and item.images|length != 0 %}
+		<div class="slider-img-single">
+			<div class="items-slider-single">
+				{% for image in item.images %}
+					<div class="item-slider-single img-bg">
+						<img src="{{ image.imageMedia }}" {% if not image.nonPopup %} class="imagePopup" data-src-popup="{% if image.imageMedia is not null %}{{ image.imageMedia }}{% else %}{{ image.imagePopUp }}{% endif %}" {% endif %} alt="{{ image.altImage }}">
+					</div>
+				{% endfor %}
+			</div>
+			<div class="items-slider-single-2">
+				{% if item.style == 5 and item.images|length != 0 %}
+					{% for image in item.images %}
+						<div class="item-slider-single img-bg">
+							<img src="{{ image.imageMedia }}" {% if not image.nonPopup %} class="imagePopup" data-src-popup="{% if image.imageMedia is not null %}{{ image.imageMedia }}{% else %}{{ image.imagePopUp }}{% endif %}" {% endif %} alt="{{ image.altImage }}">
+						</div>
+					{% endfor %}
+				{% endif %}
+			</div>
+		</div>
+	{% endif %}
+{% endfor %}

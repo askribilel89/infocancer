@@ -1,0 +1,22 @@
+<secction class="hero-home block bg-merino">
+    <div class="content-hero-home">
+        <div class="content-left flex items-center">
+            <div class="center-content">
+                <div class="text-hero-home ">
+                    <h1 class="title stix-regular font-size-57 blue">{{ infoHomePage['title'] }}</h1>
+                </div>
+                {% if lastPosts['lastDateOfLastPost'] is not null %}
+                <div class="last-date">
+                    <span class="text-last-date raleway-semibold font-size-11 orange text-upp">dernière mise à jour </span>
+                    <span class="date raleway-semibold font-size-11 orange text-upp">{{lastPosts['lastDateOfLastPost']}}</span>
+                </div>
+            {% endif %}
+            </div>
+        </div>
+        {% if infoHomePage['bannerPhoto'] is not null %}
+        <div class="content-right img-bg">
+            <img src="{{ infoHomePage['bannerPhoto'] }}" alt="banner">
+        </div>
+    {% endif %}
+    </div>
+</secction>

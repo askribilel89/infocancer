@@ -1,0 +1,23 @@
+{% set LinkToHelp = infoHomePages['settings'].LinkToHelp ?? '#' %}
+
+<div id="help">
+    <span class="content">
+        <a class="link img-bg link-help-tag-GA4" href="{{LinkToHelp}}" target="_blank" rel="noopener noreferrer">
+            <img src="{{asset('frontend/build/inc/img/help.svg')}}" alt="help">
+        </a>
+    </span>
+</div>
+{% if app.environment == 'prod' %}
+<script>
+  document.addEventListener("DOMContentLoaded", function () {
+    const helpLink = document.querySelector(".link-help-tag-GA4");
+    if (helpLink) {
+      helpLink.addEventListener("click", function () {
+        if (typeof _paq !== 'undefined') {
+          _paq.push(['trackEvent', 'Lien', 'Clic', 'Lien Aide Associations']);
+        }
+      });
+    }
+  });
+</script>
+{% endif %}

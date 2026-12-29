@@ -1,0 +1,58 @@
+{% extends 'Admin/Auth/_layout_login.html.twig' %}
+
+{% block title %}Vérification 2FA
+{% endblock %}
+
+{% block body %}
+	<div class="animate form login_form">
+		<section class="login_content">
+			<form method="post" action="{{ path('2fa_login_check') }}">
+				<h1>Vérification 2FA</h1>
+
+				<p style="margin-bottom: 15px;">
+					Entrez le code reçu par email pour finaliser votre connexion.
+				</p>
+
+				{% if authenticationError %}
+					<div class="alert alert-danger">
+						Code invalide ou expiré. Merci de réessayer.
+					</div>
+				{% else %}
+					<div class="alert alert-success">
+						Le code d'authentification a été envoyé à votre adresse email.
+					</div>
+				{% endif %}
+
+				<div>
+					<input id="_auth_code" type="text" name="_auth_code" class="form-control" autocomplete="one-time-code" inputmode="numeric" pattern="[0-9]*" required autofocus placeholder="Code de vérification">
+				</div>
+
+				{% if displayTrustedOption %}
+					<div style="margin-top: 10px; text-align: left;">
+						<label>
+							<input id="_trusted" type="checkbox" name="_trusted" value="1">
+							Faire confiance à cet appareil
+						</label>
+					</div>
+				{% endif %}
+
+				{% if isCsrfProtectionEnabled %}
+					<input type="hidden" name="{{ csrfParameterName }}" value="{{ csrf_token(csrfTokenId) }}">
+				{% endif %}
+
+				<div>
+					<button type="submit" class="btn btn-default submit">Vérifier</button>
+				</div>
+
+				<div class="twofa-bottom-links">
+					{% if app.session.get('2fa_resend_count', 0) < 2 %}
+						<a class="twofa-resend-link" href="{{ path('resend_2fa_code') }}">Renvoyer le code de vérification</a>
+					{% endif %}
+					<a class="twofa-logout-link" href="{{ path('security.logout') }}">Se déconnecter</a>
+				</div>
+
+				<div class="clearfix"></div>
+			</form>
+		</section>
+	</div>
+{% endblock %}

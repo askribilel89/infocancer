@@ -1,0 +1,23 @@
+{# Main content section for the post page #}
+<section class="page-single">
+	<div class="center-content">
+		<div class="body-single flex content-space-between">
+			<div class="content-single-left">
+				{% include 'Frontend/Pages/posts/page-content/sidebar.html.twig' %}
+			</div>
+			<div class="content-single-right">
+				{% include 'Frontend/Pages/posts/page-content/content.html.twig' %}
+				{% include 'Frontend/Pages/posts/citation/index.html.twig' %}
+				{% include 'Frontend/Pages/posts/block-faq/index.html.twig' %}
+				{% include 'Frontend/Pages/posts/revision.html.twig' %}
+			</div>
+		</div>
+		<div id="modalImagePopup" class="modal">
+			<span class="close">&times;</span>
+			<div class="modal-content img-bg">
+				<img id="img01" alt"image">
+				<div id="caption"></div>
+			</div>
+		</div>
+	</div>
+</section>

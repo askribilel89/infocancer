@@ -1,0 +1,136 @@
+{% set linkFb = infoHomePages['settings'].linkFb %}
+{% set linkInstagram = infoHomePages['settings'].linkInstagram %}
+{% set linkTwitter = infoHomePages['settings'].linkTwitter %}
+{% set footerDescription = infoHomePages['settings'].footerDescription %}
+{% set logoOne = infoHomePages['settings'].logoOne %}
+{% set altImageOne = infoHomePages['settings'].altImageOne %}
+{% set linkImageOne = infoHomePages['settings'].linkImageOne %}
+{% set logoTwo = infoHomePages['settings'].logoTwo %}
+{% set altImageTwo = infoHomePages['settings'].altImageTwo %}
+{% set linkImageTwo = infoHomePages['settings'].linkImageTwo %}
+{% set menusFooter = infoHomePages['settings'].menusFooter %}
+{% set pagesCms = infoHomePages['PagesCms'] %}
+
+
+<footer id="footer" class="bg-merino" itemscope itemtype="http://schema.org/WPFooter">
+
+	<div class="center-content">
+		<div class="footer-top flex items-center content-space-between" itemscope itemtype="http://schema.org/WPFooter">
+
+			<div class="rs-items flex items-center">
+				{% if linkFb is not null %}
+
+					<a href="{{linkFb}}" class="link-rs" itemprop="url">
+						<span class="rs rs-fb" itemprop="name"></span>
+					</a>
+				{% endif %}
+				{% if linkInstagram is not null %}
+					<a href="{{linkInstagram}}" class="link-rs" itemprop="url">
+						<span class="rs rs-insta" itemprop="name"></span>
+
+					</a>
+				{% endif %}
+				{% if linkTwitter is not null %}
+					<a href="{{linkTwitter}}" class="link-rs" itemprop="url">
+						<span class="rs rs-twitter" itemprop="name"></span>
+					</a>
+				{% endif %}
+			</div>
+			<div class="footer-right">
+
+				<div class="items-footer-right flex content-space-between" itemscope itemtype="http://schema.org/WebPage">
+
+					{% for key ,page in pagesCms %}
+						{% set path_router = path('cms_page', {'url': page['url']}) %}
+						<a itemprop="url" href="{{path_router}}" class="item flex content-space-between items-center {% if key == " glossaire" %} item-logo {% endif %}">
+
+							{% if key == "glossaire" %}
+								<div class="img-item img-bg">
+									<img src="{{asset('frontend/build/inc/img/book.svg')}}" alt="book" / itemprop="image">
+
+								</div>
+							{% endif %}
+							<span class="text raleway-semibold font-size-14 black" itemprop="name">{{page['libelle']}}</span>
+
+						</a>
+					{% endfor %}
+				</div>
+			</div>
+
+		</div>
+	</div>
+	<!--- start menu footer -->
+	{% if menusFooter is not empty %}
+		<div class="footer-center" itemprop="about" itemscope itemtype="http://schema.org/SiteNavigationElement">
+			<div class="content-footer">
+				<div class="center-content">
+					<div class="footer-nav" itemscope itemtype="http://www.schema.org/SiteNavigationElement">
+						<ul class="elements-nav">
+							{% for item in menusFooter %}
+								<li class="item-nav" >
+									{% set pathPage =  item.page.firstSlug %}
+									{% if  item.page.secondSlug  %}
+										{% set pathPage =  item.page.secondSlug %}
+									{% endif %}
+									<a itemprop="url" href="{{siteUrl}}/{% if item.page.secondSlug %}{{item.page.secondSlug}}{% else %}{{item.page.firstSlug}}{% endif %}.html/" class="link-item-nav {% if app.request.requestUri == '/'~ patternRedirect~'/'~ pathPage~'.html/'   %} active{% endif %}">
+										<span itemprop="name" class="text-link-item-nav">{{item.page.libelle}}</span>
+									</a>
+									{% if item.subPages|length != 0%}
+										<ul class="sub-menu-footer-nav" itemscope itemtype="http://schema.org/SiteNavigationElement">
+											{% for subPages in item.subPages %}
+												{% set pathsubPages =  subPages.page.firstSlug %}
+												{% if  subPages.page.secondSlug  %}
+													{% set pathsubPages =   subPages.page.secondSlug %}
+												{% endif %}
+												<li class="item-sub-menu-nav" itemprop="name">
+													<a itemprop="url" href="{{siteUrl}}/{% if subPages.page.secondSlug %}{{subPages.page.secondSlug}}{% else %}{{subPages.page.firstSlug}}{% endif %}.html/" class="link-item-sub-menu-nav {% if app.request.requestUri == '/'~ patternRedirect~'/' ~pathsubPages~'.html/'    %} active{% endif %}">
+														<span itemprop="name" class="text-link-item-sub-menu-nav">{{subPages.page.libelle}}</span>
+													</a>
+												</li>
+											{% endfor %}
+										</ul>
+									{% endif %}
+								</li>
+							{% endfor %}
+						</ul>
+					</div>
+				</div>
+			</div>
+		</div>
+
+	{% endif %}
+	<!--- end menu footer -->
+	<div class="footer-bottom" itemscope itemtype="http://schema.org/WPFooter">
+		<div class="center-content">
+			<div class="content-footer-bottom flex items-center" >
+				{% if footerDescription is not null %}
+					<div class="text-footer" itemprop="description">
+
+						<span class="text stix-bold font-size-14 black">{{footerDescription|raw}}</span>
+					</div>
+				{% endif %}
+				<div class="images-footer flex items-flex-end">
+					<div class="logo-one img-bg" itemscope itemtype="https://schema.org/Organization">
+						{% if linkImageOne is not null %}
+							<a class="img-bg block" href="{{ linkImageOne }}" target="_blank" itemprop="url"><img src="{{ logoOne }}" alt="{% if altImageOne is not null %}{{ altImageOne }}{% endif %}" itemprop="logo"/></a>
+
+
+						{% else %}
+							<img src="{{ logoOne }}" alt="{% if altImageOne is not null %}{{ altImageOne }}{% endif %}" itemprop="logo"/>
+
+						{% endif %}
+					</div>
+					<div class="logo-two img-bg" itemscope itemtype="https://schema.org/Organization">
+						{% if linkImageTwo is not null %}
+							<a class="img-bg block" href="{{ linkImageTwo }}" target="_blank" itemprop="url"><img src="{{ logoTwo }}" alt="{% if altImageTwo is not null %}{{ altImageTwo }}{% endif %}" itemprop="logo"/></a>
+						{% else %}
+							<img src="{{ logoTwo }}" alt="{% if altImageTwo is not null %}{{ altImageTwo }}{% endif %}" itemprop="logo"/>
+						{% endif %}
+					</div>
+
+
+				</div>
+			</div>
+		</div>
+	</div>
+</footer>

@@ -1,0 +1,20 @@
+{% if scientificPage.elementsFaq is defined and scientificPage.elementsFaq|length > 0 %}
+	{% set mainEntity = [] %}
+	{% for faq in scientificPage.elementsFaq %}
+		{% set mainEntity = mainEntity|merge([{
+			'@type': 'Question',
+			'name': faq.question|striptags|html_entity_decode,
+			'acceptedAnswer': {
+				'@type': 'Answer',
+				'text': faq.answer|striptags|html_entity_decode
+			}
+		}]) %}
+	{% endfor %}
+	<script type="application/ld+json">
+		{{ {
+			'@context': 'https://schema.org',
+			'@type': 'FAQPage',
+			'mainEntity': mainEntity
+		}|json_encode(constant('JSON_UNESCAPED_UNICODE') b-or constant('JSON_UNESCAPED_SLASHES'))|raw }}
+	</script>
+{% endif %}

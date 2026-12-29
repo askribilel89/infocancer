@@ -1,0 +1,52 @@
+{# Frontend/faq/index/jsonld.html.twig #}
+{# Variables attendues :
+   - siteUrl (ex: https://www.arcagy.org/infocancer)
+   - faq.ogImage (URL absolue de l'OG image 1200x630)
+   - faqlisting : tableau d'objets { id, slug, title } #}
+
+{% set homepageUrl = siteUrl %}
+{% set pageUrl     = siteUrl ~ '/faq/' %}
+{% set websiteId   = siteUrl ~ '/#website' %}
+{% set webpageId   = pageUrl ~ '/#webpage' %}
+{% set ogImage     = siteUrl ~ '/uploads/images/infocancer-faq.jpg' %}
+
+{# Construire la liste des items #}
+{% set list = [] %}
+{% for item in faqlisting %}
+	{% set url = siteUrl ~ '/faq/' ~ item.id ~ '-' ~ item.slug %}
+    {% set list = list|merge([{
+        '@type': 'ListItem',
+        'position': loop.index,
+        'item': {
+        '@type': 'WebPage',
+        '@id': url,
+        'url': url,
+        'name': item.title
+        }
+    }]) %}
+{% endfor %}
+
+{% set graph = [
+    {   
+        '@type': 'WebPage',
+        '@id': webpageId,
+        'url': pageUrl,
+        'name': faqSettings.faqTitle,
+        'description': faqSettings.faqDescription,
+        'isPartOf': { '@id': websiteId },
+        'primaryImageOfPage': {
+            '@type': 'ImageObject',
+            'url': ogImage,
+            'width': 1200,
+            'height': 630
+        }
+    },
+    {
+        '@type': 'ItemList',
+        'name': 'Toutes les FAQ',
+        'numberOfItems': list|length,
+        'itemListElement': list
+    }
+] %}
+
+<script type="application/ld+json"> {{ {'@context':'https://schema.org','@graph': graph}|json_encode(constant('JSON_UNESCAPED_UNICODE') b-or constant('JSON_UNESCAPED_SLASHES'))|raw }}</script>

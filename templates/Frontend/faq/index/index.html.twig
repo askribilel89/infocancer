@@ -1,0 +1,32 @@
+{% extends 'Frontend/_layouts.html.twig' %}
+
+{% block title %}{{ faqSettings.faqMetaTitle|raw }}{% endblock %}
+{% block canonical %}{{ siteUrl }}/faq/{% endblock %}
+{% block description %}{{ faqSettings.faqMetaDescription|raw }}{% endblock %}
+{% block OgTitle %}{{ faqSettings.faqMetaTitle|raw }}{% endblock %}
+{% block OgDescription %}{{ faqSettings.faqMetaDescription|raw }}{% endblock %}
+{% block imageSeo %}{{ siteUrl ~ '/uploads/images/infocancer-faq.jpg' }}{% endblock %}
+{% block jsonld %}{% include 'Frontend/faq/index/jsonld.html.twig' %}{% endblock %}
+{% block content %}
+
+	<div class="header-faq" role="banner">
+		<div class="header-faq-content">
+			<h1 id="faq-title" class="header-title">{{ faqSettings.faqTitle }}</h1>
+			<div class="header-description">
+				<p>{{ faqSettings.faqDescription }}</p>
+			</div>
+		</div>
+	</div>
+
+	<section class="faqlisting">
+		<div class="center-content">
+			<div class="faqlisting-content">
+            {% for item in faqlisting %}
+				<h2 class="item">
+					<a class="item-link" href="{{ siteUrl ~ '/faq/' ~ item.id ~ '-' ~ item.slug }}">{{ item.title }}</a>
+				</h2>
+            {% endfor %}
+			</div>
+		</div>
+	</section>
+{% endblock %}

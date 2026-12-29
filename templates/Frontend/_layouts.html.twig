@@ -1,0 +1,145 @@
+{% set infoHomePages = global_service.getInfosHomePage() %}
+{% set infoLastNew = global_service.getLastDateOfNews() %}
+{% set menuPrincipale = global_service.getMenuPrincipal() %}
+<!DOCTYPE html>
+<html lang="fr">
+	<head>
+		{% if app.environment == 'prod' %}
+			<!-- Matomo -->
+			<script>
+				var _paq = window._paq = window._paq || [];
+				/* tracker methods like "setCustomDimension" should be called before "trackPageView" */
+				_paq.push(['trackPageView']);
+				_paq.push(['enableLinkTracking']);
+				(function () {
+				var u = "https://www.arcagy.org/infocancer/matomo/";
+				_paq.push([
+				'setTrackerUrl',
+				u + 'matomo.php'
+				]);
+				_paq.push(['setSiteId', '1']);
+				var d = document,
+				g = d.createElement('script'),
+				s = d.getElementsByTagName('script')[0];
+				g.async = true;
+				g.src = u + 'matomo.js';
+				s.parentNode.insertBefore(g, s);
+				})();
+			</script>
+			<!-- End Matomo Code -->
+			<!-- Matomo Tag Manager -->
+			<script>
+				var _mtm = window._mtm = window._mtm || [];
+				_mtm.push({
+				'mtm.startTime': (new Date().getTime()),
+				'event': 'mtm.Start'
+				});
+				(function () {
+				var d = document,
+				g = d.createElement('script'),
+				s = d.getElementsByTagName('script')[0];
+				g.async = true;
+				g.src = 'https://www.arcagy.org/infocancer/matomo/js/container_f1YujfAW_prod_6863e2b24cdae6837fec10b1.js';
+				s.parentNode.insertBefore(g, s);
+				})();
+			</script>
+			<!-- End Matomo Tag Manager -->
+			<!-- Google Tag Manager -->
+			<script>
+				(function (w, d, s, l, i) {
+				w[l] = w[l] || [];
+				w[l].push({'gtm.start': new Date().getTime(), event: 'gtm.js'});
+				var f = d.getElementsByTagName(s)[0],
+				j = d.createElement(s),
+				dl = l != 'dataLayer' ? '&l=' + l : '';
+				j.async = true;
+				j.src = 'https://www.googletagmanager.com/gtm.js?id=' + i + dl;
+				f.parentNode.insertBefore(j, f);
+				})(window, document, 'script', 'dataLayer', 'GTM-MD6QJG8');
+			</script>
+			<!-- End Google Tag Manager -->
+			<meta name="msvalidate.01" content="6ECE15DE2A3EB1BDA135F9DBB6AE0CCF"/>
+			{# <!-- Google tag (gtag.js) -->
+				<script async src="https://www.googletagmanager.com/gtag/js?id=G-X2R7VFVM0N"></script>
+				<script>
+					window.dataLayer = window.dataLayer || [];
+					function gtag() {
+					dataLayer.push(arguments);
+					}
+					gtag('js', new Date());
+	
+					gtag('config', 'G-X2R7VFVM0N');
+				</script>
+								
+				<!--  WWW flux 01. 2024 -->
+				<!-- Google tag (gtag.js) -->
+					<script async src="https://www.googletagmanager.com/gtag/js?id=G-JYL7MM6J5J"></script>
+					<script>
+						window.dataLayer = window.dataLayer || [];
+						function gtag() {
+						dataLayer.push(arguments);
+						}
+						gtag('js', new Date());
+		
+						gtag('config', 'G-JYL7MM6J5J');
+					</script>
+				#}
+
+			<!-- Start cookieyes banner -->
+			<script id="cookieyes" type="text/javascript" src="https://cdn-cookieyes.com/client_data/ddf129b83400ab084bec26d5/script.js"></script>
+			<!-- End cookieyes banner -->
+		{% else %}
+			<!-- Google Tag Manager -->
+			<script>
+				(function (w, d, s, l, i) {
+					w[l] = w[l] || [];
+					w[l].push({'gtm.start': new Date().getTime(), event: 'gtm.js'});
+					var f = d.getElementsByTagName(s)[0],
+					j = d.createElement(s),
+					dl = l != 'dataLayer' ? '&l=' + l : '';
+					j.async = true;
+					j.src = 'https://www.googletagmanager.com/gtm.js?id=' + i + dl;
+					f.parentNode.insertBefore(j, f);
+					})(window, document, 'script', 'dataLayer', 'GTM-TSL9VPB4');
+			</script>
+			<!-- End Google Tag Manager -->
+		{% endif %}
+		
+		<meta charset="UTF-8"><meta http-equiv="Content-Type" content="text/html; charset=UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/>{{ render(controller('App\\Controller\\Frontend\\SchemaOrgController::generateScriptSchemaOrg')) }}
+		{% block jsonld %}{% endblock %}
+		{% block schemaAricle %}{% endblock %}
+		{% set _pageTitle %}{% block title %}{% endblock %}{% endset %}
+		{% set _pageDescription %}{% block description %}{% endblock %}{% endset %}
+		{% set _ogTitle %}{% block OgTitle %}{% endblock %}{% endset %}
+		{% set _ogDescription %}{% block OgDescription %}{% endblock %}{% endset %}
+		<link rel="icon" type="image/svg" href="{{asset('custom-bo/favicon-infocancer.svg')}}"/><title>{{ _pageTitle|striptags|trim }}</title><link rel="canonical" href="{% block canonical %}{% endblock %}"/><meta name="description" content="{{ _pageDescription|striptags|trim|e('html') }}"/><meta property="og:type" content="{% block OgType %}website{% endblock %}"/><meta property="og:title" content="{{ _ogTitle|striptags|trim|e('html') }}"/> {% block OgAuthor %}{% endblock %}
+		<meta property="og:description" content="{{ _ogDescription|striptags|trim|e('html') }}"/><meta name="keywords" content="Mots clé InfoCancer - Google : Infocancer, info cancer, infocancer.org, arcagy, cancer des os, Cyberknife®, cancer du pancréas, cancer pancréas, www.info-cancer.com, leucémie ou myélome, cancer de l&#039;œsophage, cancer du foie, info cancer, cancer du larynx, cancer du pancréas, cancer du rein, cancer info, cancer os, cancer pancréas, cancer.org, des informations sur le cancer, groupe gineco, info cancer.org, info-cancer, infocancer nexenservice, leucemie lymphoide chronique, lymphome non hodgkinien, www.infocancer.org/, cancer col utérus, cancer de l&#039;ovaire, cancer des os décès, cancer des tissus mous, cancer du foie et du pancréas, cancer du rein et poumon, ginéco, hodgkin, image cancer du colon et foie, info cancer, info cancer arcagy, info cancer du pancréas, info cancer.com, info cncer, infocancer arcagy, infocancer myélome, infocancer.fr, infocancer;org, information sur le cancer, leucemie myéloïde, leucémie lymphoide chronique Mots clé InfoCancer - Constant : Voies aériennes, Cancers de la Gorge (larynx), Autres cancers ORL, Cancers du Poumon, Mésothéliome pleural, Appareil digestif, Cancer de l&#039;Œsophage, Cancer de l&#039;Estomac (gastrique), Cancer du côlon &amp; du rectum, Autres cancers du tube digestif, Cancer du Pancréas, Cancer du Foie (hépatome), Cancer voies biliaires &amp; vésicule, Rein et voies urinaires, Cancer du Rein, Cancer de la Vessie, Cancers féminins, Cancer du sein, Cancer de l&#039;ovaire, Cancer du col de l&#039;utérus, Cancer du corps de l&#039;utérus, Autres cancers gynécologiques, Cancers masculins, Cancer de la prostate, Cancer du testicule, Autres cancers, Cancer de la thyroïde, Tumeurs cérébrales, Cancers de la peau hors mélanome, Mélanomes, Sarcomes des tissus mous, Ostéosarcome &amp; cancers des os, Cancers du sang – hémopathies, Leucémies Aiguës, LA, Leucémie Lymphoïde Chronique, LLC, Leucémie Myéloïde Chronique, LMC, Maladie de Hodgkin, Lymphomes non hodgkiniens, Myélome Multiple, MM, Cancers de l&#039;enfant, Avant propos, Les facteurs de risque, La tumeur de Wilms, Les tumeurs cérébrales, L&#039;hépatoblastome, En Savoir Plus, Cancer, Le cancer en chiffres..., Qu&#039;est ce que le cancer ?, La dénomination des tumeurs, Les marqueurs tumoraux, Les échelles de performance &amp; L&#039;état général, Imagerie médicale, L&#039;échographie, La radiographie, La tomodensitographie ou scanner, L&#039;Imagerie en Resonnance Magnétique, La sintigraphie, La tomographie par émission de position « TEP », Recherche clinique, Les objectifs, Le cadre légal, La recherche clinique en pratique, Ce que vous devez impérativement savoir, La mise au point d&#039;un nouveau traitement, Les techniques utilisées, La pharmacovigilance, Les critères de jugement, Le registre des essais cliniques français, Sexualité &amp; cancer, Soyons francs, Dans les deux sexes, La fertilité après, Grossesse &amp; cancer, Vos questions, Médecines alternatives, Qu&#039;entend-t-on par ce terme?, Vous êtes tenté, vous n&#039;êtes pas seul, Vos questions, L&#039;acuponcture et l&#039;homéopathie, L&#039;ostéopathie, Les méthodes de soutien, Les méthodes de relaxation, La diététique, Résumons-nous..., Quelques adresses, Traitements, Données générales, Traitements locorégionaux, Chirurgie, Radiothérapie, Traitements systémiques, Chimiothérapie, Hormonothérapie, Immunothérapie, Chimiothérapies ciblées, Greffes, Les lois de la transplantation, Les différents types de rejet, Les greffes de moelle osseuse, La réaction du greffon contre l&#039;hôte, Les transplantations d&#039;organes, Prise en charge de la douleur, Les douleurs, Les principes de la prise en charge, Les traitements médicamenteux, Les approches non médicamenteuses, Les centres antidouleur, Quelques liens utiles, Infos pratiques, Des conseils pour gérer l&#039;annonce du diagnostic, Démarches sociales, La prise en charge, L&#039;impact professionnel, La réinsertion, La C.D.A.P.H, La Convention AERAS, Pour vous aider..., Organisation de la cancérologie en France, Le plan cancer en France, L&#039;organisation des soins, Votre prise en charge, Pour vous aider..., Quelques adresses utiles, Cancers professionnels, Les bases, La reconnaissance en maladie professionnelle, Les cancers indemnisés, Quelques adresses utiles, Qui sommes nous ?, ARCAGY GINECO, Copyright, Nous aider ..., Liens, Associations de malades, Associations de lutte contre le cancer, Associations francophones, Associations de soutien, Associations pour les cancers féminins, Associations de Gastro-entérologie, Associations pour les laryngectomisés, Sites hématologie (leucémies &amp; lymphomes), Important, Charte de qualité, Organisations scientifiques, Autres liens utiles, Contact Mots clé InfoCancer - Contenu textes scientifique : sein, vagin, ovaire, ovaires, ovarien, endomètre, endometre, rectum, colon, mélanome, mélanome, melanome, os, gorge, parotide, hodgkin, testicule, thyroïde, thyroide, LA, LLC, LMC, MM, LAL, LAM, TNM, FOLFOX, GVHD, FOLFIRI, VHL, EGFR, VEGFR, BCG, MGUS, SBR, FEC, GLIVEC, rechute, cancerogene, tumeur de grade 3, hormonodependant, chimiothérapie, chimiotherapie, ligne de chimiotherapie, lobulaire, greffe de moelle osseuse, mucite, canalaire, laryngectomie, chirurgie reconstructrice, stadification, papilloma, intravesical, gliome, thérapie ciblée, wilms, hormonothérapie, extemporané, inhibiteurs de l&#039;aromatase, herceptin, tumorectomie, folliculaire, indolent, cytoreduction, second regard, mesotheliome, adenocarcinome, traitement d&#039;induction, lymphome du manteau, thalidomide, bague à chaton, barett, métastase hepatique, recepteur hormonaux, biopsie du col, broncho-alveolaire, neutropenie, rémission complete, mammographie, à petites cellules, tumeur germinale, despitage du cancer, frottis de depistage, prevention du cancer, cancers professionnels, cancer professionnel, vommissements, , association de malades, gamma-knife, cancer de l&#039;anus, erwing, kahler, hodgkin,meningiome, immunoglobuline, sezary, mycosis, breslow, baso-cellulaire, cancer gastrique, neo-adjuvant, adjuvant,radiothérapie, cancer de la fracture pathologique, infocancer, info cancer, info-cancer, Cancer Info, infocancer.org, infocancer.fr, info cancer ARCAGY, info, information, information cancer, info patients, soutien, Plan cancer, malade du cancer, malades du cancer, question sur le cancer, questions sur le cancer, types de cancer, prise en charge cancer, dépistage du cancer, prévention du cancer, lutte contre le cancer"><meta property="og:url" content="{{ current_request.getCurrentRequest().getSchemeAndHttpHost() ~ current_request.getCurrentRequest().getRequestUri() }}"/><meta property="og:site_name" content="Infocancer"/><meta property="og:image" content="{% block imageSeo %}{% endblock %}"/><meta property="og:image:width" content="1200"/><meta property="og:image:height" content="630"/><meta property="article:published_time" content="{% block publishedTime %}{% endblock %}"/><meta property="article:modified_time" content="{% block modifiedTime %}{% endblock %}"/><meta property="og:locale" content="fr_FR"/><link rel="stylesheet" href="{{ asset('frontend/build/css/style.min.css') }}?v={{versioning}}"/> {% block stylesheets %}{% endblock %}
+		</head>
+		<body>
+			{% if app.environment == 'prod' %}
+				<!-- Google Tag Manager (noscript) -->
+				<noscript>
+					<iframe src="https://www.googletagmanager.com/ns.html?id=GTM-MD6QJG8" height="0" width="0" style="display:none;visibility:hidden"></iframe>
+				</noscript>
+				<!-- End Google Tag Manager (noscript) -->
+			{% else %}
+				<!-- Google Tag Manager (noscript) -->
+				<noscript>
+					<iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TSL9VPB4" height="0" width="0" style="display:none;visibility:hidden"></iframe>
+				</noscript>
+				<!-- End Google Tag Manager (noscript) -->
+			{% endif %}
+
+			<!-- header inclut navbar and header -->
+			{% include 'Frontend/generale/header.html.twig' %}
+			<main id="main">
+				{% include 'Frontend/Pages/home/include/help.html.twig' %}
+				{% block content %}{% endblock %}
+			</main>
+			{% include 'Frontend/generale/footer.html.twig' %}
+
+			<script src="{{ asset('frontend/build/js/vendor.min.js') }}?v={{versioning}}"></script>
+			<script src="{{ asset('frontend/build/js/custom.min.js') }}?v={{versioning}}"></script>
+			{% block javascripts %}{% endblock %}
+		</body>
+	</html>

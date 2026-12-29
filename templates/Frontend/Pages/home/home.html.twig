@@ -1,0 +1,28 @@
+{% extends 'Frontend/_layouts.html.twig' %}
+{% set lastPosts = global_service.getLastPosts() %}
+{% set Host = siteUrl %}
+
+{% block title %}{{  infoHomePage['metaTitle']|raw }}{% endblock %}
+{% block canonical %}{{ siteUrl }}/{% endblock %}
+{% block description %}{{ infoHomePage['metaDescription']|raw }}{% endblock %}
+{% block OgTitle %}{% if infoHomePage['metaTitle'] is not null %}{{ infoHomePage['metaTitle']|raw}}{% endif %}{% endblock %}
+
+{% block OgDescription %}{% if infoHomePage['metaDescription'] is not null %}{{ infoHomePage['metaDescription']|raw }}{% endif %}{% endblock %}
+
+{% block imageSeo %}{% if infoHomePage['imageSeo'] is not null %}{% set imagePath = infoHomePage['imageSeo'] %}{% if imagePath starts with '/efconnect' %}{% set fullImageUrl = Host ~  imagePath %}{% else %}{% set fullImageUrl =   imagePath %}{% endif %}{{ fullImageUrl }}{% endif %}{% endblock %}
+
+
+{% block stylesheets %}
+
+{% endblock %}
+{% block content %}
+{% if app.user %}
+	{% include 'Frontend/generale/__button_edit_page.html.twig' %}
+{% endif %}
+  {% include 'Frontend/Pages/home/include/hero-home.html.twig' %}
+  {% include 'Frontend/generale/last-posts.html.twig' %}
+{% endblock %}
+
+{% block javascripts %}
+
+{% endblock %}

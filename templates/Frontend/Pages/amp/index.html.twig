@@ -1,0 +1,1143 @@
+<!doctype html>
+
+<html amp="" lang="fr">
+	{% set lastPosts = global_service.getLastPosts() %}
+	{% set infoHomePages = global_service.getInfosHomePage() %}
+	{% set menuPrincipale = global_service.getMenuPrincipal() %}
+	{% set footerDescription = infoHomePages['settings'].footerDescription %}
+	{% set logoOne = infoHomePages['settings'].logoOne %}
+	{% set altImageOne = infoHomePages['settings'].altImageOne %}
+	{% set linkImageOne = infoHomePages['settings'].linkImageOne %}
+	{% set logoTwo = infoHomePages['settings'].logoTwo %}
+	{% set altImageTwo = infoHomePages['settings'].altImageTwo %}
+	{% set linkImageTwo = infoHomePages['settings'].linkImageTwo %}
+	{% set pagesCms = infoHomePages['PagesCms'] %}
+	{% set host = siteUrl %}
+
+	<head>
+		<meta charset="utf-8">
+		<script async custom-element="amp-carousel" src="https://cdn.ampproject.org/v0/amp-carousel-0.2.js"></script>
+		<style amp-boilerplate>
+			body {
+				-webkit-animation: -amp-start 8s steps(1, end) 0s 1 normal both;
+				-moz-animation: -amp-start 8s steps(1, end) 0s 1 normal both;
+				-ms-animation: -amp-start 8s steps(1, end) 0s 1 normal both;
+				animation: -amp-start 8s steps(1, end) 0s 1 normal both
+			}
+			@-webkit-keyframes -amp-start {
+				from {
+					visibility: hidden
+				}
+				to {
+					visibility: visible
+				}
+			}
+			@-moz-keyframes -amp-start {
+				from {
+					visibility: hidden
+				}
+				to {
+					visibility: visible
+				}
+			}
+			@-ms-keyframes -amp-start {
+				from {
+					visibility: hidden
+				}
+				to {
+					visibility: visible
+				}
+			}
+			@-o-keyframes -amp-start {
+				from {
+					visibility: hidden
+				}
+				to {
+					visibility: visible
+				}
+			}
+			@keyframes -amp-start {
+				from {
+					visibility: hidden
+				}
+				to {
+					visibility: visible
+				}
+			}
+		</style>
+		<noscript>
+			<style amp-boilerplate>
+				body {
+					-webkit-animation: none;
+					-moz-animation: none;
+					-ms-animation: none;
+					animation: none
+				}
+			</style>
+		</noscript>
+
+		<script async="" src="https://cdn.ampproject.org/v0.js"></script>
+		<!--  Import the `amp-sidebar` component.	-->
+		<script async="" custom-element="amp-sidebar" src="https://cdn.ampproject.org/v0/amp-sidebar-0.1.js"></script>
+		<script async="" custom-element="amp-fit-text" src="https://cdn.ampproject.org/v0/amp-fit-text-0.1.js"></script>
+		<title>{{ infoHomePage['metaTitle']|slice(0 , 65)|striptags|trim }}</title>
+		<meta name="description" content="{{ infoHomePage['metaDescription']|slice(0 , 160)|striptags|trim|e('html') }}">
+		<meta name="keywords" content="Mots clé InfoCancer - Google : Infocancer, info cancer, infocancer.org, arcagy, cancer des os, Cyberknife®, cancer du pancréas, cancer pancréas, www.info-cancer.com, leucémie ou myélome, cancer de l'œsophage, cancer du foie, info cancer, cancer du larynx, cancer du pancréas, cancer du rein, cancer info, cancer os, cancer pancréas, cancer.org, des informations sur le cancer, groupe gineco, info cancer.org, info-cancer, infocancer nexenservice, leucemie lymphoide chronique, lymphome non hodgkinien, www.infocancer.org/, cancer col utérus, cancer de l'ovaire, cancer des os décès, cancer des tissus mous, cancer du foie et du pancréas, cancer du rein et poumon, ginéco, hodgkin, image cancer du colon et foie, info cancer, info cancer arcagy, info cancer du pancréas, info cancer.com, info cncer, infocancer arcagy, infocancer myélome, infocancer.fr, infocancer;org, information sur le cancer, leucemie myéloïde, leucémie lymphoide chronique Mots clé InfoCancer - Constant : Voies aériennes, Cancers de la Gorge (larynx), Autres cancers ORL, Cancers du Poumon, Mésothéliome pleural, Appareil digestif, Cancer de l'Œsophage, Cancer de l'Estomac (gastrique), Cancer du côlon &amp; du rectum, Autres cancers du tube digestif, Cancer du Pancréas, Cancer du Foie (hépatome), Cancer voies biliaires &amp; vésicule, Rein et voies urinaires, Cancer du Rein, Cancer de la Vessie, Cancers féminins, Cancer du sein, Cancer de l'ovaire, Cancer du col de l'utérus, Cancer du corps de l'utérus, Autres cancers gynécologiques, Cancers masculins, Cancer de la prostate, Cancer du testicule, Autres cancers, Cancer de la thyroïde, Tumeurs cérébrales, Cancers de la peau hors mélanome, Mélanomes, Sarcomes des tissus mous, Ostéosarcome &amp; cancers des os, Cancers du sang – hémopathies, Leucémies Aiguës, LA, Leucémie Lymphoïde Chronique, LLC, Leucémie Myéloïde Chronique, LMC, Maladie de Hodgkin, Lymphomes non hodgkiniens, Myélome Multiple, MM, Cancers de l'enfant, Avant propos, Les facteurs de risque, La tumeur de Wilms, Les tumeurs cérébrales, L'hépatoblastome, En Savoir Plus, Cancer, Le cancer en chiffres..., Qu'est ce que le cancer ?, La dénomination des tumeurs, Les marqueurs tumoraux, Les échelles de performance &amp; L'état général, Imagerie médicale, L'échographie, La radiographie, La tomodensitographie ou scanner, L'Imagerie en Resonnance Magnétique, La sintigraphie, La tomographie par émission de position « TEP », Recherche clinique, Les objectifs, Le cadre légal, La recherche clinique en pratique, Ce que vous devez impérativement savoir, La mise au point d'un nouveau traitement, Les techniques utilisées, La pharmacovigilance, Les critères de jugement, Le registre des essais cliniques français, Sexualité &amp; cancer, Soyons francs, Dans les deux sexes, La fertilité après, Grossesse &amp; cancer, Vos questions, Médecines alternatives, Qu'entend-t-on par ce terme?, Vous êtes tenté, vous n'êtes pas seul, Vos questions, L'acuponcture et l'homéopathie, L'ostéopathie, Les méthodes de soutien, Les méthodes de relaxation, La diététique, Résumons-nous..., Quelques adresses, Traitements, Données générales, Traitements locorégionaux, Chirurgie, Radiothérapie, Traitements systémiques, Chimiothérapie, Hormonothérapie, Immunothérapie, Chimiothérapies ciblées, Greffes, Les lois de la transplantation, Les différents types de rejet, Les greffes de moelle osseuse, La réaction du greffon contre l'hôte, Les transplantations d'organes, Prise en charge de la douleur, Les douleurs, Les principes de la prise en charge, Les traitements médicamenteux, Les approches non médicamenteuses, Les centres antidouleur, Quelques liens utiles, Infos pratiques, Des conseils pour gérer l'annonce du diagnostic, Démarches sociales, La prise en charge, L'impact professionnel, La réinsertion, La C.D.A.P.H, La Convention AERAS, Pour vous aider..., Organisation de la cancérologie en France, Le plan cancer en France, L'organisation des soins, Votre prise en charge, Pour vous aider..., Quelques adresses utiles, Cancers professionnels, Les bases, La reconnaissance en maladie professionnelle, Les cancers indemnisés, Quelques adresses utiles, Qui sommes nous ?, ARCAGY GINECO, Copyright, Nous aider ..., Liens, Associations de malades, Associations de lutte contre le cancer, Associations francophones, Associations de soutien, Associations pour les cancers féminins, Associations de Gastro-entérologie, Associations pour les laryngectomisés, Sites hématologie (leucémies &amp; lymphomes), Important, Charte de qualité, Organisations scientifiques, Autres liens utiles, Contact Mots clé InfoCancer - Contenu textes scientifique : sein, vagin, ovaire, ovaires, ovarien, endomètre, endometre, rectum, colon, mélanome, mélanome, melanome, os, gorge, parotide, hodgkin, testicule, thyroïde, thyroide, LA, LLC, LMC, MM, LAL, LAM, TNM, FOLFOX, GVHD, FOLFIRI, VHL, EGFR, VEGFR, BCG, MGUS, SBR, FEC, GLIVEC, rechute, cancerogene, tumeur de grade 3, hormonodependant, chimiothérapie, chimiotherapie, ligne de chimiotherapie, lobulaire, greffe de moelle osseuse, mucite, canalaire, laryngectomie, chirurgie reconstructrice, stadification, papilloma, intravesical, gliome, thérapie ciblée, wilms, hormonothérapie, extemporané, inhibiteurs de l'aromatase, herceptin, tumorectomie, folliculaire, indolent, cytoreduction, second regard, mesotheliome, adenocarcinome, traitement d'induction, lymphome du manteau, thalidomide, bague à chaton, barett, métastase hepatique, recepteur hormonaux, biopsie du col, broncho-alveolaire, neutropenie, rémission complete, mammographie, à petites cellules, tumeur germinale, despitage du cancer, frottis de depistage, prevention du cancer, cancers professionnels, cancer professionnel, vommissements, , association de malades, gamma-knife, cancer de l'anus, erwing, kahler, hodgkin,meningiome, immunoglobuline, sezary, mycosis, breslow, baso-cellulaire, cancer gastrique, neo-adjuvant, adjuvant,radiothérapie, cancer de la fracture pathologique, infocancer, info cancer, info-cancer, Cancer Info, infocancer.org, infocancer.fr, info cancer ARCAGY, info, information, information cancer, info patients, soutien, Plan cancer, malade du cancer, malades du cancer, question sur le cancer, questions sur le cancer, types de cancer, prise en charge cancer, dépistage du cancer, prévention du cancer, lutte contre le cancer">
+		<meta property="og:url" content="{{siteUrl}}">
+		<meta property="og:type" content="website"/>
+		<meta property="og:title" content="{{ infoHomePage['metaTitle']|slice(0 , 65)|striptags|trim|e('html') }}">
+		<meta property="og:description" content="{{ infoHomePage['metaDescription']|slice(0 , 160)|striptags|trim|e('html') }}">
+		<meta property="og:image" content="{{host}}/uploads/images/img/LOCALISATIONS/IMAGE-HOME-INFOCANCER.png">
+		<meta property="og:locale" content="fr_FR">
+		<link rel="icon" type="image/png" href="{{host}}/custom-bo/favicon-infocancer.svg">
+		<link rel="canonical" href="{{ path('amp_page') }}">
+		<link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css">
+		<script async custom-element="amp-accordion" src="https://cdn.ampproject.org/v0/amp-accordion-0.1.js"></script>
+		<script async custom-element="amp-form" src="https://cdn.ampproject.org/v0/amp-form-0.1.js"></script>
+		<script async custom-element="amp-analytics" src="https://cdn.ampproject.org/v0/amp-analytics-0.1.js"></script>
+		<meta name="viewport" content="width=device-width,minimum-scale=1,initial-scale=1">
+		<style amp-custom>
+			@keyframes frame-position-first-spin {
+				0% {
+					transform: translateX(0)
+				}
+
+				to {
+					transform: translateX(-1440px)
+				}
+			}
+
+			@keyframes frame-position-infinite-spin {
+				0% {
+					transform: translateX(-1440px)
+				}
+
+				to {
+					transform: translateX(-4272px)
+				}
+			}
+
+			/*style 2*/
+
+			@font-face {
+				font-family: "Raleway-Medium";
+				src: url({{asset('frontend/build/inc/fonts/Raleway-Medium.ttf') }});
+
+			}
+
+			@font-face {
+				font-family: "STIXTwoText-Regular";
+
+
+				src: url({{asset('frontend/build/inc/fonts/STIXTwoText-Regular.ttf') }});
+
+
+			}
+
+			@font-face {
+				font-family: "Raleway-SemiBold";
+
+				src: url({{asset('frontend/build/inc/fonts/Raleway-SemiBold.ttf') }});
+
+
+			}
+
+			amp-sidebar {
+				width: 300px;
+				padding-right: 10px;
+				background-color: #ffffffe8;
+				height: 100%;
+				min-height: 100vh;
+				max-height: 100%;
+			}
+
+			.nested-accordion {
+				background-color: transparent;
+				border: none;
+				color: #000;
+				font-size: 15px;
+				font-family: "Raleway-Medium";
+				font-weight: normal;
+				padding: 12px 0;
+
+			}
+
+			.black {
+				background-color: transparent;
+				border: none;
+				color: #000;
+				font-size: 15px;
+				font-family: "Raleway-Medium";
+
+			}
+
+			amp-sidebar > ul > li > amp-accordion > section > .nested-accordion {
+				padding: 15px;
+				color: #000;
+				font-family: 'Raleway-Medium';
+				font-weight: normal;
+
+
+				font-size: 18px;
+			}
+
+			.nested-accordion:focus {
+				outline: none;
+			}
+
+			.amp-sidebar-image {
+				line-height: 100px;
+				vertical-align: middle;
+
+			}
+
+			.amp-close-image {
+				top: 11px;
+				left: 89%;
+				cursor: pointer;
+				z-index: 4;
+			}
+
+
+			amp-sidebar ul {
+				padding-left: 10px;
+				padding-bottom: 20px;
+			}
+
+			amp-sidebar .list-menu {
+				min-height: 270vh;
+				overflow: auto;
+			}
+
+
+			amp-sidebar li {
+				margin-left: 10px;
+				margin-top: 0;
+				list-style: none;
+				font-size: 13px;
+				text-transform: uppercase;
+				color: #d96c39;
+			}
+
+			amp-sidebar li a {
+				color: #d96c39;
+				text-decoration: none;
+				padding: 10px 0;
+
+				display: block;
+				font-size: 13px;
+				font-family: 'Raleway-Medium';
+
+
+			}
+
+			amp-img:focus {
+				outline: none;
+			}
+
+
+			.previewOnly {
+				font-weight: bold;
+			}
+
+			#sidebar-right nav.amp-sidebar-toolbar-target-shown {
+				display: none;
+			}
+
+			/****menu****/
+			.button_container {
+				background: transparent;
+				border: none;
+				position: relative;
+				left: 25px;
+				top: 16px;
+				font-weight: 100;
+				color: #d96c39;
+				cursor: pointer;
+				height: 27px;
+				width: 35px;
+			}
+
+			.button_container:hover {
+				opacity: 0.7;
+			}
+
+			.button_container span {
+				background: #d96c39;
+				border: none;
+				height: 2px;
+				width: 100%;
+				position: absolute;
+				top: 0;
+				left: 0;
+				cursor: pointer;
+			}
+
+			.button_container span:nth-of-type(2) {
+				top: 9px;
+			}
+
+			.button_container span:nth-of-type(3) {
+				top: 18px;
+			}
+
+			.button_container:focus {
+				outline: none;
+			}
+
+			/***marwen style ***/
+			* {
+				margin: 0;
+				padding: 0;
+			}
+
+			body {
+				font-size: 12px;
+				margin: 0;
+				background-color: #fff;
+				color: #000;
+
+			}
+
+			h2 {
+				padding: 0;
+				margin: 0;
+			}
+
+			.clear {
+				clear: both
+			}
+
+			.center-content {
+				width: calc(100% - 30px);
+				position: static;
+				margin: 0 auto;
+			}
+
+			.top-header .logo {
+				float: none;
+				text-align: center;
+				width: 50%;
+				margin: auto;
+				padding-top: 16px;
+			}
+
+			.top-header .logo img {
+				width: 100%;
+				height: 100%;
+			}
+
+			.top-header .logo a {
+				width: 100%;
+				display: block;
+				padding: 15px 0;
+			}
+
+			.top-header .logo a .logo-amp-img {
+				height: 100%;
+				width: 100%;
+			}
+
+			.search {
+				width: 65%;
+				text-align: center;
+				position: relative;
+				position: absolute;
+				right: 0;
+				top: 15px;
+				max-width: 555px;
+				margin-left: auto;
+			}
+
+			#recherche_mot_cle {
+				width: 100%;
+				display: flex;
+
+			}
+
+			#recherche_mot_cle .ampstart-input {
+				width: 100%;
+			}
+
+			#recherche_mot_cle input#input_recherche {
+				border: 1px solid #d96c39;
+				width: 100%;
+				height: 23px;
+				font-size: 0.8em;
+				text-align: center;
+				border-radius: 0;
+				-webkit-appearance: none;
+				-webkit-border-radius: 0
+			}
+
+			#recherche_mot_cle input#input_recherche::-webkit-input-placeholder {
+				font-size: 9px;
+			}
+
+			#recherche_mot_cle input#input_recherche::-moz-placeholder {
+				font-size: 9px;
+			}
+
+			#recherche_mot_cle input#input_recherche:-ms-input-placeholder {
+				font-size: 9px;
+			}
+
+			#recherche_mot_cle input#input_recherche:-moz-placeholder {
+				font-size: 9px;
+			}
+
+			#recherche_mot_cle input#input_recherche:focus {
+				outline: none;
+			}
+
+			#recherche_mot_cle input#submit {
+				border: none;
+				color: white;
+
+				font-size: 10px;
+				height: 23px;
+				background-color: #d96c39;
+				padding: 2px 6px;
+				-webkit-appearance: none;
+				-webkit-border-radius: 0;
+				width: 100%;
+				max-width: 40px;
+			}
+
+			#recherche_mot_cle input#submit:hover {
+				cursor: pointer;
+			}
+
+			/****hero ****/
+			.hero {
+				position: relative;
+				background-color: #f7f0e8;
+				margin-left: -15px;
+				margin-right: -15px;
+
+
+			}
+
+			.hero a {
+				position: relative;
+				min-height: 300px;
+				width: 100%;
+				display: block;
+			}
+
+			.hero a amp-img {
+				position: absolute;
+				top: 0;
+				bottom: 0;
+				right: -25px;
+				max-width: 300px;
+				width: 100%;
+			}
+
+			.hero img {
+				width: 100%;
+				height: auto;
+				display: block;
+			}
+
+			.bottom-left {
+				position: absolute;
+				color: #66b8dc;
+				font-family: 'Raleway-Medium';
+				font-size: 12px;
+				letter-spacing: 1px;
+				left: 15px;
+				top: 50%;
+				transform: translateY(-50%);
+				max-width: 300px;
+			}
+
+			.bottom-left h1 {
+				font-family: "STIXTwoText-Regular";
+				font-weight: normal;
+
+
+			}
+
+			.bottom-left .text-last-update {
+				display: block;
+				margin-top: 15px;
+				color: #d96c39;
+				text-transform: uppercase;
+			}
+
+
+			.bottom-left .date-last-update {
+				display: block;
+				color: #d96c39;
+				text-transform: uppercase;
+
+			}
+
+			.bottom-left br {
+				display: none;
+			}
+
+			/***last post ***/
+			.last-post-update {
+
+				position: relative;
+				max-width: 320px;
+				width: 100%;
+				min-height: 275px;
+				padding: 15px;
+				margin: 15px auto;
+				display: block;
+				background-color: #f7f0e8;
+
+			}
+
+			.update-content {
+				display: flex;
+				flex-wrap: wrap;
+				justify-content: space-between;
+				align-items: center;
+			}
+
+			.last-post-update p {
+				font-size: 11px;
+				margin-bottom: 15px;
+			}
+
+			.last-post-update .category-title {
+				background-color: #d96c39;
+				padding: 5px 0;
+			}
+
+			.last-post-update .category-title,
+			.last-post-update .post-title {
+				margin-bottom: 6px;
+			}
+
+			.last-post-update .category-title a {
+				color: white;
+				font-size: 15px;
+				line-height: 1.2;
+				letter-spacing: 2px;
+				text-decoration: none;
+				font-weight: bold;
+				text-align: center;
+				display: block;
+				text-transform: uppercase;
+				font-family: "Raleway-SemiBold";
+
+			}
+
+			.last-post-update .post-title a {
+				color: #344545;
+				padding: 0;
+				margin: 30px 5px 5px 0;
+				text-decoration: none;
+				font-weight: bold;
+				font-size: 20px;
+				display: block;
+				line-height: 1.3;
+
+			}
+
+			.last-post-update .post-content {
+				position: relative;
+				margin-top: 33px;
+
+			}
+
+			.last-post-update .post-content p a {
+				font-family: "STIXTwoText-Regular";
+				font-size: 17px;
+				line-height: 1.2;
+				color: #344545;
+				padding: 0;
+				margin: 0;
+				text-decoration: none;
+			}
+
+			.last-post-update a.read-more {
+				color: #344545;
+				font-size: 17px;
+				font-style: italic;
+				font-weight: bold;
+				padding: 0;
+				margin: 0;
+				text-decoration: none;
+				font-family: "STIXTwoText-Bold";
+
+			}
+
+			.content .main-row h2 {
+				color: #d96c39;
+				line-height: 1.9;
+				background: none;
+				font-size: 30px;
+				text-align: center;
+				/*border-left: solid 0.3px rgba(255, 255, 255, 0.99);*/
+
+			}
+
+			/* .content .main-row {
+						background-color: #66b8dc;
+					} */
+
+			.content .main-row .first-block {
+				padding-bottom: 15px;
+				margin-top: 2px;
+			}
+
+			.content .main-row .second-block {
+				background-color: #f7f0e8;
+				margin-left: -15px;
+				margin-right: -15px;
+				padding: 15px;
+
+			}
+
+			/*css footer */
+			.second-block .footer-top {
+				/*min-height: 90px;*/
+				padding-bottom: 20px;
+				border-bottom: 1px solid black;
+
+			}
+
+
+			.footer-right {
+				max-width: 500px;
+				width: 100%;
+			}
+
+			.items-footer-right {
+				display: flex;
+				justify-content: space-between;
+				align-items: center;
+			}
+
+			.items-footer-right .item {
+				cursor: pointer;
+				display: flex;
+				justify-content: space-between;
+				align-items: center;
+				text-decoration: none;
+			}
+
+			.items-footer-right .item .text {
+				font-size: 14px;
+				color: #000;
+				font-family: 'Raleway-SemiBold';
+
+			}
+
+			.img-item {
+				width: 40px;
+				margin-right: 20px;
+			}
+
+			/*end css footer */
+
+			.content .main-row .association {
+				padding-top: 20px;
+			}
+
+			.content .main-row .association .association-content,
+			.content .main-row .association .update .update-content {
+				padding-left: 9px;
+			}
+
+			.content .main-row .association .association-content {
+				padding-left: 9px;
+				margin-top: 7px;
+				min-height: 98px;
+				padding-right: 9px;
+			}
+
+			.association-content .logo-one,
+			.association-content .logo-two {
+
+				width: 200px;
+				margin: 15px auto 0;
+				height: 70px;
+			}
+			.association-content .logo-one amp-img,
+			.association-content .logo-two amp-img {
+				height: 100%;
+				width: 100%;
+			}
+
+			.main-row .title {}
+
+			.association .title h2 {
+				font-size: 16px;
+				line-height: 1.2;
+				color: #344545;
+				font-family: 'STIXTwoText-SemiBold';
+				text-align: left;
+				font-style: italic;
+
+
+			}
+
+			.association-content p,
+			.association-content p a {
+				color: #d96c39;
+				padding: 6px 0 0;
+				margin: 0;
+				font-size: 11px;
+				line-height: 1;
+				text-transform: none;
+				font-weight: bold;
+				color: #d96c39;
+				text-decoration: none;
+
+			}
+
+			.association-content a {
+				display: block;
+				margin-top: 15px;
+			}
+
+			.association-content a .imagyn-footer {
+				height: 95px;
+				width: 290px;
+			}
+
+
+			.content .main-row .association img {
+				-o-object-fit: cover;
+				object-fit: cover;
+				-o-object-position: center;
+				object-position: center;
+				height: 100%;
+				width: 100%;
+
+			}
+
+			.social-media {
+				float: left;
+				width: 50%;
+			}
+
+			.social-media .title .twitter-icon img {
+				width: 10px;
+			}
+
+			.social-media .social-media-content {
+				padding-left: 9px;
+				position: relative;
+				height: 140px;
+				background-color: #c1e7fe;
+			}
+
+			.twitter-link {
+				display: block;
+				height: 100%;
+				text-decoration: none;
+			}
+
+			.social-media .social-media-content a.twitter_title {
+				color: #d96c39;
+				padding: 6px 0 0;
+				margin: 0 0 15px;
+				text-decoration: none;
+				font-weight: bold;
+				line-height: 14px;
+				display: block;
+				font-size: 12px;
+			}
+
+			.social-media .title a {
+				color: white;
+				text-decoration: none;
+			}
+
+			.social-media .title .twitter-icon {
+				float: right;
+				padding-top: 3px;
+				padding-right: 6px;
+			}
+
+			.social-media .title .twitter-icon img {
+				width: 10px;
+			}
+
+			.social-media .social-media-content p {
+				color: #d96c39;
+				padding: 0;
+				margin: 0;
+				text-decoration: none;
+				font-size: 11px;
+				line-height: 16px;
+			}
+
+			.social-media .social-media-content a.suite {
+				color: #e2007a;
+				text-decoration: none;
+				position: absolute;
+				bottom: 3px;
+			}
+
+			.social-media .social-media-content {
+				height: 175px;
+				padding-left: 7px;
+				padding-right: 11px;
+				position: relative;
+				word-wrap: break-word;
+			}
+
+			.social-media .social-media-content a {
+				font-size: 11px;
+			}
+
+			.social-media h2 {
+				border-left: solid 0.3px rgba(255, 255, 255, 0.99);
+			}
+
+			/*** cookie bar **/
+			.cookiesBar {
+				position: fixed;
+				width: 210px;
+				right: 14px;
+				bottom: 14px;
+				background-color: rgba(255, 255, 255, 0.67);
+				font-family: Arial, sans-serif;
+				font-size: 13px;
+				color: #d96c39;
+				text-align: center;
+				padding: 14px 0;
+			}
+
+			.cookiesBar .button a {
+				position: absolute;
+				left: 10px;
+				top: 15px;
+				width: 12px;
+				height: 12px;
+				display: block;
+				font-size: 0;
+				text-indent: -999999px;
+				background: url('../images/close.png') no-repeat center;
+			}
+
+			.cookiesBar p > a {
+				font-family: Arial, sans-serif;
+				font-size: 12px;
+				color: #d96c39;
+				text-decoration: none;
+				display: block;
+				margin-top: 15px;
+			}
+
+			.cookiesBar .text {
+				padding: 40px 12px 12px;
+				text-align: left;
+				position: relative;
+			}
+
+			.cookiesBar.notVisible {
+				opacity: 0;
+				z-index: -99;
+			}
+
+			footer .footer-content {
+				padding-left: 12px;
+				clear: left;
+				background: #b8d4e2;
+				color: #8e8d90;
+				box-shadow: 0 6px 12px -4px #a2a2a2;
+			}
+
+			footer .footer-content a {
+				color: #8e8d90;
+				text-decoration: none;
+			}
+
+			.links-footer {
+				margin-top: 11px;
+			}
+
+			.links-footer .col1 .img {
+				margin: 0 auto;
+				text-align: center;
+			}
+
+			.links-footer .col1 .text {
+				font-size: 0.75em;
+				width: 180px;
+				color: #8e8d90;
+				margin: 0 auto;
+				text-align: center;
+				line-height: 16px;
+			}
+
+			.links-page .col1 .text {
+				line-height: 16px;
+			}
+
+			.links-footer .col1 .text a {
+				color: #8e8d90;
+			}
+
+			.links-footer .col2 {
+				margin-top: 10px;
+			}
+
+			.links-footer .col2 .text {
+				color: #8e8d90;
+				font-size: 0.75em;
+				text-align: center;
+			}
+
+			.links-footer .col2 a {
+				text-decoration: none;
+			}
+
+			.links-footer .col2 .img {
+				text-align: center;
+				margin-top: 15px;
+			}
+
+			.links-footer .col3 {
+				margin-top: 8px;
+			}
+
+			.links-footer .col3 .img {
+				text-align: center;
+			}
+
+			.links-footer .col1 .img,
+			.links-footer .col2 .img,
+			.links-footer .col3 .img,
+			.links-footer .col1 .text,
+			.links-footer .col2 .text {
+				margin-bottom: 25px;
+			}
+
+			.links-page,
+			.links-footer {
+				padding-top: 20px;
+			}
+
+		</style>
+
+
+
+	</head>
+
+	<body>
+		<amp-analytics type="googleanalytics,googletagmanager">
+			<script type="application/json">
+				{
+																						      "googleanalytics": {
+																						        "vars": {
+																						          "account": "UA-6480674-1"
+																						        },
+																						        "triggers": {
+																						          "trackPageview": {
+																						            "on": "visible",
+																						            "request": "pageview"
+																						          }
+																						        }
+																						      },
+																						      "googletagmanager": {
+																						        "vars": {
+																						          "account": "GTM-MD6QJG8"
+																						        }
+																						      }
+																						    }
+			</script>
+		</amp-analytics>
+
+		<amp-sidebar id="sidebar" layout="nodisplay" side="left">
+			<amp-img class="amp-close-image" src="{{host}}/frontend/build/inc/img/close.svg" width="20" height="20" alt="close sidebar" on="tap:sidebar.close" role="button" tabindex="0"></amp-img>
+
+			<ul>
+				{% for menu in menuPrincipale %}
+					<li>
+						<amp-accordion layout="container" disable-session-states>
+							<section>
+								<h3 class='nested-accordion'>{{menu['label']}}</h3>
+								{% if menu['has_children'] %}
+									<ul class="ampstart-dropdown-items list-reset m0 p0">
+										{% for childrenLvl2 in menu['children'] %}
+											{% if childrenLvl2['has_children'] == false %}
+												<li class="ampstart-dropdown-item">
+													<a class="black" href="{{ siteUrl ~ childrenLvl2['slug'] }}.html/">{{childrenLvl2['label']}}</a>
+												</li>
+											{% else %}
+												<li class="ampstart-dropdown-item">
+													<amp-accordion layout="container" disable-session-states>
+														<section>
+															<!-- test si has children   -->
+															<h4 class='nested-accordion'>{{childrenLvl2['label']}}</h4>
+															{% if childrenLvl2['has_children'] %}
+																<ul class="ampstart-dropdown-items list-reset m0 p0">
+																	{% for childrenLvl3 in childrenLvl2['children'] %}
+																		<li class="ampstart-dropdown-item">
+																			<a href="{{ siteUrl ~ childrenLvl3['slug'] }}.html/">{{childrenLvl3['label']}}</a>
+																		</li>
+																	{% endfor %}
+																</ul>
+															{% else %}
+																<li class="ampstart-dropdown-item">
+																	<a href="{{ siteUrl ~ childrenLvl2['slug'] }}.html/">{{childrenLvl2['label']}}</a>
+																</li>
+															{% endif %}
+														</section>
+													</amp-accordion>
+
+												{% endif %}
+
+											{% endfor %}
+										</ul>
+									{% else %}
+										<li class="ampstart-dropdown-item">
+											<a class="black" href="{{ siteUrl ~ childrenLvl2['slug'] }}.html/">{{childrenLvl2['label']}}</a>
+										</li>
+									{% endif %}
+
+								</section>
+							</amp-accordion>
+						</li>
+
+
+					{% endfor %}
+
+				</ul>
+
+			</amp-sidebar>
+
+			<button on="tap:sidebar.toggle" class="ampstart-btn caps m2 button_container">
+				<span class="top"></span>
+				<span class="middle"></span>
+				<span class="bottom"></span>
+			</button>
+			<div class="main" id="main">
+				<header>
+					<div class="center-content">
+						<div class="top-header">
+							<div class="logo">
+								<a href="{{path('home_page')}}">
+
+									<amp-img src="{{host}}/frontend/build/inc/img/logo.svg" width="135px" height="27.88px" layout="responsive" alt="logo"></amp-img>
+
+								</a>
+							</div>
+							<div class="search">
+								<form method="get" action="{{path('search_amp', {'page': 1})}}" id="recherche_mot_cle" target="_top">
+
+
+									<div class="ampstart-input inline-block relative mb3">
+										<input value="" name="search[query]" id="input_recherche" type="search" placeholder="Rechercher dans le site">
+
+									</div>
+									<input type="submit" value="OK" id="submit" class="ampstart-btn caps">
+								</form>
+							</div>
+							<div class="clear"></div>
+						</div>
+						<div class="bottom-header">
+							<nav class="top-menu">
+								<div id="main-nav" class="stellarnav"></div>
+							</nav>
+						</div>
+						<!-- .stellar-nav -->
+					</div>
+				</header>
+
+				<div class="main-content">
+					<div class="center-content">
+						<div class="hero">
+							<a href="{{infoHomePage['bannerPhoto']}}" target="_blank">
+								<amp-img src="{{infoHomePage['bannerPhoto']}}" width="1200" height="356" layout="responsive" alt="hero-home"></amp-img>
+							</a>
+							<div class="bottom-left">
+								<h1>{{infoHomePage.title}}</h1>
+								<span class="text-last-update">Dernières mises à jour</span>
+								<span class="date-last-update">{{lastPosts['lastDateOfLastPost']}}</span>
+							</div>
+						</div>
+
+						<div class="content">
+							<div class="main-row">
+								<div class="first-block">
+									<div class="update column">
+										<div class="title">
+											<h2>Dernières mises à jour</h2>
+										</div>
+										<div class="update-content">
+											{% for key, infosLastpost in lastPosts['infosLastposts'] %}
+												<div class="last-post-update ">
+													<div class="category-title">
+														<a href="{{ siteUrl ~ infosLastpost.slug }}.html/" tabindex="-1">{{infosLastpost.parentLibelle}}</a>
+													</div>
+													<div class="post-title">
+														<a href="{{ siteUrl ~ infosLastpost.slug }}.html/" tabindex="-1">{{ infosLastpost.libelle }}</a>
+													</div>
+													<div class="post-content">
+														<p>
+															<a href="{{ siteUrl ~ infosLastpost.slug }}.html/" tabindex="-1">{{ infosLastpost.text|raw }}...</a>
+														</p>
+													</div>
+													<a href="{{ siteUrl ~ infosLastpost.slug }}.html/" class="read-more" tabindex="-1">[lire la suite]
+													</a>
+												</div>
+											{% endfor %}
+											<div class="clear"></div>
+										</div>
+										<div class="clear"></div>
+									</div>
+								</div>
+								<div class="second-block">
+									<div class="footer-top">
+										<div class="footer-right">
+											<div class="items-footer-right">
+												{% for key ,page in pagesCms %}
+													{% set path_router = path('cms_page', {'url': page['url']}) %}
+													<a href="{{path_router}}" class="item {% if key == " glossaire" %} item-logo {% endif %}">
+														{% if key == "glossaire" %}
+															<div class="img-item img-bg">
+																<img src="{{asset('frontend/build/inc/img/book.svg')}}" alt="book"/>
+															</div>
+														{% endif %}
+														<span class="text">{{page['libelle']}}</span>
+													</a>
+
+												{% endfor %}
+
+
+											</div>
+										</div>
+									</div>
+									<div class="association column">
+										<div class="title">
+											<h2>{{footerDescription}}</h2>
+
+										</div>
+										<div class="association-content">
+											<a href="{{linkImageOne}}" target="_blank" class="logo-one">
+
+												<amp-img src="{{logoOne}}" layout="responsive" width="250" height="31" alt="{{altImageOne}}"></a>
+
+
+												<a href="{{linkImageTwo}}" target="_blank" class="logo-two">
+
+													<amp-img layout="responsive" src="{{logoTwo}}" width="250" height="31" alt="{{altImageTwo}}"></amp-img>
+
+
+												</a>
+
+
+											</div>
+										</div>
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</body>
+	</body>
+</html>

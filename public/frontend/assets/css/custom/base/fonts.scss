@@ -1,0 +1,123 @@
+$Raleway-Medium: "Raleway-Medium";
+$Raleway-Bold: "Raleway-Bold";
+$Raleway-SemiBold: "Raleway-SemiBold";
+
+// STIX TWO TEXT
+$STIX-SemiBold: "STIXTwoText-SemiBold";
+$STIX-Regular: "STIXTwoText-Regular";
+$STIX-Bold: "STIXTwoText-Bold";
+$STIX-Medium: "STIXTwoText-Medium";
+
+.raleway-medium {
+	font-family: $Raleway-Medium;
+}
+
+.raleway-bold {
+	font-family: $Raleway-Bold;
+}
+
+.raleway-semibold {
+	font-family: $Raleway-SemiBold;
+}
+
+.stix-semibold {
+	font-family: $STIX-SemiBold;
+}
+
+.stix-regular {
+	font-family: $STIX-Regular;
+}
+
+.stix-bold {
+	font-family: $STIX-Bold;
+}
+
+.stix-medium {
+	font-family: $STIX-Medium;
+}
+
+
+@font-face {
+	font-family: 'Raleway-Bold';
+	src: url('../inc/fonts/Raleway-Bold.eot');
+	src: url('../inc/fonts/Raleway-Bold.eot?#iefix') format('embedded-opentype'),
+		url('../inc/fonts/Raleway-Bold.woff2') format('woff2'),
+		url('../inc/fonts/Raleway-Bold.woff') format('woff'),
+		url('../inc/fonts/Raleway-Bold.ttf') format('truetype');
+	font-weight: bold;
+	font-style: normal;
+	font-display: swap;
+}
+
+
+@font-face {
+	font-family: 'Raleway-Medium';
+	src: url('../inc/fonts/Raleway-Medium.eot');
+	src: url('../inc/fonts/Raleway-Medium.eot?#iefix') format('embedded-opentype'),
+		url('../inc/fonts/Raleway-Medium.woff2') format('woff2'),
+		url('../inc/fonts/Raleway-Medium.woff') format('woff'),
+		url('../inc/fonts/Raleway-Medium.ttf') format('truetype');
+	font-weight: 500;
+	font-style: normal;
+	font-display: swap;
+}
+
+@font-face {
+	font-family: 'Raleway-SemiBold';
+	src: url('../inc/fonts/Raleway-SemiBold.eot');
+	src: url('../inc/fonts/Raleway-SemiBold.eot?#iefix') format('embedded-opentype'),
+		url('../inc/fonts/Raleway-SemiBold.woff2') format('woff2'),
+		url('../inc/fonts/Raleway-SemiBold.woff') format('woff'),
+		url('../inc/fonts/Raleway-SemiBold.ttf') format('truetype');
+	font-weight: 600;
+	font-style: normal;
+	font-display: swap;
+}
+
+@font-face {
+	font-family: 'STIXTwoText-Bold';
+	src: url('../inc/fonts/STIXTwoText-Bold.eot');
+	src: url('../inc/fonts/STIXTwoText-Bold.eot?#iefix') format('embedded-opentype'),
+		url('../inc/fonts/STIXTwoText-Bold.woff2') format('woff2'),
+		url('../inc/fonts/STIXTwoText-Bold.woff') format('woff'),
+		url('../inc/fonts/STIXTwoText-Bold.ttf') format('truetype');
+	font-weight: bold;
+	font-style: normal;
+	font-display: swap;
+}
+
+@font-face {
+	font-family: 'STIXTwoText-Medium';
+	src: url('../inc/fonts/STIXTwoText-Medium.eot');
+	src: url('../inc/fonts/STIXTwoText-Medium.eot?#iefix') format('embedded-opentype'),
+		url('../inc/fonts/STIXTwoText-Medium.woff2') format('woff2'),
+		url('../inc/fonts/STIXTwoText-Medium.woff') format('woff'),
+		url('../inc/fonts/STIXTwoText-Medium.ttf') format('truetype');
+	font-weight: 500;
+	font-style: normal;
+	font-display: swap;
+}
+
+@font-face {
+	font-family: 'STIXTwoText-Regular';
+	src: url('../inc/fonts/STIXTwoText-Regular.eot');
+	src: url('../inc/fonts/STIXTwoText-Regular.eot?#iefix') format('embedded-opentype'),
+		url('../inc/fonts/STIXTwoText-Regular.woff2') format('woff2'),
+		url('../inc/fonts/STIXTwoText-Regular.woff') format('woff'),
+		url('../inc/fonts/STIXTwoText-Regular.ttf') format('truetype');
+	font-weight: normal;
+	font-style: normal;
+	font-display: swap;
+}
+
+@font-face {
+	font-family: 'STIXTwoText-SemiBold';
+	src: url('../inc/fonts/STIXTwoText-SemiBold.eot');
+	src: url('../inc/fonts/STIXTwoText-SemiBold.eot?#iefix') format('embedded-opentype'),
+		url('../inc/fonts/STIXTwoText-SemiBold.woff2') format('woff2'),
+		url('../inc/fonts/STIXTwoText-SemiBold.woff') format('woff'),
+		url('../inc/fonts/STIXTwoText-SemiBold.ttf') format('truetype');
+	font-weight: 600;
+	font-style: normal;
+	font-display: swap;
+}

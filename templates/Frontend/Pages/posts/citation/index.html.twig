@@ -1,0 +1,8 @@
+{% if scientificPage.citation is not empty %}
+<div class="editor citation">
+	<div class="content-editor">
+		<h2 class="title-citation">Sources documentaires</h2>
+		{{ scientificPage.citation|raw }}
+	</div>
+</div>
+{% endif %}

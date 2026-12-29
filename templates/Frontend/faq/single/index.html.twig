@@ -1,0 +1,77 @@
+{% extends 'Frontend/_layouts.html.twig' %}
+
+{% block title %}{{faq.metaTitle|raw }}{% endblock %}
+{% block canonical %}{{ siteUrl }}/faq/{{faq.id}}-{{faq.slug}}{% endblock %}
+{% block description %}{{faq.metaDescription|raw }}{% endblock %}
+{% block OgTitle %}{{faq.metaTitle|raw }}{% endblock %}
+{% block OgDescription %}{{faq.metaDescription|raw }}{% endblock %}
+{% block imageSeo %}{{ siteUrl ~ '/uploads/images/infocancer-faq.jpg' }}{% endblock %}
+{% block jsonld %}{% include 'Frontend/faq/single/jsonld.html.twig' %}{% endblock %}
+{% block content %}
+	{% if app.user %}
+		{% include 'Frontend/generale/__button_edit_page.html.twig' %}
+	{% endif %}
+
+	<div class="breadcrumb">
+		<ul class="items-breadcrumb flex" itemscope itemtype="https://schema.org/BreadcrumbList">
+			<li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
+				<a itemprop="item" href="{{ siteUrl }}" class="item">
+					<span itemprop="name" class="title-item raleway-medium font-size-16 black">Accueil</span>
+				</a>
+				<meta itemprop="position" content="0">
+			</li>
+			<span class="after">/</span>
+			<li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
+				<a itemprop="item" href="{{ siteUrl ~ '/faq/'}}" class="item">
+					<span itemprop="name" class="title-item raleway-medium font-size-16 black">FAQ</span>
+				</a>
+				<meta itemprop="position" content="1">
+			</li>
+			<li itemprop="itemListElement" data-id="1830" itemscope itemtype="https://schema.org/ListItem">
+				<a itemprop="item" href="{{ siteUrl ~ path('faq_page', {id: faq.id, slug: faq.slug}) }}" class="item active">
+					<span itemprop="name" class="title-item raleway-medium font-size-16 black">{{faq.title}}</span>
+				</a>
+				<meta itemprop="position" content="2">
+			</li>
+			<span class="after">/</span>
+		</ul>
+	</div>
+
+	<div class="header-faq" role="banner">
+		<div class="header-faq-content">
+			<h1 id="faq-title" class="header-title">{{faq.title}}</h1>
+		</div>
+	</div>
+
+	<section class="faq">
+		<div class="center-content">
+			<div class="faq-content">
+				{% for item in faq.items %}
+					<article class="item">
+						<h2 class="question">{{ item.question }}</h2>
+						<div class="answer">{{ item.answer|raw }}</div>
+					</article>
+				{% endfor %}
+			</div>
+		</div>
+	</section>
+
+	{% if faqSources %}
+		<section class="faq-sources">
+			<div class="center-content">
+				<div class="faq-sources-content">
+					<h2 class="sources-title">Ressources</h2>
+					<ul class="sources-listing">
+						{% for src in faqSources %}
+							<li class="source-item">
+								<a class="source-item-link" href="{{ siteUrl ~ src.url }}">
+									<span>{{ src.title }}</span>
+								</a>
+							</li>
+						{% endfor %}
+					</ul>
+				</div>
+			</div>
+		</section>
+	{% endif %}
+{% endblock %}

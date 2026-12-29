@@ -1,0 +1,60 @@
+fos_ck_editor:
+  configs:
+    main_config:
+      toolbar:
+        - { name: "styles", items: [
+                "Bold",
+                "Italic",
+                "Underline",
+                "Strike",
+                "Blockquote",
+                "-",
+                "Link",
+                "-",
+                "RemoveFormat",
+                "-",
+                "NumberedList",
+                "BulletedList",
+                "-",
+                "Outdent",
+                "Indent",
+                "-",
+                "-",
+                "JustifyLeft",
+                "JustifyCenter",
+                "JustifyRight",
+                "JustifyBlock",
+                "-",
+                "Image",
+                "Table",
+                "SpecialChar",
+                "Scayt",
+                "Subscript",
+                "Superscript",
+                "-",
+                "Styles",
+                "Format",
+                #"Font",
+                "FontSize",
+                "-",
+                "TextColor",
+                "BGColor",
+                "Source",
+                "Iframe",
+                "Preview",
+                "-",
+                "Cut",
+                "Copy",
+                "Paste",
+                "PasteText",
+                "PasteFromWord",
+                "-",
+                'Undo', 'Redo',
+                "TableMergeCells",
+              ] }
+      allowedContent: true
+      disableNativeSpellChecker: false
+      #scayt_autoStartup: true
+      #scayt_sLang: "fr_FR"
+      filebrowserBrowseRoute: elfinder
+      filebrowserBrowseRouteParameters: []

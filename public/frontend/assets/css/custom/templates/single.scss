@@ -1,0 +1,2025 @@
+.page-single {
+    padding: 30px 0;
+
+
+
+    .body-single {
+        margin-top: 60px;
+
+        .content-single-left {
+            // padding-left: 20px;
+            width: 100%;
+            max-width: 370px;
+            position: sticky;
+            height: 100%;
+            top: 82px;
+
+            .content-menu-single {
+                .list-menu-page {
+                    width: 100%;
+                    max-width: 335px;
+
+                    .item-menu-page {
+                        border-bottom: 1px solid $grey-light;
+
+                        &:focus-visible,
+                        &:focus-within:focus-visible {
+                            .link-item-menu-page {
+                                outline: 2px solid $orange !important;
+                            }
+                        }
+
+                        &:last-child {
+                            border-bottom: none;
+                        }
+
+                        .link-item-menu-page {
+                            cursor: pointer;
+                            line-height: 1.4;
+                            letter-spacing: 1.6px;
+                            margin-left: 20px;
+                            display: block;
+                            padding: 7px 0;
+                            @include transitions;
+
+                            &:hover {
+                                color: $orange;
+                                @include transitions;
+                            }
+
+                            &:focus-visible,
+                            &:focus-within:focus-visible {
+                                outline: 2px solid $orange !important;
+                            }
+
+
+                        }
+
+                        .sub-menu-page {
+                            display: none;
+                            margin-bottom: 15px;
+
+                            .item-sub-menu-page {
+                                @include transitions;
+
+                                .link-item-sub-menu-page {
+                                    line-height: 1.4;
+                                    padding: 5px 0;
+                                    letter-spacing: 1.6px;
+                                    margin-left: 40px;
+                                    text-transform: uppercase;
+                                    display: block;
+                                    cursor: pointer;
+                                    @include transitions;
+
+                                    &:hover {
+                                        color: $orange;
+                                        @include transitions;
+                                    }
+
+                                    &:focus-visible,
+                                    &:focus-within:focus-visible {
+                                        outline: 2px solid $orange !important;
+                                    }
+
+                                }
+
+                                &.active {
+                                    .link-item-sub-menu-page {
+                                        color: $orange;
+                                        @include transitions;
+                                    }
+                                }
+
+                                // 5
+                                .sub-menu-page-5 {
+                                    display: none;
+
+                                    &.active {
+                                        display: block;
+                                    }
+
+                                    .item-sub-menu-page-5 {
+                                        padding-left: 80px;
+
+                                        .link-item-sub-menu-page-5 {
+                                            @include transitions;
+                                            line-height: 2.4;
+
+                                            &:hover {
+                                                color: $orange;
+                                                @include transitions;
+                                            }
+                                        }
+
+                                        &.active {
+                                            // background-color: $blue;
+                                            @include transitions;
+
+                                            .link-item-sub-menu-page-5 {
+                                                color: $orange;
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+
+                            &.active {
+                                display: block;
+                            }
+                        }
+
+                        &.active {
+                            .link-item-menu-page {
+                                color: $orange;
+                            }
+                        }
+                    }
+                }
+            }
+
+            .thumbnail {
+                margin-top: 60px;
+                width: 100%;
+                min-height: 350px;
+                padding: 10px;
+            }
+        }
+
+        .content-single-right {
+            width: calc(100% - (370px + 115px));
+
+            // summary btn
+            .summary-button-container {
+                position: static;
+                transition: all 0.3s;
+                display: none;
+
+                &.active {
+                    display: block;
+                    background-color: $orange;
+                    padding: 10px 15px;
+                    width: max-content;
+                }
+
+                .show-summary-button {
+                    display: inline-block;
+                    color: $white;
+                    cursor: pointer;
+                    font-size: 16px;
+                    font-family: $Raleway-SemiBold;
+                    transition: all 0.3s;
+
+                    &:hover {
+                        opacity: 0.5;
+                    }
+
+                    &:focus-within:focus-visible {
+                        outline: 2px solid $white !important;
+                        outline-offset: 6px !important;
+                    }
+                }
+            }
+
+            //summary content
+            .summary-content-container {
+                width: 100%;
+                max-width: 715px;
+                margin-bottom: 30px;
+                display: none;
+
+                &.active {
+                    display: block;
+                }
+
+                .loader {
+                    .text {
+                        font-family: $STIX-Regular;
+                        font-size: 19px;
+                        line-height: 1.2;
+                        color: $black;
+
+                        // Ajout des points animés
+                        .dots::after {
+                            content: '';
+                            animation: dotsAnimation 1.2s infinite steps(4);
+                        }
+                    }
+                }
+
+                .header-summary {
+                    margin-bottom: 15px;
+
+                    .title-summary {
+                        font-family: $Raleway-SemiBold;
+                        font-size: 30px;
+                        color: $orange;
+                        line-height: 1.2;
+                        text-transform: uppercase;
+                    }
+                }
+
+                .content {
+
+                    h1,
+                    h2,
+                    h3,
+                    h4,
+                    h5,
+                    h6,
+                    font,
+                    i,
+                    li,
+                    span,
+                    p {
+                        font-family: $STIX-Regular;
+                        font-size: 19px;
+                        line-height: 1.2;
+                        color: $black;
+                        margin-bottom: 15px;
+
+                    }
+
+                    a {
+                        font-family: $STIX-Regular;
+                        font-size: 19px;
+                        line-height: 1.2;
+                        color: $black;
+                        text-decoration: underline;
+                        margin-bottom: 15px;
+
+                    }
+
+                    ul {
+                        list-style: disc;
+                        padding-left: 25px;
+
+                        li {
+                            font-family: $STIX-Regular;
+                            font-size: 19px;
+                            line-height: 1.2;
+                            color: $black;
+                        }
+                    }
+
+                    ol {
+                        padding-left: 25px;
+
+                        li {
+                            font-family: $STIX-Regular;
+                            font-size: 19px;
+                            line-height: 1.2;
+                            color: $black;
+                        }
+                    }
+
+                    b,
+                    strong {
+                        font-family: $STIX-Bold;
+                        font-size: 19px;
+                        line-height: 1.2;
+                        color: $black;
+                    }
+
+
+                }
+
+            }
+
+            .editor {
+                width: 100%;
+                max-width: 715px;
+
+                .content-editor {
+                    width: 100%;
+
+                    h1 {
+                        font-family: $STIX-Regular;
+                        font-size: 56px;
+                        color: $blue;
+                        line-height: 1;
+                        margin-bottom: 25px;
+
+                        a {
+                            text-decoration: underline;
+                            font-size: 56px;
+                        }
+
+                        span,
+                        div,
+                        p,
+                        a,
+                        li,
+                        b,
+                        strong {
+                            font-family: $STIX-Regular;
+                            color: $blue;
+
+
+                        }
+                    }
+
+                    h2 {
+                        font-family: $Raleway-SemiBold;
+                        font-size: 23px;
+                        color: $orange;
+                        line-height: 1.2;
+                        text-transform: uppercase;
+                        margin-bottom: 15px;
+                        margin-top: 30px;
+
+                        a {
+                            text-decoration: underline;
+                            font-size: 23px;
+
+                        }
+
+                        span,
+                        div,
+                        p,
+                        a,
+                        li,
+                        b,
+                        strong {
+                            font-family: $Raleway-SemiBold;
+                            color: $orange;
+
+
+                        }
+                    }
+
+                    h3 {
+                        font-family: $STIX-Bold;
+                        font-size: 23px;
+                        color: $blue;
+
+                        a {
+                            text-decoration: underline;
+                            font-size: 23px;
+                            color: $blue;
+                        }
+
+                        span,
+                        div,
+                        p,
+                        a,
+                        li,
+                        b,
+                        strong {
+                            font-family: $STIX-Bold;
+                            color: $blue;
+                        }
+                    }
+
+                    h6,
+                    h5,
+                    h4 {
+                        font-family: $Raleway-SemiBold;
+                        font-size: 19px;
+                        line-height: 1.2;
+                        color: $black;
+
+                        a {
+                            font-size: 19px;
+                            color: $black;
+                            text-decoration: underline;
+                        }
+
+                        span,
+                        div,
+                        p,
+                        a,
+                        li,
+                        b,
+                        strong {
+                            font-family: $Raleway-SemiBold;
+                            color: $black;
+                        }
+
+                    }
+
+
+
+
+                    p {
+                        font-family: $STIX-Regular;
+                        font-size: 19px;
+                        line-height: 1.2;
+                        color: $black !important;
+                        margin-bottom: 10px;
+
+                        a {
+                            font-family: $STIX-Regular;
+                            font-size: 19px;
+                            line-height: 1.2;
+                            text-decoration: underline;
+                            font-weight: normal;
+                            word-wrap: break-word;
+                        }
+
+                        strong {
+                            color: $black !important;
+
+                        }
+
+                        span {
+                            font-family: $STIX-Regular;
+                            font-size: 19px;
+                            line-height: 1.2;
+                            color: $black !important;
+                            margin-bottom: 10px;
+
+                            a {
+                                color: $black;
+                            }
+                        }
+                    }
+
+                    a {
+                        font-family: $STIX-Regular;
+                        font-size: 19px;
+                        line-height: 1.2;
+                        color: $black;
+                        text-decoration: underline;
+                        word-wrap: break-word;
+                    }
+
+
+
+                    hr {
+                        color: $grey;
+                        width: 35% !important;
+                        margin-left: 0 !important;
+                    }
+
+                    //test pour le 1ere span aprés chaque h2
+                    h2+span:first-of-type {
+                        font-size: 19px;
+                    }
+
+                    //test pour le 1ere div qui avait une span aprés chaque h2
+                    h2+div:first-of-type {
+                        span {
+                            font-size: 19px;
+                        }
+                    }
+
+
+                    span {
+                        font-family: $STIX-Regular;
+                        font-size: 19px;
+                        line-height: 1.2;
+                        color: $black !important;
+                        margin-bottom: 10px;
+                    }
+
+                    font {
+                        color: $black !important;
+                    }
+
+                    div {
+                        font-family: $STIX-Regular;
+                        font-size: 19px;
+                        line-height: 1.2;
+                        color: $black !important;
+                        margin-bottom: 10px;
+
+                        span {
+
+                            span {
+                                color: $blue !important;
+                                font-family: $STIX-Bold;
+
+                                a {
+                                    color: $black !important;
+                                }
+                            }
+                        }
+                    }
+
+                    ul {
+                        list-style: disc;
+                        padding-left: 25px;
+
+                        li {
+                            font-family: $STIX-Regular;
+                            font-size: 19px;
+                            line-height: 1.2;
+                            color: $black !important;
+
+                            font {
+                                font-family: $STIX-Regular;
+                                font-size: 19px;
+                                line-height: 1.2;
+                                color: $black !important;
+
+                                i {
+                                    font-family: $STIX-Regular;
+                                    font-size: 19px;
+                                    line-height: 1.2;
+                                    color: $black !important;
+                                }
+                            }
+
+                            a {
+                                font-family: $STIX-Regular;
+                                font-size: 19px;
+                                line-height: 1.2;
+                                color: $black !important;
+                                text-decoration: underline;
+                            }
+
+                            span {
+                                font-family: $STIX-Regular;
+                                font-size: 19px;
+                                line-height: 1.2;
+                                color: $black !important;
+                            }
+                        }
+                    }
+
+                    ol {
+                        padding-left: 25px;
+
+                        li {
+                            font-family: $STIX-Regular;
+                            font-size: 19px;
+                            line-height: 1.2;
+                            color: $black !important;
+
+                            font {
+                                font-family: $STIX-Regular;
+                                font-size: 19px;
+                                line-height: 1.2;
+                                color: $black !important;
+
+                                i {
+                                    font-family: $STIX-Regular;
+                                    font-size: 19px;
+                                    line-height: 1.2;
+                                    color: $black !important;
+                                }
+                            }
+
+                            a {
+                                font-family: $STIX-Regular;
+                                font-size: 19px;
+                                line-height: 1.2;
+                                color: $black !important;
+                                text-decoration: underline;
+                            }
+
+                            span {
+                                font-family: $STIX-Regular;
+                                font-size: 19px;
+                                line-height: 1.2;
+                                color: $black !important;
+                            }
+                        }
+                    }
+
+
+                    b,
+                    strong {
+                        font-family: $STIX-Bold;
+                        font-size: 19px;
+                        line-height: 1.2;
+                        color: $black;
+
+                        font {
+                            color: $black !important;
+                        }
+                    }
+
+
+
+
+
+                    table {
+                        width: 100% !important;
+                        border-spacing: 0;
+                        margin-bottom: 20px;
+
+                        thead {
+                            tr {
+                                th {
+                                    padding: 15px !important;
+                                    border-right: 1px solid $black;
+                                    border-top: 1px solid $black;
+                                    background-color: $orange;
+                                    font-family: $Raleway-Medium;
+                                    font-size: 14px;
+                                    letter-spacing: 2px;
+                                    text-transform: uppercase;
+                                    color: $black;
+                                    text-align: left;
+
+                                    &:first-child {
+                                        border-left: 1px solid $black;
+                                    }
+
+                                    &:last-child {
+                                        border-right: 1px solid $black;
+                                    }
+
+                                    span {
+                                        color: $black !important;
+                                        font-size: 16px !important;
+
+                                        p {
+                                            color: $black !important;
+                                            font-size: 16px !important;
+                                        }
+                                    }
+
+                                    p {
+                                        margin-bottom: 0 !important;
+                                        font-size: 16px !important;
+
+                                        strong {
+                                            color: $black !important;
+                                            font-size: 16px !important;
+                                        }
+
+                                        span {
+                                            color: $black !important;
+                                            font-size: 16px !important;
+
+                                            b {
+                                                color: $black !important;
+                                                font-size: 16px !important;
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+
+                        tbody {
+                            tr:first-child {
+                                td {
+                                    border-top: 1px solid $black;
+                                    border-right: 1px solid $black;
+                                    border-bottom: 1px solid $black;
+                                    // background-color: $orange;
+                                    padding: 10px;
+                                    color: $black !important;
+                                    font-size: 19px;
+                                    line-height: 1.2;
+                                    letter-spacing: normal !important;
+                                    text-transform: none !important;
+
+                                    @media (max-width: 508px) {
+                                        padding: 10px;
+                                    }
+
+                                    ol {
+                                        li {
+                                            font-family: $STIX-Regular;
+                                            font-size: 19px;
+                                            line-height: 1.2;
+                                            color: $black;
+                                            margin-left: 10px;
+
+                                            font {
+                                                font-family: $STIX-Regular;
+                                                font-size: 19px;
+                                                line-height: 1.2;
+                                                color: $black !important;
+
+                                                i {
+                                                    font-family: $STIX-Regular;
+                                                    font-size: 19px;
+                                                    line-height: 1.2;
+                                                    color: $black !important;
+                                                }
+                                            }
+
+                                            a {
+                                                font-family: $STIX-Regular;
+                                                font-size: 19px;
+                                                line-height: 1.2;
+                                                color: $black;
+                                                text-decoration: underline;
+                                                font-weight: bold;
+                                            }
+
+                                            span {
+                                                font-family: $STIX-Regular;
+                                                font-size: 19px;
+                                                line-height: 1.2;
+                                                color: $black !important;
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+
+                            tr {
+                                td {
+                                    font-family: $STIX-SemiBold;
+                                    border-right: 1px solid $black;
+                                    border-bottom: 1px solid $black;
+
+                                    padding: 10px;
+
+                                    @media (max-width: 508px) {
+                                        padding: 10px;
+                                    }
+
+                                    &.dtr-control {
+                                        position: relative;
+                                    }
+
+                                    &:last-child {
+                                        border-right: 1px solid $black;
+                                    }
+
+                                    &:first-child {
+                                        border-left: 1px solid $black;
+                                    }
+
+                                    p {
+                                        font-size: 19px;
+                                        padding: 0 15px;
+
+                                    }
+
+                                    b,
+                                    strong {
+                                        font-size: 19px;
+                                    }
+
+                                    ol {
+                                        li {
+                                            font-family: $STIX-Regular;
+                                            font-size: 19px;
+                                            line-height: 1.2;
+                                            color: $black;
+                                            margin-left: 10px;
+
+                                            font {
+                                                font-family: $STIX-Regular;
+                                                font-size: 19px;
+                                                line-height: 1.2;
+                                                color: $black !important;
+
+                                                i {
+                                                    font-family: $STIX-Regular;
+                                                    font-size: 19px;
+                                                    line-height: 1.2;
+                                                    color: $black !important;
+                                                }
+                                            }
+
+                                            a {
+                                                font-family: $STIX-Regular;
+                                                font-size: 19px;
+                                                line-height: 1.2;
+                                                color: $black;
+                                                text-decoration: underline;
+                                            }
+
+                                            span {
+                                                font-family: $STIX-Regular;
+                                                font-size: 19px;
+                                                line-height: 1.2;
+                                                color: $black !important;
+                                            }
+                                        }
+                                    }
+                                }
+
+                                th {
+                                    padding: 15px !important;
+                                    border-right: 1px solid $black;
+                                    border-top: 1px solid $black;
+                                    background-color: $orange;
+                                    font-family: $Raleway-Medium;
+                                    font-size: 14px;
+                                    letter-spacing: 2px;
+                                    text-transform: uppercase;
+                                    color: $black;
+                                    text-align: left;
+
+                                    &:first-child {
+                                        border-left: 1px solid $black;
+                                    }
+
+                                    &:last-child {
+                                        border-right: 1px solid $black;
+                                    }
+
+                                    span {
+                                        color: $black !important;
+
+                                        p {
+                                            color: $black !important;
+                                        }
+                                    }
+
+                                    p {
+                                        margin-bottom: 0 !important;
+
+                                        strong {
+                                            color: $black !important;
+                                        }
+
+                                        span {
+                                            color: $black !important;
+
+                                            b {
+                                                color: $black !important;
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+
+
+
+
+                        ul {
+                            li {
+                                padding-bottom: 15px;
+
+                                .dtr-title {
+                                    font-family: $Raleway-Medium;
+                                    font-size: 14px;
+                                    letter-spacing: 2px;
+                                    text-transform: uppercase;
+                                    font-weight: bold;
+                                    padding: 10px;
+                                    display: block;
+                                    color: $black;
+                                }
+                            }
+                        }
+
+
+                    }
+
+                    table:not(:has(thead)) tbody {
+
+                        tr:first-child {
+                            td {
+                                border-top: 1px solid $black;
+                                border-right: 1px solid $black;
+                                border-bottom: 1px solid $black;
+                                background-color: $orange !important;
+                                background: $orange !important;
+                                padding: 10px;
+                                color: $black !important;
+                                font-size: 19px;
+                                line-height: 1.2;
+                                letter-spacing: normal !important;
+                                text-transform: none !important;
+
+                                @media (max-width: 508px) {
+                                    padding: 10px;
+                                }
+
+                                p {
+                                    strong {
+                                        color: $black !important;
+                                    }
+                                }
+
+                                p,
+                                span,
+                                strong {
+                                    color: $black !important;
+                                }
+
+                                ul {
+                                    li {
+                                        font-family: $STIX-Regular;
+                                        font-size: 19px;
+                                        line-height: 1.2;
+                                        color: $black;
+                                        margin-left: 10px;
+                                        text-transform: uppercase;
+
+                                        font {
+                                            font-family: $STIX-Regular;
+                                            font-size: 19px;
+                                            line-height: 1.2;
+                                            color: $black !important;
+
+                                            i {
+                                                font-family: $STIX-Regular;
+                                                font-size: 19px;
+                                                line-height: 1.2;
+                                                color: $black !important;
+                                            }
+                                        }
+
+                                        a {
+                                            font-family: $STIX-Regular;
+                                            font-size: 19px;
+                                            line-height: 1.2;
+                                            color: $black !important;
+                                            text-decoration: underline;
+                                        }
+
+                                        span {
+                                            font-family: $STIX-Regular;
+                                            font-size: 19px;
+                                            line-height: 1.2;
+                                            color: $black !important;
+                                        }
+                                    }
+                                }
+
+                                ol {
+                                    li {
+                                        font-family: $STIX-Regular;
+                                        font-size: 19px;
+                                        line-height: 1.2;
+                                        color: $black;
+                                        margin-left: 10px;
+
+                                        font {
+                                            font-family: $STIX-Regular;
+                                            font-size: 19px;
+                                            line-height: 1.2;
+                                            color: $black !important;
+
+                                            i {
+                                                font-family: $STIX-Regular;
+                                                font-size: 19px;
+                                                line-height: 1.2;
+                                                color: $black !important;
+                                            }
+                                        }
+
+                                        a {
+                                            font-family: $STIX-Regular;
+                                            font-size: 19px;
+                                            line-height: 1.2;
+                                            color: $black !important;
+                                            text-decoration: underline;
+                                        }
+
+                                        span {
+                                            font-family: $STIX-Regular;
+                                            font-size: 19px;
+                                            line-height: 1.2;
+                                            color: $black !important;
+                                        }
+                                    }
+                                }
+                            }
+
+                            th {
+                                padding: 15px !important;
+                                border-right: 1px solid $black;
+                                border-top: 1px solid $black;
+                                background-color: $orange;
+                                font-family: $Raleway-Medium;
+                                font-size: 14px;
+                                letter-spacing: 2px;
+                                text-transform: uppercase;
+                                color: $black;
+                                text-align: left;
+
+                                &:first-child {
+                                    border-left: 1px solid $black;
+                                }
+
+                                &:last-child {
+                                    border-right: 1px solid $black;
+                                }
+
+                                span {
+                                    color: $black !important;
+                                    font-size: 16px !important;
+
+                                    p {
+                                        color: $black !important;
+                                        font-size: 16px !important;
+
+                                    }
+
+                                    strong {
+                                        color: $black !important;
+                                        font-size: 16px !important;
+
+                                    }
+                                }
+
+                                p {
+                                    margin-bottom: 0 !important;
+
+                                    strong {
+                                        color: $black !important;
+                                        font-size: 16px !important;
+
+                                    }
+
+                                    span {
+                                        color: $black !important;
+                                        font-size: 16px !important;
+
+                                        b {
+                                            color: $black !important;
+                                            font-size: 16px !important;
+
+                                        }
+                                    }
+                                }
+                            }
+                        }
+
+
+                        tr {
+                            td {
+                                font-family: $STIX-SemiBold;
+                                border-right: 1px solid $black;
+                                border-bottom: 1px solid $black;
+
+                                padding: 10px;
+
+                                @media (max-width: 508px) {
+                                    padding: 10px;
+                                }
+
+                                &.dtr-control {
+                                    position: relative;
+                                }
+
+                                &:last-child {
+                                    border-right: 1px solid $black;
+                                }
+
+                                &:first-child {
+                                    border-left: 1px solid $black;
+                                }
+
+                                p {
+                                    font-size: 19px;
+                                    padding: 0 15px;
+
+
+
+                                }
+
+                                b,
+                                strong {
+                                    font-size: 19px;
+                                }
+
+                                ol {
+                                    li {
+                                        font-family: $STIX-Regular;
+                                        font-size: 19px;
+                                        line-height: 1.2;
+                                        color: $black;
+                                        margin-left: 10px;
+
+                                        font {
+                                            font-family: $STIX-Regular;
+                                            font-size: 19px;
+                                            line-height: 1.2;
+                                            color: $black !important;
+
+                                            i {
+                                                font-family: $STIX-Regular;
+                                                font-size: 19px;
+                                                line-height: 1.2;
+                                                color: $black !important;
+                                            }
+                                        }
+
+                                        a {
+                                            font-family: $STIX-Regular;
+                                            font-size: 19px;
+                                            line-height: 1.2;
+                                            color: $black;
+                                            text-decoration: underline;
+                                        }
+
+                                        span {
+                                            font-family: $STIX-Regular;
+                                            font-size: 19px;
+                                            line-height: 1.2;
+                                            color: $black !important;
+                                        }
+                                    }
+                                }
+                            }
+
+                            th {
+                                padding: 15px !important;
+                                border-right: 1px solid $black;
+                                border-top: 0;
+                                border-bottom: 1px solid $black;
+                                background-color: transparent;
+                                font-family: $Raleway-Medium;
+                                font-size: 14px;
+                                letter-spacing: 2px;
+                                text-transform: uppercase;
+                                color: $black;
+                                text-align: left;
+
+                                &:first-child {
+                                    border-left: 1px solid $black;
+                                }
+
+                                &:last-child {
+                                    border-right: 1px solid $black;
+                                }
+
+                                span {
+                                    color: $black !important;
+
+                                    p {
+                                        color: $black !important;
+                                    }
+
+                                    strong {
+                                        color: $black !important;
+                                    }
+                                }
+
+                                p {
+                                    margin-bottom: 0 !important;
+
+                                    strong {
+                                        color: $black !important;
+                                    }
+
+                                    span {
+                                        color: $black !important;
+
+                                        b {
+                                            color: $black !important;
+                                        }
+                                    }
+                                }
+                            }
+                        }
+
+                    }
+
+
+
+                    &.encadrer {
+                        background-color: $blue;
+                        padding: 15px;
+                        border-radius: 10px;
+                        margin-bottom: 15px;
+
+                        h1,
+                        h2,
+                        h3,
+                        h4,
+                        h5,
+                        h6 {
+                            color: $white;
+                            margin-bottom: 15px;
+                            margin-left: 6px;
+                            margin-right: 6px;
+                            font-size: 20px;
+                        }
+
+                        h2,
+                        h3 {
+                            border-bottom: 1px dashed $white;
+                        }
+
+                        h2 {
+                            margin-top: 15px !important;
+                        }
+
+                        ul {
+                            padding-left: 25px;
+
+                            li {
+                                font-family: $STIX-Regular;
+                                font-size: 19px;
+                                line-height: 1.2;
+                                color: $white !important;
+
+                                font {
+                                    font-family: $STIX-Regular;
+                                    font-size: 19px;
+                                    line-height: 1.2;
+                                    color: $white !important;
+
+                                    i {
+                                        font-family: $STIX-Regular;
+                                        font-size: 19px;
+                                        line-height: 1.2;
+                                        color: $white !important;
+                                    }
+                                }
+
+                                a {
+                                    font-family: $STIX-Regular;
+                                    font-size: 19px;
+                                    line-height: 1.2;
+                                    // color: $white !important;
+                                    text-decoration: underline;
+                                    font-weight: bold;
+                                }
+
+                                span {
+                                    font-family: $STIX-Regular;
+                                    font-size: 19px;
+                                    line-height: 1.2;
+                                    color: $white !important;
+                                }
+                            }
+                        }
+
+                        ol {
+                            padding-left: 25px;
+
+                            li {
+                                font-family: $STIX-Regular;
+                                font-size: 19px;
+                                line-height: 1.2;
+                                color: $white !important;
+
+                                font {
+                                    font-family: $STIX-Regular;
+                                    font-size: 19px;
+                                    line-height: 1.2;
+                                    color: $white !important;
+
+                                    i {
+                                        font-family: $STIX-Regular;
+                                        font-size: 19px;
+                                        line-height: 1.2;
+                                        color: $white !important;
+                                    }
+                                }
+
+                                a {
+                                    font-family: $STIX-Regular;
+                                    font-size: 19px;
+                                    line-height: 1.2;
+                                    text-decoration: underline;
+                                }
+
+                                span {
+                                    font-family: $STIX-Regular;
+                                    font-size: 19px;
+                                    line-height: 1.2;
+                                    color: $white !important;
+                                }
+                            }
+                        }
+
+                        p {
+                            span {
+                                font-size: 19px !important;
+                            }
+                        }
+
+                        div,
+                        a,
+                        br,
+                        p,
+                        li,
+                        span,
+                        b,
+                        strong {
+                            font-size: 19px !important;
+                            color: $white !important;
+                        }
+                    }
+
+                    a {
+
+                        &:focus-visible,
+                        &:focus-within:focus-visible {
+                            outline: 2px solid $orange !important;
+                        }
+                    }
+                }
+
+                .box-btn-download {
+                    display: flex;
+                    align-items: center;
+                    margin-bottom: 10px;
+                    padding: 10px 15px;
+
+                    background-color: #d96c39;
+                    max-width: max-content;
+                    margin-top: 15px;
+
+                    .link-download {
+                        font-family: "Raleway-SemiBold";
+                        font-size: 16px;
+                        text-align: center;
+                        color: #fff;
+                        cursor: pointer;
+                        line-height: 1;
+                        -webkit-transition: all 0.3s;
+                        transition: all 0.3s;
+                        border: none, ;
+                        border-radius: 0;
+                        text-decoration: none;
+                        color: #fff;
+
+                        &:hover {
+                            opacity: 0.5;
+                            -webkit-transition: all 0.3s;
+                            transition: all 0.3s;
+                        }
+
+                        &:focus-visible,
+                        &:focus-within:focus-visible {
+                            outline: 2px solid $white !important;
+                            outline-offset: 6px !important;
+                        }
+                    }
+
+                }
+
+                .list-img {
+                    display: block;
+                    margin-top: 75px;
+
+                    .bloc-img-single {
+                        width: 100%;
+                        padding: 15px 0;
+                    }
+
+                    &.grand-img-right {
+                        max-width: 450px;
+                        display: block;
+                        float: right;
+                        margin-left: 20px;
+                    }
+
+                    &.grand-img-left {
+                        max-width: 450px;
+                        display: block;
+                        float: left;
+                        margin-right: 20px;
+                    }
+
+                    &.grand-img {
+                        max-width: 450px;
+                        display: block;
+
+                    }
+
+                    &.small-img-left {
+                        display: block;
+                        float: left;
+                        max-width: 205px;
+                        margin-right: 20px;
+                    }
+
+                    &.small-img-right {
+                        display: block;
+                        float: right;
+                        max-width: 205px;
+                        margin-left: 20px;
+                    }
+
+                    &.small-img {
+                        max-width: 205px;
+                        display: block;
+
+                    }
+                }
+
+                &.last-section {
+                    margin-top: 30px;
+
+                    .content-editor {
+                        h2 {
+                            margin-top: 0;
+                            margin-bottom: 0;
+                        }
+
+                        p {
+                            margin-bottom: 0;
+                            margin-top: 10px;
+                        }
+
+                    }
+                }
+            }
+
+            .slider-img-single {
+                width: 100%;
+                display: block;
+                max-width: 715px;
+                margin-top: 15px;
+                overflow: hidden;
+
+                .slick-list {
+                    .slick-track {
+                        display: flex;
+                    }
+                }
+
+                .items-slider-single {
+                    max-width: 500px;
+                    margin: 0 auto;
+
+                    .item-slider-single {
+                        height: 200px;
+                        max-width: 500px;
+                        margin: 0 auto;
+                    }
+                }
+
+                .items-slider-single-2 {
+                    max-width: 500px;
+                    margin: 0 auto;
+
+                    .slick-list {
+                        padding: 0px 22px !important;
+
+                        .slick-track {
+                            display: flex;
+
+                            .slick-slide {
+                                width: 100px !important;
+                            }
+                        }
+                    }
+                }
+            }
+        }
+
+        &.active {
+            margin-top: 105px;
+        }
+    }
+}
+
+
+
+@media (max-width: 1023px) {
+    .page-single {
+        padding: 25px 0;
+
+        .body-single {
+            padding: 0 0;
+            margin-top: 10px;
+            display: block;
+
+            .content-single-left {
+                display: none;
+            }
+
+            .content-single-right {
+                width: 100%;
+
+                // summary btn
+                .summary-button-container {
+                    position: static;
+                    transition: all 0.3s;
+                    display: none;
+
+                    &.active {
+                        display: block;
+                        padding: 8px 10px;
+
+                    }
+
+                    .show-summary-button {
+                        font-size: 13px;
+                    }
+                }
+
+                //summary content
+                .summary-content-container {
+                    .header-summary {
+                        .loader {
+                            .text {
+                                font-size: 19px;
+
+                            }
+                        }
+
+                        .title-summary {
+                            font-size: 21px;
+                        }
+                    }
+                }
+
+                .editor {
+                    .content-editor {
+
+
+                        h1 {
+                            font-size: 36px !important;
+                        }
+
+                        h2 {
+                            font-size: 21px !important;
+
+                            a {
+                                font-size: 21px !important;
+                            }
+                        }
+
+                        h3 {
+                            font-size: 21px !important;
+
+                            a {
+                                font-size: 21px !important;
+                            }
+                        }
+
+                        p {
+                            font-size: 18px !important;
+                        }
+                    }
+
+                    .box-btn-download {
+                        padding: 8px 10px;
+
+                        .link-download {
+                            font-size: 13px;
+                        }
+
+                    }
+                }
+            }
+        }
+    }
+}
+
+@media (max-width: 767px) {
+    .page-single {
+        padding: 25px 0;
+
+        .body-single {
+            padding: 0 0;
+            margin-top: 10px;
+            display: block;
+
+            .content-single-right {
+                width: 100%;
+
+                .editor {
+                    .content-editor {
+                        h1 {
+                            font-size: 36px !important;
+                        }
+
+                        h2 {
+                            font-size: 21px !important;
+
+                            a {
+                                font-size: 21px !important;
+                            }
+                        }
+
+                        h3 {
+                            font-size: 21px !important;
+
+                            a {
+                                font-size: 21px !important;
+                            }
+                        }
+
+                        p {
+                            font-size: 18px !important;
+                        }
+
+
+                        table {
+
+                            thead {
+                                tr {
+                                    th {
+                                        padding: 5px !important;
+                                        font-size: 12px !important;
+                                        letter-spacing: 1 !important;
+
+
+
+                                        span {
+                                            font-size: 12px !important;
+
+                                            p {
+                                                font-size: 12px !important;
+                                            }
+                                        }
+
+                                        p {
+                                            font-size: 12px !important;
+
+                                            strong {
+                                                font-size: 12px !important;
+                                            }
+
+                                            span {
+                                                font-size: 12px !important;
+
+                                                b {
+                                                    font-size: 12px !important;
+                                                }
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+
+                            tbody {
+                                tr:first-child {
+                                    td {
+
+                                        padding: 5px !important;
+                                        font-size: 12px !important;
+                                        line-height: 1 !important;
+
+
+
+                                        ol {
+                                            li {
+                                                font-size: 12px !important;
+                                                line-height: 1 !important;
+                                                margin-left: 5px !important;
+
+                                                font {
+                                                    font-size: 12px !important;
+                                                    line-height: 1 !important;
+
+                                                    i {
+                                                        font-size: 12px !important;
+                                                        line-height: 1 !important;
+                                                    }
+                                                }
+
+                                                a {
+                                                    font-size: 12px !important;
+                                                    line-height: 1 !important;
+                                                }
+
+                                                span {
+                                                    font-size: 12px !important;
+                                                    line-height: 1 !important;
+                                                }
+                                            }
+                                        }
+                                    }
+                                }
+
+                                tr {
+                                    td {
+                                        padding: 5px !important;
+
+                                        p {
+                                            font-size: 12px !important;
+                                            padding: 0 5px !important;
+
+                                        }
+
+                                        b,
+                                        strong {
+                                            font-size: 12px !important;
+                                        }
+
+                                        ol {
+                                            li {
+                                                font-size: 12px !important;
+                                                line-height: 1 !important;
+                                                margin-left: 5px !important;
+
+                                                font {
+                                                    font-size: 12px !important;
+                                                    line-height: 1 !important;
+
+                                                    i {
+                                                        font-size: 12px !important;
+                                                        line-height: 1 !important;
+                                                    }
+                                                }
+
+                                                a {
+                                                    font-size: 12px !important;
+                                                    line-height: 1 !important;
+
+                                                }
+
+                                                span {
+                                                    font-size: 12px !important;
+                                                    line-height: 1 !important;
+                                                }
+                                            }
+                                        }
+                                    }
+
+                                    th {
+                                        padding: 10px !important;
+                                        font-size: 12px !important;
+                                        letter-spacing: 1 !important;
+                                    }
+                                }
+                            }
+
+                            ul {
+                                li {
+                                    padding-bottom: 10px !important;
+
+                                    .dtr-title {
+                                        font-size: 12px !important;
+                                        letter-spacing: 1 !important;
+                                        padding: 5px !important;
+
+                                    }
+                                }
+                            }
+
+
+                        }
+
+                        table:not(:has(thead)) tbody {
+
+                            tr:first-child {
+                                td {
+                                    padding: 5px !important;
+                                    font-size: 14px !important;
+                                    line-height: 1 !important;
+
+                                    p {
+                                        font-size: 14px !important;
+                                        padding: 0 10px !important;
+
+                                        span {
+                                            font-size: 14px !important;
+
+                                        }
+                                    }
+
+                                    ul {
+                                        li {
+                                            font-size: 12px !important;
+                                            line-height: 1 !important;
+                                            margin-left: 10px !important;
+
+
+                                            font {
+                                                font-size: 12px !important;
+                                                line-height: 1 !important;
+
+                                                i {
+                                                    font-size: 12px !important;
+                                                    line-height: 1 !important;
+                                                }
+                                            }
+
+                                            a {
+                                                font-size: 12px !important;
+                                                line-height: 1 !important;
+                                            }
+
+                                            span {
+                                                font-size: 12px !important;
+                                                line-height: 1 !important;
+                                            }
+                                        }
+                                    }
+
+                                    ol {
+                                        li {
+                                            font-size: 12px !important;
+                                            line-height: 1 !important;
+                                            margin-left: 5px !important;
+
+                                            font {
+                                                font-size: 12px !important;
+                                                line-height: 1 !important;
+
+                                                i {
+                                                    font-size: 12px !important;
+                                                    line-height: 1 !important;
+                                                }
+                                            }
+
+                                            a {
+                                                font-size: 12px !important;
+                                                line-height: 1 !important;
+                                            }
+
+                                            span {
+                                                font-size: 12px !important;
+                                                line-height: 1 !important;
+                                            }
+                                        }
+                                    }
+                                }
+
+                                th {
+                                    padding: 10px !important;
+                                    font-size: 12px !important;
+                                    letter-spacing: normal !important;
+
+
+                                    span {
+                                        font-size: 12px !important;
+
+
+                                        p {
+                                            font-size: 12px !important;
+
+
+                                        }
+
+                                        strong {
+                                            font-size: 12px !important;
+
+
+                                        }
+                                    }
+
+                                    p {
+
+                                        strong {
+                                            font-size: 12px !important;
+
+
+                                        }
+
+                                        span {
+                                            font-size: 12px !important;
+
+
+                                            b {
+                                                font-size: 12px !important;
+
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+
+
+                            tr {
+                                td {
+                                    padding: 5px !important;
+                                    font-size: 12px;
+
+                                    p {
+                                        font-size: 12px !important;
+                                        padding: 0 5px !important;
+
+                                        span {
+                                            font-size: 12px !important;
+
+                                        }
+                                    }
+
+                                    b,
+                                    strong {
+                                        font-size: 12px !important;
+                                    }
+
+                                    ul {
+                                        padding-left: 14px !important;
+
+                                        li {
+                                            font-size: 12px !important;
+                                            line-height: 1 !important;
+                                            margin-left: 5px !important;
+
+                                            font {
+                                                font-size: 12px !important;
+                                                line-height: 1 !important;
+
+                                                i {
+                                                    font-size: 12px !important;
+                                                    line-height: 1 !important;
+                                                }
+                                            }
+
+                                            a {
+                                                font-size: 12px !important;
+                                                line-height: 1 !important;
+
+                                            }
+
+                                            span {
+                                                font-size: 12px !important;
+                                                line-height: 1 !important;
+                                            }
+                                        }
+                                    }
+
+                                    ol {
+                                        li {
+                                            font-size: 12px !important;
+                                            line-height: 1 !important;
+                                            margin-left: 5px !important;
+
+                                            font {
+                                                font-size: 12px !important;
+                                                line-height: 1 !important;
+
+                                                i {
+                                                    font-size: 12px !important;
+                                                    line-height: 1 !important;
+                                                }
+                                            }
+
+                                            a {
+                                                font-size: 12px !important;
+                                                line-height: 1 !important;
+
+                                            }
+
+                                            span {
+                                                font-size: 12px !important;
+                                                line-height: 1 !important;
+                                            }
+                                        }
+                                    }
+                                }
+
+                                th {
+                                    padding: 5px !important;
+                                    font-size: 12px !important;
+                                    letter-spacing: normal !important;
+                                }
+                            }
+
+                        }
+                    }
+
+                    .list-img {
+                        margin: 0 auto 0 !important;
+
+
+                        .bloc-img-single {
+                            width: 100%;
+                            padding: 15px 0;
+                        }
+
+                        &.grand-img-right {
+                            max-width: 300px;
+                            float: none;
+
+                        }
+
+                        &.grand-img-left {
+                            max-width: 300px;
+                            float: none;
+
+                        }
+
+                        &.grand-img {
+                            max-width: 300px;
+
+
+                        }
+
+                        &.small-img-left {
+
+                            float: none;
+                            max-width: 300px;
+
+                        }
+
+                        &.small-img-right {
+
+                            float: none;
+                            max-width: 300px;
+
+                        }
+
+                        &.small-img {
+                            max-width: 300px;
+
+
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+@keyframes dotsAnimation {
+    0% {
+        content: '';
+    }
+
+    25% {
+        content: '.';
+    }
+
+    50% {
+        content: '..';
+    }
+
+    75% {
+        content: '...';
+    }
+
+    100% {
+        content: '';
+    }
+}

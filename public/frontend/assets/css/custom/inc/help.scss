@@ -1,0 +1,47 @@
+#help {
+    // position: sticky;
+    // top: 70vh;
+    opacity: 0;
+    // height: 1px;
+    z-index: 2;
+    position: fixed;
+    bottom: 50px;
+    right: 0;
+    visibility: hidden;
+
+    &.active {
+        opacity: 1;
+        @include transitions;
+        visibility: visible;
+    }
+
+
+
+    .content {
+        display: block;
+        width: 60px;
+        height: 60px;
+        position: absolute;
+        bottom: 0;
+        right: 15px;
+        @include transitions;
+
+        .link {
+            width: 100%;
+            height: 100%;
+            display: flex;
+
+            &:focus-visible,
+            &:focus-within:focus-visible {
+                outline: 2px solid $blue !important;
+                outline-offset: 4px !important;
+            }
+        }
+
+        &:hover {
+            transform: scale(1.3);
+            @include transitions;
+
+        }
+    }
+}

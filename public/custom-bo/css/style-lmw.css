@@ -1,0 +1,90 @@
+/* Start variables */
+
+:root {
+  --main-bg-color: #66b8dc;
+  --ea-primary: var(--main-bg-color);
+}
+
+/*end variables */
+
+a.action-new.btn.btn-primary,
+a.action-new.btn.btn-primary:hover {
+  background-color: var(--main-bg-color);
+}
+
+.ea-dark-scheme .form-switch .form-check-input:checked,
+.form-switch .form-check-input:checked {
+  background-color: var(--main-bg-color);
+  border-color: var(--main-bg-color);
+}
+
+.page-item.active .page-link,
+.page-item.active .page-link:hover {
+  background: var(--main-bg-color);
+  border-color: var(--main-bg-color);
+  color: var(--pagination-active-color);
+}
+
+#main-menu .menu .menu-item.active:not(.expanded) .menu-icon,
+#main-menu .menu .menu-item.active:not(.expanded) a {
+  color: var(--main-bg-color);
+}
+
+.btn-primary {
+  background: var(--main-bg-color);
+}
+
+.separator .mce-tinymce,
+.champ_invisible,
+.invisible_element {
+  display: none !important;
+}
+
+.activePage {
+  font-weight: bold;
+  color: #044460;
+}
+
+.ber {
+  color: #5c70d6;
+  text-decoration: none;
+}
+
+.cke_contents.cke_reset {
+  height: 400px !important;
+}
+
+/* Dropdown actions CRUD — style uniforme (icônes + couleurs) */
+.dropdown-menu .dropdown-item .action-label i {
+  margin-right: 6px;
+  width: 14px;
+  text-align: center;
+}
+
+.dropdown-menu .dropdown-item .action-label i.red {
+  color: #e74c3c;
+}
+
+.dropdown-menu .dropdown-item.text-danger .action-label {
+  color: #e74c3c;
+}
+
+
+.logo-compact {
+  display: none !important;
+}
+
+
+.wrapper .ea-sidebar {
+  padding: 0 10px;
+}
+
+#header-logo .logo {
+  max-width: 200px;
+}
+.logo-custom img {
+  width: 100%;
+}
+.ea-sidebar-content {
+  padding-top: 30px;
+}

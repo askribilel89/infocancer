@@ -1,0 +1,231 @@
+.popup-menu-location {
+    display: none;
+}
+
+.open-menu-location {
+    display: none;
+}
+
+@media (max-width:1023px) {
+    .open-menu-location {
+        display: block;
+        width: 100%;
+        height: 100%;
+        max-width: 45px;
+        max-height: 45px;
+        position: fixed;
+        top: 62px;
+        left: 0;
+        z-index: 1;
+
+
+        .content-open-menu-location {
+            width: 100%;
+            height: 100%;
+            clip-path: circle(50% at 0 50%);
+            background-color: $orange;
+
+            &::before {
+                content: '';
+                width: 10px;
+                height: 2px;
+                background-color: $white;
+                display: block;
+                position: absolute;
+                top: 43%;
+                left: 4px;
+                transform: rotate(45deg);
+            }
+
+            &::after {
+                content: '';
+                width: 10px;
+                height: 2px;
+                background-color: $white;
+                display: block;
+                position: absolute;
+                top: 56%;
+                left: 4px;
+                transform: rotate(-45deg);
+            }
+
+        }
+    }
+
+    .popup-menu-location {
+        display: block;
+        position: fixed;
+        z-index: 4;
+        width: 100%;
+        max-width: 230px;
+        background-color: $white;
+        height: 100%;
+        overflow: auto;
+        top: 40px;
+        -webkit-box-shadow: 26px 6px 24px -24px rgba(0, 0, 0, 0.3);
+        -moz-box-shadow: 26px 6px 24px -24px rgba(0, 0, 0, 0.3);
+        box-shadow: 26px 6px 24px -24px rgba(0, 0, 0, 0.3);
+        transform: translateX(-110%);
+        transition: all 0.5s;
+        padding-bottom: 60px;
+
+        &.active {
+            transform: translateX(0);
+            transition: all 0.5s;
+        }
+
+        .close-popup {
+            padding: 15px 10px;
+
+            .content-close {
+                position: relative;
+                width: 15px;
+                height: 15px;
+                margin-left: auto;
+
+                .line {
+                    content: '';
+                    width: 100%;
+                    height: 2px;
+                    background-color: $black;
+                    display: block;
+                    position: absolute;
+                    top: 50%;
+
+                    &.line-one {
+                        transform: rotate(45deg);
+                    }
+
+                    &.line-two {
+                        transform: rotate(-45deg);
+                    }
+                }
+
+            }
+        }
+
+        .content-popup-location {
+            // padding-top: 30px;
+
+            .list-menu-page {
+                width: 100%;
+                max-width: 200px;
+                margin: 0 auto;
+
+                .item-menu-page {
+                    border-bottom: 1px solid $grey-light;
+
+                    &:last-child {
+                        border-bottom: none;
+                    }
+
+                    .link-item-menu-page {
+                        cursor: pointer;
+                        line-height: 1.4;
+                        letter-spacing: 1.3px;
+                        // margin-left: 15px;
+                        display: block;
+                        padding: 7px 0;
+                        @include transitions;
+
+                        &:hover {
+                            color: $orange;
+                            @include transitions;
+                        }
+                    }
+
+                    .sub-menu-page {
+                        display: none;
+                        margin-bottom: 15px;
+
+                        .item-sub-menu-page {
+                            @include transitions;
+
+                            .link-item-sub-menu-page {
+                                line-height: 1.4;
+                                letter-spacing: 1.3px;
+                                padding: 5px 0;
+                                // margin-left: 28px;
+                                margin-left: 10px;
+                                text-transform: uppercase;
+                                display: block;
+                                cursor: pointer;
+                                border-bottom: 1px solid $grey-light;
+
+                                @include transitions;
+
+                                &:hover {
+                                    color: $orange;
+                                    @include transitions;
+                                }
+                            }
+
+                            &.active {
+                                .link-item-sub-menu-page {
+                                    color: $orange;
+                                    @include transitions;
+                                }
+                            }
+
+                            // 5
+                            .sub-menu-page-5 {
+                                display: none;
+                                margin-bottom: 10px;
+
+                                &.active {
+                                    display: block;
+                                }
+
+                                .item-sub-menu-page-5 {
+                                    padding-left: 20px;
+
+                                    .link-item-sub-menu-page-5 {
+                                        @include transitions;
+                                        line-height: 1.4;
+                                        padding: 5px 0;
+                                        border-bottom: 1px solid $grey-light;
+                                        display: block;
+
+                                        &:hover {
+                                            color: $orange;
+                                            @include transitions;
+                                        }
+
+
+                                    }
+
+                                    // &:last-child {
+                                    //     .link-item-sub-menu-page-5 {
+                                    //         border-bottom: 1px solid transparent;
+
+                                    //     }
+                                    // }
+
+                                    &.active {
+                                        // background-color: $blue;
+                                        @include transitions;
+
+                                        .link-item-sub-menu-page-5 {
+                                            color: $orange;
+                                        }
+                                    }
+                                }
+                            }
+                        }
+
+                        &.active {
+                            display: block;
+
+                        }
+                    }
+
+                    &.active {
+                        .link-item-menu-page {
+                            color: $orange;
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

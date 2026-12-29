@@ -1,0 +1,19 @@
+twig:
+    default_path: "%kernel.project_dir%/templates"
+    globals:
+        settings_service: '@App\Services\SettingsService'
+        menu_service: '@App\Services\MenuService'
+        global_service: '@App\Services\GlobalService'
+        infoLastNew: '@App\Services\GlobalService'
+        # On a ajouté '/' à la fin de SITE_URL pour éviter les problèmes de concaténation dans les templates
+        siteUrl: "%env(SITE_URL)%"
+        pathImageElefinder: "%env(PATH_IMAGE_ELFINDER)%"
+        prefixImage: "%env(PREFIX_IMAGE)%"
+        pagesExistant: "%env(PAGES_EXISTANT)%"
+        patternRedirect: "%env(PATTERN_REDIRECT)%"
+        versioning: "%env(VERSIONING)%"
+        current_request: "@request_stack"
+        openAiGenerateBaseUrl: "%env(OPENAI_GENERATE_BASE_URL)%"
+when@test:
+    twig:
+        strict_variables: true

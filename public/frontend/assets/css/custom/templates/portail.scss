@@ -1,0 +1,71 @@
+  .breadcrumb-portail {
+      .breadcrumb {
+          border-top: 1px solid $grey;
+          //border-bottom: 1px solid $grey;
+          //margin-bottom: 15px;
+          .items-breadcrumb {
+              max-width: 1376px;
+              width: 100%;
+              margin: 0 auto;
+              padding: 0 15px;
+              align-items: center;
+              flex-wrap: wrap;
+              .item {
+                  display: flex;
+                  padding: 10px;
+                  .title-item {
+                      line-height: 1.2;
+                      @include transitions;
+                      &:hover {
+                          color: $orange;
+                          @include transitions;
+                      }
+                  }
+                  &.active {
+                      background-color: $blue;
+                      padding-left: 5px;
+                      padding-right: 5px;
+                      .title-item {
+                          color: $white;
+                      }
+                  }
+                  // &::after {
+                  //     content: '';
+                  //     width: 15px;
+                  //     height: 1px;
+                  //     margin-top: 8px;
+                  //     margin-left: 10px;
+                  //     margin-right: 10px;
+                  //     background-color: $black;
+                  //     display: block;
+                  //     transform: rotate(-60deg);
+                  // }
+                  // &:last-child {
+                  //     &::after {
+                  //         display: none;
+                  //     }
+                  // }
+              }
+              .after {
+                  height: 22px;
+                  font-size: 3px;
+                  // margin-top: 8px;
+                  margin-left: 5px;
+                  margin-right: 5px;
+                  background-color: #344545;
+                  display: block;
+                  transform: rotate(20deg);
+                  &:last-child {
+                      display: none;
+                  }
+              }
+          }
+          &.fixed {
+              position: fixed;
+              width: 100%;
+              z-index: 2;
+              background-color: white;
+              top: 39px;
+          }
+      }
+  }

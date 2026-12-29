@@ -1,0 +1,19 @@
+fm_elfinder:
+    assets_path: "%env(SITE_URL)%/"
+    instances:
+        default:
+            locale: 'fr'
+            editor: ckeditor # Editeur utilisé
+            relative_path: false
+            fullscreen: true # Taille d'affichage
+            theme: smoothness # Thème à utiliser
+            connector:
+                debug: false # Désactive le débug
+                roots:
+                    uploads:
+                        show_hidden: false # Masque les fichiers cachés
+                        driver: LocalFileSystem # Pilote des fichiers
+                        path: uploads/images
+                        upload_allow: ['image/svg+xml','image/png', 'image/jpg', 'image/jpeg','image/gif', 'application/pdf', 'application/vnd.openxmlformats-officedocument.wordprocessingml.document', 'application/vnd.openxmlformats-officedocument.presentationml.presentation', 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet','audio/mpeg', 'text/csv','text/plain', 'video/mp4', 'video/webm'] #Fichiers autorisés
+                        upload_deny: ['all'] # Fichiers interdits
+                        upload_max_size: 5M

@@ -1,0 +1,37 @@
+{% extends 'Frontend/_layouts.html.twig' %}
+    {% set lastPosts = global_service.getLastPosts() %}
+      {% set Host = siteUrl %}
+
+
+
+    {% block stylesheets %}
+
+    {% endblock %}
+    {% block content %}
+        <secction class="hero-home block bg-merino">
+        <div class="content-hero-home">
+            <div class="content-left flex items-center">
+                <div class="center-content">
+                    <div class="text-hero-home ">
+                        <p class="stix-regular font-size-57 blue">Page 500 : {{message}}</p>
+                    </div>
+                    <div class="last-date">
+                        <a href="{{path('home_page')}}" class="text-last-date raleway-semibold font-size-11 orange text-upp">Retour à la page d'accueil </a><br>
+                        <a href="{{path('cms_page', {'url': 'glossaire'})}}" class="text-last-date raleway-semibold font-size-11 orange text-upp">Visitez notre glossaire</a><br>
+                        <a href="{{path('cms_page', {url: 'contact'})}}" class="text-last-date raleway-semibold font-size-11 orange text-upp">Contactez-nous si vous avez des questions</a><br>
+                    </div>
+                </div>
+            </div>
+            {% if infoHomePage['bannerPhoto'] is not null %}
+            <div class="content-right img-bg">
+                <img src="{{ infoHomePage['bannerPhoto'] }}" alt="">
+            </div>
+        {% endif %}
+        </div>
+    </secction>
+      {% include 'Frontend/generale/last-posts.html.twig' %}
+    {% endblock %}
+
+    {% block javascripts %}
+
+    {% endblock %}

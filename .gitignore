@@ -1,0 +1,60 @@
+
+###> symfony/framework-bundle ###
+/.env.local
+/.env.local.php
+/.env.*.local
+/.env
+/config/secrets/prod/prod.decrypt.private.php
+/public/bundles/
+/migrations/
+/var/
+/vendor/
+**/node_modules/
+
+###> phpunit/phpunit ###
+/phpunit.xml
+.phpunit.result.cache
+###< phpunit/phpunit ###
+
+###> symfony/webpack-encore-bundle ###
+npm-debug.log
+yarn-error.log
+
+### htaccess ###
+**/.htaccess
+**/.htpasswd
+
+### infocancer sitemap ###
+/public/sitemap.articles.xml
+/public/sitemap.glossaire.xml
+/public/sitemap.index.xml
+/public/sitemap.pages.xml
+/public/sitemap.faq.xml
+.idea/codeception.xml
+.idea/infocancer.iml
+.idea/modules.xml
+.idea/php.xml
+.idea/phpspec.xml
+.idea/phpunit.xml
+.idea/vcs.xml
+public/sitemap.xml
+public/Pages/
+public/uploads/
+/db
+/public/frontend/__old
+/public/frontend-old
+/public/frontend-todelete
+/public/*.txt
+
+### FAQ ###
+/public/faq-data
+
+### MATOMO ###
+/public/matomo/
+
+# secret
+/config/secrets
+/config/reference.php
+
+### infocancer gsc ###
+/public/infocancer-gsc

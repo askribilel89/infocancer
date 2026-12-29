@@ -1,0 +1,8 @@
+#index:
+#    path: /
+#    controller: App\Controller\DefaultController::index
+scientific_page:
+    path: "/{slug}"
+    controller: 'App\Controller\Frontend\PagesController::getScientificPage'
+    requirements:
+        slug: "^(?!admin_5AIC|login_5AIC|elfinder|amp|searche|search|uploads|2fa).+$"

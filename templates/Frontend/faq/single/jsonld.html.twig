@@ -1,0 +1,60 @@
+{% set isBasedOn = [] %}
+{% if faqSources is defined and faqSources|length %}
+	{% for src in faqSources %}
+		{% set isBasedOn = isBasedOn|merge([{
+			'@type': 'MedicalWebPage',
+			'url': siteUrl ~ '/' ~ src.url,
+			'name': src.title|striptags|html_entity_decode,
+			'datePublished': src.createdAt ? src.createdAt|date('c') : '',
+			'dateModified': src.updatedAt ? src.updatedAt|date('c') : '',
+			'lastReviewed': src.updatedAt ? src.updatedAt|date('c') : '',
+			'inLanguage': 'fr',
+			'publisher': {
+				'@type': 'Organization',
+				'name': 'Infocancer - ARCAGY-GINECO'
+			},
+			'specialty': [
+				'http://schema.org/Oncologic',
+				'http://schema.org/Gynecologic'
+			],
+			'medicalAudience': [
+				{
+					'@type': 'MedicalAudience',
+					'name': 'Patients'
+				},
+				{
+					'@type': 'MedicalAudience',
+					'name': 'Clinicians'
+				}
+			],
+			'citation': src.citation|striptags|html_entity_decode
+		}]) %}
+	{% endfor %}
+{% endif %}
+
+{% set mainEntity = [] %}
+{% for item in faq.items %}
+	{% set mainEntity = mainEntity|merge([{
+		'@type': 'Question',
+		'name': item.question|striptags|html_entity_decode,
+		'acceptedAnswer': {
+			'@type': 'Answer',
+			'text': item.answer|striptags|html_entity_decode
+		}
+	}]) %}
+{% endfor %}
+
+{% set faqPage = {
+	'@context': 'https://schema.org',
+	'@type': 'FAQPage',
+	'headline': faq.title|striptags|html_entity_decode,
+	'inLanguage': 'fr',
+	'mainEntity': mainEntity
+} %}
+{% if isBasedOn|length %}
+	{% set faqPage = faqPage|merge({'isBasedOn': isBasedOn}) %}
+{% endif %}
+
+<script type="application/ld+json">
+	{{ faqPage|json_encode(constant('JSON_UNESCAPED_UNICODE') b-or constant('JSON_UNESCAPED_SLASHES'))|raw }}
+</script>

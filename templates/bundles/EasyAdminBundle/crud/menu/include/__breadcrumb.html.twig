@@ -1,0 +1,19 @@
+<div class="breadcrumb">
+    <nav aria-label="breadcrumb">
+        <ol class="breadcrumb">
+            {% for key, ber in breadcrumb %}
+                {% if  breadcrumb|length - 1  == key %}
+                    <li class="breadcrumb-item primary activePage">
+                        {{ ber['libelle'] }}
+                    </li>
+                {% else %}
+                    <li class="breadcrumb-item primary">
+                        <a href="{{ siteUrl }}/admin_5AIC/?crudAction=edit&amp;crudControllerFqcn=App%5CController%5CBackend%5CPageCrudController&amp;entityId={{ber['id']}}">{{ber['libelle']}}</a>
+                     {#    <a href="https://www.arcagy.org/infocancer-new/admin_5AIC/?crudAction=edit&amp;crudControllerFqcn=App%5CController%5CBackend%5CPageCrudController&amp;entityId={{ ber['id'] }}">
+                            {{ ber['libelle'] }}
+                        </a> #}
+                    {% endif %}
+                {% endfor %}
+            </ol>
+        </nav>
+    </div>

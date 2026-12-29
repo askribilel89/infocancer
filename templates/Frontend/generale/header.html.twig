@@ -1,0 +1,37 @@
+<nav tabindex="0" role="navigation" aria-label="Accès rapide" class="nav-skiplinks">
+	<ul class="skiplinks-list">
+		<li class="skiplink-item">
+			<a href="#main" class="skiplink-item-link">Aller au contenu</a>
+		</li>
+		<li class="skiplink-item">
+			<a href="#footer" class="skiplink-item-link">Aller au pied de page</a>
+		</li>
+	</ul>
+</nav>
+
+
+<header id="header">
+	<div id="header-top" class="header-top bg-orange ">
+		<div class="center-content">
+			<div class="header-border flex content-space-between ">
+				<div class="burger">
+					<span class="line line-one bg-white"></span>
+					<span class="line line-two bg-white"></span>
+					<span class="line line-three bg-white"></span>
+				</div>
+				<a href="{{ path('cms_page', {url: 'contact'}) }}" class=" contact py-10">
+					<span class="text-contact white raleway-medium font-size-12 text-upp">Contact</span>
+				</a>
+				{% if is_mobile() == false %}
+					{{ render(controller('App\\Controller\\Frontend\\SearchController::renderFormSearch', {'positionForm': 'header'})) }}
+				{% endif %}
+			</div>
+		</div>
+	</div>
+	<div class="logo">
+		<a href="{{ path('home_page') }}" class="image img-bg block" aria-label="infocancer">
+			<img src="{{ asset('frontend/build/inc/img/logo.svg') }}" alt="Logo Infocancer">
+		</a>
+	</div>
+	{% include ('Frontend/generale/navbar.html.twig')%}
+</header>

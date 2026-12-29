@@ -1,0 +1,90 @@
+{% extends 'Frontend/_layouts.html.twig' %}
+
+{% block title %}{% if page.metaTitle is not null %}{{ page.metaTitle|raw }}{% endif %}{% endblock %}
+{% block canonical %}{{ siteUrl }}/cms/plan-du-site{% endblock %}
+{% block description %}{% if page.metaDescription is not null %}{{ page.metaDescription|raw }}{% endif %}{% endblock %}
+{% block OgTitle %}{% if page.metaTitle is not null %}{{ page.metaTitle|raw }}{% endif %}{% endblock %}
+{% block OgDescription %}{% if page.metaDescription is not null %}{{ page.metaDescription|raw }}{% endif %}{% endblock %}
+{% block imageSeo %}{% if page.pathImage %}{{ page.pathImage }}{% else %}{{siteUrl}}uploads/images/img/LOCALISATIONS/IMAGE-HOME-INFOCANCER.png{% endif %}{% endblock %}
+
+{% block content %}
+	{# {{ dump(menuPrincipale) }} #}
+	<section class="site-map">
+		<div class="center-content">
+			<h1 class="title-page raleway-bold font-size-28 blue">{{ page.libelle }}</h1>
+			{% if menuPrincipale %}
+			<div class="body-site-map flex content-space-between">
+				<div class="content-single-left">
+					<div class="content-menu-single">
+						<ul class="list-menu-page">
+							{% for key, item in menuPrincipale %}
+							<li class="item-list-menu-page">
+								{% if item.has_children %}
+								<span data-id="{{ key }}" class="item-menu-page show-content text-upp raleway-bold font-size-18 black block{% if key == 0 %} active{% endif %}">{{ item.label }}</span>
+								{% else %}
+									<a class="item-menu-page show-content text-upp raleway-bold font-size-18 black block" href="{{ siteUrl ~ item.slug }}.html/">{{ item.label }}</a>
+								{% endif %}
+							</li>
+							{% endfor %}
+						</ul>
+					</div>
+				</div>
+				<div class="content-single-right">
+					<div class="content-menu">
+						{% for key, item in menuPrincipale %}
+						<ul class="list-content-menu{% if key == 0 %} active{% endif %}" data-id="{{ key }}">
+							{% for childOne in item.children %}
+							<li class="item-list-content-menu">
+								<a href="{{ siteUrl ~ childOne.slug }}.html/" class="link-item-menu raleway-medium font-size-16 black text-upp">{{ childOne.label }}</a>
+								{% if childOne.has_children %}
+									<ul class="sub-menu">
+										{% for childTwo in childOne.children %}
+										<li class="item-sub-menu">
+											<a href="{{ siteUrl ~ childTwo.slug }}.html/" class="link-item-sub-menu raleway-medium black font-size-14 text-upp">{{ childTwo.label }}</a>
+											{% if childTwo.has_children %}
+											<ul class="sub-menu-order-4">
+												{% for childTThree in childTwo.children %}
+												<li class="item-sub-menu-order-4">
+													<a href="{{ siteUrl ~ childTThree.slug }}.html/" class="link-item-sub-menu-order-4 raleway-medium font-size-16 black text-upp">{{ childTThree.label }}</a>
+													{% if childTThree.has_children %}
+														<ul class="sub-menu-order-5">
+															{% for childFour in childTThree.children %}
+															<li class="item-sub-menu-order-5">
+																<a href="{{ siteUrl ~ childFour.slug }}.html/" class="link-item-sub-menu-order-5 raleway-medium font-size-16 black text-upp">{{ childFour.label }}</a>
+																{# <ul class="sub-menu-order-6">
+																	<li class="item-sub-menu-order-6">
+																		<a href="#" class="link-item-sub-menu-order-6 raleway-medium font-size-16 black text-upp">order 6</a>
+																	</li>
+																	<li class="item-sub-menu-order-6">
+																		<a href="#" class="link-item-sub-menu-order-6 raleway-medium font-size-16 black text-upp">order 6</a>
+																	</li>
+																	<li class="item-sub-menu-order-6">
+																		<a href="#" class="link-item-sub-menu-order-6 raleway-medium font-size-16 black text-upp">order 6</a>
+																	</li>
+																	<li class="item-sub-menu-order-6">
+																		<a href="#" class="link-item-sub-menu-order-6 raleway-medium font-size-16 black text-upp">order 6</a>
+																	</li>
+																</ul> #}
+															</li>
+															{% endfor %}
+														</ul>
+													{% endif %}
+												</li>
+												{% endfor %}
+											</ul>
+											{% endif %}
+										</li>
+										{% endfor %}
+									</ul>
+								{% endif %}
+							</li>
+							{% endfor %}
+						</ul>
+						{% endfor %}
+					</div>
+				</div>
+			</div>
+			{% endif %}
+		</div>
+	</section>
+{% endblock %}

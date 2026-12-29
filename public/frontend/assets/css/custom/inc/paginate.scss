@@ -1,0 +1,49 @@
+.center {
+    text-align: center;
+
+    .pagination {
+        display: inline-block;
+        padding-top: 54px;
+
+        a {
+            color: black;
+            float: left;
+            padding: 8px 16px;
+            text-decoration: none;
+            transition: background-color .3s;
+            border: 1px solid #ddd;
+            margin: 0 4px;
+
+            &.active {
+                background-color: #d96c39;
+                color: white;
+                border: 1px solid #d96c39;
+            }
+
+            &.notClick {
+                cursor: not-allowed;
+            }
+
+            &:hover:not(.active, .notClick) {
+                background-color: #ddd;
+            }
+
+            &.focus-visible,
+            &:focus-within:focus-visible {
+                outline: 2px solid $orange !important;
+                outline-offset: 4px !important;
+            }
+
+        }
+    }
+}
+
+@media (max-width: 767px) {
+    .center {
+        .pagination {
+            a {
+                padding: 8px 10px;
+            }
+        }
+    }
+}

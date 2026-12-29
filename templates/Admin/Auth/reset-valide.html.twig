@@ -1,0 +1,13 @@
+{% extends 'Admin/Auth/_layout_login.html.twig' %}
+{% block body %}
+	<div class="animate form login_form">
+		<section class="login_content">
+			<h2>
+				Votre mot de passe a bien été modifié.<br><br>
+				Merci de
+				<a href="{{ path('security.login') }}" style="color: #73879C;
+					    text-decoration: underline;">cliquer ici</a> pour vous reconnecter.
+			</h2>
+		</section>
+	</div>
+{% endblock %}

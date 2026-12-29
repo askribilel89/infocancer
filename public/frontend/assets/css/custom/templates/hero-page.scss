@@ -1,0 +1,522 @@
+.hero-page {
+    .bg-content {
+        position: relative;
+        padding-bottom: 30px;
+
+        .background {
+            top: 0;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background-position: right;
+            background-repeat: no-repeat;
+            background-size: cover;
+            position: absolute;
+            // width: 70%;
+            max-width: 1200px;
+            width: calc(100% - 30%);
+            margin-left: auto;
+
+            &.bg-left {
+                background-position: left;
+                background-size: contain;
+            }
+
+            &.bg-right {
+                background-position: right;
+                background-size: contain;
+            }
+
+            &.bg-center {
+                background-position: center;
+                background-size: contain;
+            }
+        }
+
+        .content {
+            .content-menu {
+                width: 375px;
+                margin-top: 40px;
+
+                .list-menu {
+                    width: 100%;
+                    max-width: 335px;
+
+                    .item-menu {
+                        border-bottom: 1px solid $grey-light;
+                        position: relative;
+
+                        &:focus-visible,
+                        &:focus-within:focus-visible {
+                            .link-item-menu-page {
+                                outline: 2px solid $orange !important;
+                            }
+                        }
+
+                        .link-item-menu-page {
+                            display: block;
+                            cursor: pointer;
+                            line-height: 1.4;
+                            letter-spacing: 1.6px;
+                            padding: 7px 0;
+                            margin-left: 20px;
+                            text-transform: uppercase;
+                            @include transitions;
+
+                            &:hover {
+                                color: $orange;
+                                @include transitions;
+                            }
+
+                            &:focus-visible,
+                            &:focus-within:focus-visible {
+                                outline: 2px solid $orange !important;
+                            }
+                        }
+
+                        .sub-menu-page {
+                            display: none;
+                            margin-bottom: 15px;
+
+                            &.active {
+                                display: block;
+                            }
+
+                            .item-sub-menu-page {
+                                @include transitions;
+
+                                .link-item-sub-menu-page {
+                                    line-height: 1.4;
+                                    letter-spacing: 1.6px;
+                                    padding: 5px 0;
+                                    margin-left: 40px;
+                                    text-transform: uppercase;
+                                    @include transitions;
+
+                                    &:hover {
+                                        @include transitions;
+                                        color: $orange;
+                                    }
+
+                                    &:focus-visible,
+                                    &:focus-within:focus-visible {
+                                        outline: 2px solid $orange !important;
+                                    }
+                                }
+
+                                &.active {
+                                    .link-item-sub-menu-page {
+                                        color: $orange;
+                                        @include transitions;
+                                    }
+                                }
+
+                                // 5
+                                .sub-menu-page-5 {
+                                    display: none;
+
+                                    &.active {
+                                        display: block;
+                                    }
+
+                                    .item-sub-menu-page-5 {
+                                        margin-left: 80px;
+
+                                        .link-item-sub-menu-page-5 {
+                                            @include transitions;
+
+                                            &:hover {
+                                                color: $orange;
+                                                @include transitions;
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+
+            .content-right {
+                position: relative;
+                min-height: 365px;
+                width: calc(100% - 375px);
+
+                .content-index {
+                    position: relative;
+                    z-index: 1;
+                    margin-top: 40px;
+                    margin-left: 70px;
+                    padding: 0 20px;
+
+                    .title {}
+
+                    .text-hero-page {
+                        max-width: 475px;
+                        width: 100%;
+
+                        h1 {
+                            font-family: $STIX-Regular;
+                            font-size: 40px;
+                            color: $blue;
+                            line-height: 55px;
+                            margin-bottom: 15px;
+
+                            span,
+                            div,
+                            p,
+                            a,
+                            li,
+                            b,
+                            strong {
+                                font-family: $STIX-Regular;
+
+                            }
+
+                            a {
+                                color: $blue;
+                                font-size: 40px;
+                                text-decoration: underline;
+                            }
+                        }
+
+                        h2 {
+                            font-family: $Raleway-SemiBold;
+                            font-size: 23px;
+                            color: $orange;
+                            line-height: 1.2;
+                            margin-bottom: 15px;
+
+                            a {
+                                color: $orange;
+                                font-size: 23px;
+                                text-decoration: underline;
+                            }
+
+                            span,
+                            div,
+                            p,
+                            a,
+                            li,
+                            b,
+                            strong {
+                                font-family: $Raleway-SemiBold;
+
+                            }
+                        }
+
+                        h3 {
+                            font-family: $STIX-Bold;
+                            font-size: 23px;
+                            color: $blue;
+                            margin-bottom: 15px;
+
+                            a {
+                                color: $blue;
+                                font-size: 23px;
+                                text-decoration: underline;
+                            }
+
+                            span,
+                            div,
+                            p,
+                            a,
+                            li,
+                            b,
+                            strong {
+                                font-family: $STIX-Bold;
+                            }
+                        }
+
+                        h6,
+                        h5,
+                        h4 {
+                            font-family: $Raleway-SemiBold;
+                            font-size: 22px;
+                            line-height: 1.2;
+                            color: $black;
+                            margin-bottom: 15px;
+
+                            a {
+                                color: $black;
+                                font-size: 22px;
+                                text-decoration: underline;
+                            }
+
+                            span,
+                            div,
+                            p,
+                            a,
+                            li,
+                            b,
+                            strong {
+                                font-family: $Raleway-SemiBold;
+                            }
+                        }
+
+                        p {
+                            font-family: $STIX-Regular;
+                            font-size: 22px;
+                            line-height: 1.2;
+                            color: $black;
+                            margin-bottom: 10px;
+
+
+                        }
+
+                        a {
+                            font-family: $STIX-Regular;
+                            font-size: 22px;
+                            line-height: 1.2;
+                            color: $black;
+                            text-decoration: underline;
+                            word-wrap: break-word;
+                        }
+
+                        hr {
+                            color: $grey;
+                            width: 35%;
+                            margin-left: 0;
+                        }
+
+                        span {
+                            font-family: $STIX-Regular;
+                            font-size: 22px;
+                            line-height: 1.2;
+                            color: $black;
+                            margin-bottom: 10px;
+                        }
+
+                        font {
+                            color: $black;
+                        }
+
+                        div {
+                            font-family: $STIX-Regular;
+                            font-size: 22px;
+                            line-height: 1.2;
+                            color: $black;
+                            margin-bottom: 10px;
+
+                            span {
+
+                                span {
+                                    color: $blue;
+                                    font-family: $STIX-Bold;
+
+                                    a {
+                                        color: $black;
+                                    }
+                                }
+                            }
+                        }
+
+                        ul {
+                            list-style: disc;
+                            padding-left: 25px;
+
+                            li {
+                                font-family: $STIX-Regular;
+                                font-size: 22px;
+                                line-height: 1.2;
+                                color: $black;
+
+                                font {
+                                    font-family: $STIX-Regular;
+                                    font-size: 22px;
+                                    line-height: 1.2;
+                                    color: $black;
+
+                                    i {
+                                        font-family: $STIX-Regular;
+                                        font-size: 22px;
+                                        line-height: 1.2;
+                                        color: $black;
+                                    }
+                                }
+
+                                a {
+                                    font-family: $STIX-Regular;
+                                    font-size: 22px;
+                                    line-height: 1.2;
+                                    color: $black;
+                                    text-decoration: underline;
+                                }
+
+                                span {
+                                    font-family: $STIX-Regular;
+                                    font-size: 22px;
+                                    line-height: 1.2;
+                                    color: $black;
+                                }
+                            }
+                        }
+
+                        ol {
+                            li {
+                                font-family: $STIX-Regular;
+                                font-size: 22px;
+                                line-height: 1.2;
+                                color: $black;
+
+                                font {
+                                    font-family: $STIX-Regular;
+                                    font-size: 22px;
+                                    line-height: 1.2;
+                                    color: $black;
+
+                                    i {
+                                        font-family: $STIX-Regular;
+                                        font-size: 22px;
+                                        line-height: 1.2;
+                                        color: $black;
+                                    }
+                                }
+
+                                a {
+                                    font-family: $STIX-Regular;
+                                    font-size: 22px;
+                                    line-height: 1.2;
+                                    color: $black;
+                                    text-decoration: underline;
+                                }
+
+                                span {
+                                    font-family: $STIX-Regular;
+                                    font-size: 22px;
+                                    line-height: 1.2;
+                                    color: $black;
+                                }
+                            }
+                        }
+
+                        b,
+                        strong {
+                            font-family: $STIX-Bold;
+                            font-size: 22px;
+                            line-height: 1.2;
+                            color: $black;
+
+                            font {
+                                color: $black;
+                            }
+                        }
+                    }
+
+                    &.text-position-right {
+                        float: right;
+                        max-width: 525px;
+                    }
+
+                    &.text-position-center {
+                        max-width: 650px;
+                        margin: 40px auto 0;
+                    }
+                }
+            }
+        }
+    }
+}
+
+@media (max-width:1200px) {
+    .hero-page {
+        .bg-content {
+            position: relative;
+
+            .background {
+                width: calc(100% - 35%);
+            }
+
+            .content {
+                .content-menu {
+                    width: 300px;
+
+                    .list-menu {
+                        max-width: 300px;
+                    }
+                }
+
+                .content-right {
+                    width: calc(100% - 300px);
+                }
+            }
+        }
+    }
+}
+
+@media (max-width:1023px) {
+    .hero-page {
+        .bg-content {
+            position: relative;
+
+            .background {
+                width: 100%;
+            }
+
+            .content {
+
+                // padding-left: 0;
+                .content-menu {
+                    display: none;
+                    width: 0;
+                    max-width: 0;
+
+                    &.content-menu-not-visible {
+                        display: block !important;
+                        width: 100% !important;
+                        max-width: 100% !important;
+                    }
+                }
+
+                .content-right {
+                    width: 100%;
+
+                    .content-index {
+                        padding-left: 15px;
+                        margin-left: 0;
+
+                        // .title {
+                        //     font-size: 36px;
+                        // }
+
+                        .text-hero-page {
+                            h1 {
+                                font-size: 36px;
+                                line-height: 38px;
+                                margin-bottom: 10px;
+
+                                a {
+                                    font-size: 36px;
+
+                                }
+                            }
+
+                            h2 {
+                                font-size: 22px;
+
+                                a {
+                                    font-size: 22px;
+
+                                }
+                            }
+
+                            h3 {
+                                font-size: 22px;
+
+                                a {
+                                    font-size: 22px;
+
+                                }
+                            }
+
+                            p {
+                                font-size: 18px;
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

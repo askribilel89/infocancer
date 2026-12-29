@@ -1,0 +1,92 @@
+{# @var ea \EasyCorp\Bundle\EasyAdminBundle\Context\AdminContext #}
+{# @var entity \EasyCorp\Bundle\EasyAdminBundle\Dto\EntityDto #}
+{% set path_redirect_ToFront = menu_service.getSlugPage(entity.instance.parentId, entity.instance.url)%}
+
+{% set Host = siteUrl %}
+{% extends ea().templatePath('layout') %}
+{% form_theme edit_form with ea().crud.formThemes only %}
+
+{% trans_default_domain ea().i18n.translationDomain %}
+
+{% block body_id 'ea-edit-' ~ entity.name ~ '-' ~ entity.primaryKeyValue %}
+{% block body_class 'ea-edit ea-edit-' ~ entity.name %}
+
+{% set ea_field_assets = ea().crud.fieldAssets(constant('EasyCorp\\Bundle\\EasyAdminBundle\\Config\\Crud::PAGE_EDIT')) %}
+
+{% block head_javascript %}
+  {{ parent() }}
+  <script src="{{ asset('form.js', ea().assets.defaultAssetPackageName) }}"></script>
+  <script src="{{ asset('bundles/fosjsrouting/js/router.js') }}"></script>
+  <script src="{{ path('fos_js_routing_js', { callback: 'fos.Router.setData' }) }}"></script>
+{% endblock %}
+
+{% block configured_head_contents %}
+  {{ parent() }}
+  {% for htmlContent in ea_field_assets.headContents %}
+    {{ htmlContent|raw }}
+  {% endfor %}
+{% endblock %}
+
+{% block configured_body_contents %}
+  {{ parent() }}
+  {% for htmlContent in ea_field_assets.bodyContents %}
+    {{ htmlContent|raw }}
+  {% endfor %}
+{% endblock %}
+
+{% block configured_stylesheets %}
+  {{ parent() }}
+  {{ include('@EasyAdmin/includes/_css_assets.html.twig', { assets: ea_field_assets.cssAssets }, with_context = false) }}
+  {{ include('@EasyAdmin/includes/_encore_link_tags.html.twig', { assets: ea_field_assets.webpackEncoreAssets }, with_context = false) }}
+{% endblock %}
+
+{% block configured_javascripts %}
+  {{ parent() }}
+  {{ include('@EasyAdmin/includes/_js_assets.html.twig', { assets: ea_field_assets.jsAssets }, with_context = false) }}
+  {{ include('@EasyAdmin/includes/_encore_script_tags.html.twig', { assets: ea_field_assets.webpackEncoreAssets }, with_context = false) }}
+{% endblock %}
+
+{% block content_title %}
+  {%- set custom_page_title = ea().crud.customPageTitle(pageName, entity ? entity.instance : null, ea().i18n.translationParameters)  -%}
+  {{- custom_page_title is null ? ea().crud.defaultPageTitle(null, null, ea().i18n.translationParameters)|trans|raw:custom_page_title|trans|raw -}}
+{% endblock %}
+
+{% block page_actions %}
+  <a class="btn btn-info" href="{{Host}}/{{path_redirect_ToFront }}.html/" target="_blank" data-action-name="detail">
+  <i class="action-icon action-icon fa fa-fw fa-eye"></i> <span class="action-label">Consulter</span></a>
+  {% for action in entity.actions %}
+    {{ include(action.templatePath, { action: action }, with_context = false) }}
+  {% endfor %}
+    <a class="btn btn-danger" id="deleteFromEdit" data-path-redirect="{{ Host }}/admin_5AIC/?crudAction=index&crudControllerFqcn=App%5CController%5CBackend%5CPageCrudController&mode=index" data-level="{{ entity.instance.level }}" data-id="{{ entity.primaryKeyValue }}" data-action-name="deleteFromEdit" form="edit-Page-form"><i class="action-icon action-icon fa fa-fw fa-trash-o"></i> <span class="action-label">Supprimer</span></a>
+
+{% endblock %}
+
+{% block breadcrumb %}
+{{ render(controller('App\\Controller\\Backend\\PageCrudController::getbreadcrumbAtBo', {parentId: entity.instance.parentId, url : entity.instance.url})) }}
+
+  {% endblock %}
+
+
+{% block main %}
+  {% block edit_form %}
+    <input type="hidden" value="edit" class="actionPage" />
+    <input type="hidden" id="page-entity-id" value="{{ entity.primaryKeyValue }}" />
+    {{ form(edit_form) }}
+    <div class="modal-popup">
+      <span class="close">
+        <span class="bar-1"></span>
+        <span class="bar-2"></span>
+      </span>
+      <div class="container">
+        <div class="form-group">
+          <h4>Toutes les images</h4>
+        </div>
+        <div id="elfinder" class="mt-80"></div>
+      </div>
+    </div>
+  {% endblock %}
+
+  {% block delete_form %}
+    {{ include('@EasyAdmin/crud/includes/_action_confirmation_modal.html.twig', with_context = false) }}
+  {% endblock %}
+{% endblock %}

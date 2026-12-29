@@ -1,0 +1,50 @@
+alert_user_not_found: Aucun compte trouvé avec cette adresse e-mail
+alert_verif_boite_email: Un e-mail de réinitialisation de mot de passe a été envoyé , veuillez vérifier votre boîte de réception et suivez les instructions pour réinitialiser votre mot de passe
+alert_success_update_password: Votre mot de passe a été réinitialisé avec succès.
+subject_mail_recup_password: Réinitialisation du mot de passe Infocancer
+message_mail_recup_password: Nous avons reçu une demande de réinitialisation de votre mot de passe Infocancer.
+msg_delete_image_success: Une image a été supprimée avec succès
+msg_alert_exist_relatation_image_media: Vous ne pouvez pas supprimer cette image, car elle a une relation avec certains médias
+aucune_data: Aucune donnée
+msg_success_order_effectuer: Changement d'ordre effectué avec succès
+aucun_menu_found: Aucune donnée trouvée
+data_not_found: Aucune donnée trouvée
+msg_success_duplicate_effectuer: La duplication a été effectuée avec succès
+msg_success_save_new_page: La page a été enregistrée.
+cms_page_not_found: Page non trouvée
+config_contact_not_found: Aucune donnée
+msg_success_send_message: Merci, votre message a été envoyé et sera traité par notre équipe au plus vite.
+note_form_contact: Merci de préciser votre demande en rédigeant votre message
+text_checked_form_contact: Cochez cette case pour recevoir des informations de la part d'Arcagy par voie d'e-mail
+subject_mail_contact: Demande de contact Arcagy - Infocancer
+title_mail_contact: Demande de contact Arcagy - Infocancer
+intro_mail_contact_demande: Bonjour
+text_mail_demande: Un nouveau message de contact a été envoyé depuis le site.
+msg_success_change_status_effectuer: Le changement de statut a été effectué avec succès
+msg_success_delete_page_effectuer: La page a été supprimée avec succès
+msg_cannot_remove_page: Désolé, je ne dispose pas des autorisations nécessaires pour supprimer la page
+error_cannot_delete_page: Désolé, je ne dispose pas des autorisations nécessaires pour supprimer la page
+action.add.cms: Ajout page cms id
+action.add.ConfigContact: Ajout sujet id
+action.add.Glossary: Ajout glossaire id
+action.add.Page: Ajout page id
+action.edit.cms: Modification page cms id
+action.edit.home: Modification page d'accueil
+action.edit.Settings: Modification paramètres générale
+action.edit.ConfigContact: Modification sujet id
+action.edit.Glossary: Modification glossaire id
+action.edit.Page: Modification page id
+action.delete.cms: Suppression page cms id
+action.delete.ConfigContact: Suppression sujet id
+action.delete.Glossary: Suppression glossaire id
+action.delete.Page: Suppression page id
+action.add.user: Ajout utilisateur id
+action.edit.user: Modification utilisateur id
+action.delete.user: Suppression utilisateur id
+action.add.redirection: Ajout redirection 301 id
+action.edit.redirection: Modification redirection 301 id
+action.delete.redirection: Suppression redirection 301 id
+url_existe: Cette URL renvoie à une page existante.
+action.add.redirection.auto: Ajout redirection auto 301 id
+action.edit.redirection.auto: Modification redirection auto  301 id
+action.delete.redirection.auto: Suppression redirection auto 301 id

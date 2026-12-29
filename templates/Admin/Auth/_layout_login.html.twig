@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="fr">
+	<head>
+		<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+		<meta
+		name="robots" content="noindex,nofollow">
+		<!-- Meta, title, CSS, favicons, etc. -->
+		<meta charset="utf-8">
+		<meta http-equiv="X-UA-Compatible" content="IE=edge">
+		<meta name="viewport" content="width=device-width, initial-scale=1">
+
+		<title>
+			{% block title %}Admin
+			{% endblock %}
+		</title>
+
+
+		{% block stylesheets %}
+			<!-- Bootstrap -->
+			<link
+			href="{{ asset('adminSide') }}/vendors/bootstrap/dist/css/bootstrap.min.css" rel="stylesheet">
+			<!-- Font Awesome -->
+			<link
+			href="{{ asset('adminSide') }}/vendors/font-awesome/css/font-awesome.min.css" rel="stylesheet">
+			<!-- Animate.css -->
+			<link
+			href="https://colorlib.com/polygon/gentelella/css/animate.min.css" rel="stylesheet">
+
+			<!-- Custom Theme Style -->
+			<link rel="stylesheet" href="{{ asset('adminSide/build/css/custom.css') }}?{{ versioning }}">
+		{% endblock %}
+
+		<!-- HTML5 shim and Respond.js IE8 support of HTML5 elements and media queries -->
+		<!--[if lt IE 9]>
+		      <script src="https://oss.maxcdn.com/libs/html5shiv/3.7.0/html5shiv.js"></script>
+		      <script src="https://oss.maxcdn.com/libs/respond.js/1.4.2/respond.min.js"></script>
+		    <![endif]-->
+	</head>
+
+	<body class="login">
+		<div>
+			<a class="hiddenanchor" id="signup"></a>
+			<a class="hiddenanchor" id="signin"></a>
+
+			<div class="login_wrapper"> {% block body %}{% endblock %}
+
+				</div>
+			</div>
+
+			{% block javascripts %}
+				<script src="{{ asset('adminSide/vendors/jquery/dist/jquery.min.js') }}"></script>
+
+				<script src="{{ asset('adminSide/vendors/bootstrap/dist/js/bootstrap.min.js') }}"></script>
+				<!-- FastClick -->
+				<script src="{{ asset('adminSide/vendors/fastclick/lib/fastclick.js') }}"></script>
+				<!-- NProgress -->
+				<script src="{{ asset('adminSide/vendors/nprogress/nprogress.js') }}"></script>
+				<!-- Chart.js -->
+				<script src="{{ asset('adminSide/vendors/Chart.js/dist/Chart.min.js') }}"></script>
+				<!-- gauge.js -->
+				<script src="{{ asset('adminSide/vendors/bernii/gauge.js/dist/gauge.min.js') }}"></script>
+				<!-- bootstrap-progressbar -->
+				<script src="{{ asset('adminSide/vendors/bootstrap-progressbar/bootstrap-progressbar.min.js') }}"></script>
+				<!-- iCheck -->
+				<script src=" {{ asset('adminSide/vendors/iCheck/icheck.min.js') }}"></script>
+				<!-- Custom Theme Scripts -->
+				<script src=" {{ asset('adminSide/build/js/custom.min.js') }}"></script>
+
+				<script src=" {{ asset('adminSide/build/js/login.js') }}"></script>
+
+			{% endblock %}
+		</body>
+	</html>

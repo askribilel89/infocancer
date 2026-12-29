@@ -1,0 +1,21 @@
+{% if scientificPage.elementsFaq is defined and scientificPage.elementsFaq|length > 0 and scientificPage.showBlocFaq %}
+	<section class="faq-block">
+		<div class="faq-block-content">
+			{% if scientificPage.titleBlocFaq is defined and scientificPage.titleBlocFaq is not null %}
+				<div class="faq-block-header">
+					<span class="faq-block-title">{{ scientificPage.titleBlocFaq }}</span>
+				</div>
+			{% endif %}
+			<div class="faq-block-elements">
+				{% for faq in scientificPage.elementsFaq %}
+					<div class="element">
+						<h2 class="question">{{ faq.question }}</h2>
+						<div class="answer">
+							{{ faq.answer|raw }}
+						</div>
+					</div>
+				{% endfor %}
+			</div>
+		</div>
+	</section>
+{% endif %}

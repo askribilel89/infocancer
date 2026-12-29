@@ -1,0 +1,127 @@
+{% set resultTotal = countPargs + countGlossaire %}
+<section class="search-page">
+  <div class="center-content">
+    <h2 class="title stix-medium font-size-30 orange text-center">
+      Votre recherche "
+                                    
+                              
+                        
+                  
+            
+      {{ term }}
+      "
+                                  
+                            
+                      
+                
+          
+    </h2>
+    <h3 class="title stix-medium font-size-30 orange text-center">
+      <span class="count countTotal">
+        {{ resultTotal }}
+        Résultat{% if resultTotal > 1 %}s
+                                                          
+                                                
+                                      
+                            
+                  
+        {% endif %}
+      </span>
+    </h3>
+    <div class="pagination text-center"></div>
+    <div class="columns-list-items flex">
+      <!-- todo add css -->
+      {% if items is not empty %}
+        {% for result in items %}
+          <a href="{{ result['route'] }}" target="_blank" class="item bg-merino">
+            <div class="title-item {{ result['class'] }} text-center">
+              <span class="text raleway-semibold font-size-13 white text-upp">
+                {{ result['parentLibelle'] }}
+              </span>
+            </div>
+            <div class="content-item">
+              <span class="text-content-item block stix-semibold font-size-20 black">
+                {{ result['libelle'] }}
+              </span>
+              <div class="editor">
+                <p>
+                  {{ result['content']|raw }}
+                </p>
+                <p></p>
+              </div>
+              <span class="link-see-more black">
+                <span class="see-more stix-bold font-size-17">
+                  [lire la suite]
+                                                                                                          
+                                                                                        
+                                                                      
+                                                    
+                                  
+                </span>
+              </span>
+            </div>
+          </a>
+        {% endfor %}
+      {% endif %}
+    </div>
+    <!-- todo add css -->
+    {% if paginationUrls is not empty %}
+      <div class="center">
+        <div class="pagination">
+          {% if prevPageUrl %}
+            <a href="{{ prevPageUrl }}">
+              <<
+                                                
+            </a>
+          {% endif %}
+          {% if startPage > 1 %}
+            <a href="{{ paginationUrls[1] }}">
+              {{ 1 }}
+            </a>
+            <a class="notClick" href="#">
+              ...
+                                                            
+                                                
+                                    
+                        
+            </a>
+          {% endif %}
+          {% for page in range(startPage, endPage) %}
+            {% if page == currentPage %}
+              <a href="{{ paginationUrls[page] }}" class="active">
+                {{ page }}
+              </a>
+            {% else %}
+              <a href="{{ paginationUrls[page] }}">
+                {{ page }}
+              </a>
+            {% endif %}
+          {% endfor %}
+          {% if endPage < totalPages %}
+            <a class="notClick" href="#">
+              ...
+                                                            
+                                                
+                                    
+                        
+            </a>
+          {% endif %}
+          {% if endPage < totalPages - 1 %}
+            <a href="{{ paginationUrls[totalPages] }}">
+              {{ totalPages }}
+            </a>
+          {% endif %}
+          {% if nextPageUrl %}
+            <a href="{{ nextPageUrl }}">
+              >>
+                                                        
+                                            
+            </a>
+          {% endif %}
+        </div>
+      </div>
+    {% endif %}
+    
+
+  </div>
+</section>

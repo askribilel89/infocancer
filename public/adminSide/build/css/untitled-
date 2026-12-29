@@ -1,0 +1,142 @@
+                	<div class="menu-content first_level">
+            			<div class="main_menu_editor">
+            				<span class="menu-title">Localisation</span>
+            				<span class=" edi_menu" ><i class="fas fa-edit"></i></span>
+            				<span class=" view_sub_menu" ><i class="fas fa-eye"></i></span>
+            				<span class=" delete_sub_menu" ><i class="fas fa-times"></i></span>
+            			</div>
+            			<div class="main_menu_editor">
+            				<span class="menu-title">Traitements</span>
+            				<span class=" edi_menu" ><i class="fas fa-edit"></i></span>
+            				<span class=" view_sub_menu" ><i class="fas fa-eye"></i></span>
+            				<span class=" delete_sub_menu" ><i class="fas fa-times"></i></span>
+            			</div>
+            			<div class="main_menu_editor">
+            				<span class="menu-title">En Savoir Plus</span>
+            				<span class=" edi_menu" ><i class="fas fa-edit"></i></span>
+            				<span class=" view_sub_menu" ><i class="fas fa-eye"></i></span>
+            				<span class=" delete_sub_menu" ><i class="fas fa-times"></i></span>
+            			</div>
+            			<div class="main_menu_editor">
+            				<span class="menu-title">Infos Pratiques</span>
+            				<span class=" edi_menu" ><i class="fas fa-edit"></i></span>
+            				<span class=" view_sub_menu" ><i class="fas fa-eye"></i></span>
+            				<span class=" delete_sub_menu" ><i class="fas fa-times"></i></span>
+            			</div>
+            			<div class="main_menu_editor">
+            				<span class="menu-title">Liens</span>
+            				<span class=" edi_menu" ><i class="fas fa-edit"></i></span>
+            				<span class=" view_sub_menu" ><i class="fas fa-eye"></i></span>
+            				<span class=" delete_sub_menu" ><i class="fas fa-times"></i></span>
+            			</div>
+            			<div class="main_menu_editor">
+            				<span class="menu-title">Qui Sommes Nous</span>
+            				<span class=" edi_menu" ><i class="fas fa-edit"></i></span>
+            				<span class=" view_sub_menu" ><i class="fas fa-eye"></i></span>
+            				<span class=" delete_sub_menu" ><i class="fas fa-times"></i></span>
+            			</div>
+            			<div class="main_menu_editor">
+            				<span class="menu-title">Contact</span>
+            				<span class=" edi_menu" ><i class="fas fa-edit"></i></span>
+            				<span class=" view_sub_menu" ><i class="fas fa-eye"></i></span>
+            				<span class=" delete_sub_menu" ><i class="fas fa-times"></i></span>
+            			</div>
+            			<div class="main_menu_editor add_menu">
+            				<span class="menu-title">Ajouter element</span>
+            			</div>
+                	</div>
+/*********/
+
+	$(".main_menu_editor").find('.view_sub_menu').find('i').click(function(event) {
+		var real_parent_index = $(this).parent().parent().index()
+		$(this).parent().parent().parent().find('.main_menu_editor').each(function(index, el) {
+			$(this).addClass('desavtivated');
+			if ( $(this).index() == real_parent_index || $(this).hasClass('add_menu') ){
+				$(this).removeClass('desavtivated');
+			}
+		});
+		console.log( $(this).parent().parent().parent() )
+	});
+
+/********/
+.main_menu_editor{
+	display: inline-block;
+    margin-right: 15px;
+    margin-bottom: 15px;
+    border: 2px solid #65b9dc;
+    min-width: 120px;
+    padding: 10px;
+    cursor: pointer;
+    overflow: hidden;
+    position: relative;
+    transition: border 0.4s, opacity 0.4s;
+    text-align: center;
+}
+.main_menu_editor.desavtivated{
+	opacity: 0.4
+}
+.main_menu_editor:hover{
+	opacity: 1;
+	border: 2px solid;
+	transition: border 0.4s;
+}
+.edi_menu,
+.view_sub_menu,
+.delete_sub_menu{
+	position: absolute;
+	display: inline-block;
+	width: calc(100% / 3);
+	height: 100%;
+	top: 35px;
+	text-align: center;
+	line-height: 44px;
+	background-color: #fff;
+	transition: top 0.8s;
+
+}
+
+.main_menu_editor:hover .edi_menu,
+.main_menu_editor:hover .view_sub_menu,
+.main_menu_editor:hover .delete_sub_menu{
+	top: 0px;
+	transition: top 0.8s;
+}
+.edi_menu i,
+.view_sub_menu i,
+.delete_sub_menu i{
+	font-size: 17px;
+		cursor: pointer;
+	transition: color 0.4s;
+}
+.edi_menu i:hover,
+.view_sub_menu i:hover,
+.delete_sub_menu i:hover{
+	color: #737373;
+	transition: color 0.4s;
+}
+.delete_sub_menu{
+	left: 66%;
+	color: #ff3939;
+}
+
+.view_sub_menu{
+	left: 33%;
+	color: #65b9dc;
+}
+.edi_menu{
+	left: 0px;
+	color: #ff9b00;
+}
+.main_menu_editor.add_menu{
+	background-color: #65b9dc;
+	color: #fff;
+	position: absolute;
+	right: 0px;
+	top: 0px;
+}
+.memu_content_sub_menu{
+	min-height: 100px;
+}
+.m_content{
+	display: none;
+}

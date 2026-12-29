@@ -1,0 +1,29 @@
+{% extends '@EasyAdmin/page/content.html.twig' %}
+{% block configured_stylesheets %}
+  {{ parent() }}
+  <link rel="stylesheet" href="{{ asset('custom-bo/js/biblio/toastr/css/toastr.min.css') }}?v={{versioning}}" />
+  <link rel="stylesheet" href="{{ asset('custom-bo/css/menu/index-menu.css') }}?v={{versioning}}" />
+{% endblock %}
+
+{% block configured_javascripts %}
+  {{ parent() }}
+  <script src="{{ asset('bundles/fosjsrouting/js/router.js') }}?v={{versioning}}"></script>
+  <script src="{{ path('fos_js_routing_js', { callback: 'fos.Router.setData' }) }}?v={{versioning}}"></script>
+  <script src="{{ asset('custom-bo/js/biblio/toastr/js/toastr.min.js') }}?v={{versioning}}"></script>
+  <script src="{{ asset('custom-bo/js/biblio/Sortable.min.js') }}?v={{versioning}}"></script>
+  <script src="{{ asset('custom-bo/js/menu/index-menu.js') }}?v={{versioning}}"></script>
+  <script src="{{ asset('custom-bo/js/menu/index-function-menu.js') }}?v={{versioning}}"></script>
+  <script src="{{ asset('custom-bo/js/functions/callApi.js') }}?v={{versioning}}"></script>
+{% endblock %}
+
+{% block main %}
+  <h1>Menu</h1>
+  <div class="x_content menu-content">
+    {% include 'Admin/Menus/include/levelOne.html.twig' with childLevelOne %}
+    {% include 'Admin/Menus/include/levelTwo.html.twig' with childLevelTwo %}
+    {% include 'Admin/Menus/include/levelThree.html.twig' with childLevelThree %}
+    {% include 'Admin/Menus/include/levelFour.html.twig' with childLevelFour %}
+    {% include 'Admin/Menus/include/levelFive.html.twig' with childLevelFive %}
+    {% include 'Admin/Menus/include/levelSix.html.twig' with childLevelSix %}
+  </div>
+{% endblock %}

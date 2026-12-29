@@ -1,0 +1,74 @@
+{% if menuPrincipale %}
+	<nav class="nav-bar">
+		<div class="content-nav">
+			<ul class="list-nav flex">
+				{% for item in menuPrincipale %}
+					<li class="item-nav{% if item.is_active %} active{% endif %}" tabindex="0">
+						{% if item.has_children %}
+							<span class="link-item-nav raleway-bold font-size-12 black text-upp active-mobile">{{ item.label }}</span>
+							<ul class="menu menu-mobile-open{% if item.is_active %} active{% endif %}">
+								{% for childOne in item.children %}
+									<li class="item-menu {% if childOne.has_children %}sub-menu-open{% endif %}" {% if childOne.has_children %} tabindex="0" {% endif %}>
+										{% if childOne.has_children %}
+											<span class="link-item-menu raleway-semibold  font-size-12 black text-upp">{{ childOne.label }}</span>
+											<ul class="sub-menu" >
+												{% for childTwo in childOne.children %}
+													<li class="item-sub-menu has-sub-menu" >
+
+														{% if childTwo.has_children %}
+															<a href="{{ siteUrl ~ childTwo.slug }}.html/" class="link-item-sub-menu open-popup-mobile raleway-semibold font-size-12 blue text-upp">{{ childTwo.label }}</a>
+															<div class="popup-sub-menu">
+																<div class="center-content">
+																	<span class="title-popup close-popup raleway-medium font-size-12 orange text-upp">{{ childTwo.label }}</span>
+																	<div class="menu-popup">
+																		<ul class="items-menu-popup">
+																			{% for childTThree in childTwo.children %}
+																				<li class="item-popup">
+																					{% if childTThree.has_children %}
+																						<span class="open-second-popup item-popup-link block raleway-medium font-size-12 line-height-120 black text-upp">{{ childTThree.label }}</span>
+																						<div class="second-popup-sub-menu">
+																							<div class="center-content">
+																								<span class="title-popup close-popup-5 raleway-medium font-size-12 orange text-upp">{{ childTThree.label }}</span>
+																								<div class="menu-popup">
+																									<div class="items-menu-popup">
+																										{% for childFour in childTThree.children %}
+																											<a href="{{ siteUrl ~ childFour.slug }}.html/" class="item-popup block title-menu-popup raleway-medium font-size-12 line-height-120 black text-upp">{{ childFour.label }}</a>
+																										{% endfor %}
+																									</div>
+																								</div>
+																							</div>
+																						</div>
+																					{% else %}
+																						<a href="{{ siteUrl ~ childTThree.slug }}.html/" class="item-popup-link block raleway-medium font-size-12 line-height-120 black text-upp ">{{ childTThree.label }}</a>
+																					{% endif %}
+																				</li>
+																			{% endfor %}
+																		</ul>
+																	</div>
+																</div>
+															</div>
+														{% else %}
+															<a href="{{ siteUrl ~ childTwo.slug }}.html/" class="link-item-sub-menu raleway-semibold font-size-12 blue text-upp">{{ childTwo.label }}</a>
+														{% endif %}
+													</li>
+													<li class="item-sub-menu "></li>
+												{% endfor %}
+											</ul>
+										{% else %}
+											<a href="{{ siteUrl ~ childOne.slug }}.html/" class="link-item-menu raleway-semibold  font-size-12 black text-upp link-focus">{{ childOne.label }}</a>
+										{% endif %}
+									</li>
+								{% endfor %}
+							</ul>
+						{% else %}
+							<a class="link-item-nav raleway-bold font-size-12 black text-upp active-mobile" href="{{ siteUrl ~ item.slug }}.html/">{{ item.label }}</a>
+						{% endif %}
+					</li>
+				{% endfor %}
+			</ul>
+		</div>
+		{% if is_mobile() %}
+			{{ render(controller('App\\Controller\\Frontend\\SearchController::renderFormSearch', {'positionForm': 'footer'})) }}
+		{% endif %}
+	</nav>
+{% endif %}

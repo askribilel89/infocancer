@@ -1,0 +1,40 @@
+{% if scientificPage.children is not empty %}
+    <div class="open-menu-location">
+        <div class="content-open-menu-location"></div>
+    </div>
+    <div class="popup-menu-location active">
+        <div class="close-popup">
+            <div class="content-close">
+                <span class="line line-one"></span>
+                <span class="line line-two"></span>
+            </div>
+        </div>
+        <div class="content-popup-location">
+            <ul class="list-menu-page">
+                <li class="item-menu-page open-menu active">
+                    <span class="link-item-menu-page text-upp raleway-semibold font-size-12 black">
+                        {{ scientificPage.title }}
+                    </span>
+                    <ul class="sub-menu-page" style=" display:block">
+                        {% for item in scientificPage.children %}
+                            <li class="item-sub-menu-page">
+                                {% if item.has_children %}
+                                    <span class="link-item-sub-menu-page raleway-semibold font-size-12 black">{{ item.label }}</span>
+                                    <ul class="sub-menu-page-5">
+                                        {% for itemTwo in item.children %}
+                                            <li class="item-sub-menu-page-5">
+                                                <a href="{{ siteUrl ~ itemTwo.slug }}.html/" class="link-item-sub-menu-page-5 link-is-active raleway-semibold font-size-12 black text-upp">{{ itemTwo.label }}</a>
+                                            </li>
+                                        {% endfor %}
+                                    </ul>
+                                {% else %}
+                                    <a href="{{ siteUrl ~ item.slug }}.html/" class="link-item-sub-menu-page link-is-active raleway-semibold font-size-12 black">{{ item.label }}</a>
+                                {% endif %}
+                            </li>
+                        {% endfor %}
+                    </ul>
+                </li>
+            </ul>
+        </div>
+    </div>
+{% endif %}

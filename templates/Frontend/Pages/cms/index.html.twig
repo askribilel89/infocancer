@@ -1,0 +1,37 @@
+{% extends 'Frontend/_layouts.html.twig' %}
+
+{% block title %}{% if page.metaTitle is not null %}{{ page.metaTitle|raw }}{% endif %}{% endblock %}
+{% block canonical %}{{ siteUrl }}/cms/{{ slug }}{% endblock %}
+{% block description %}{% if page.metaDescription is not null %}{{ page.metaDescription|raw }}{% endif %}{% endblock %}
+{% block OgTitle %}{% if page.metaTitle is not null %}{{ page.metaTitle|raw }}{% endif %}{% endblock %}
+{% block OgDescription %}{% if page.metaDescription is not null %}{{ page.metaDescription|raw }}{% endif %}{% endblock %}
+{% block imageSeo %}{% if page.pathImage %}{{ page.pathImage }}{% else %}{{siteUrl}}uploads/images/img/LOCALISATIONS/IMAGE-HOME-INFOCANCER.png{% endif %}{% endblock %}
+{% block publishedTime %}
+{% if page.updatedAt is not null %}{{ page.updatedAt |date('Y-m-d\\TH:i:sP') }}{% else %}{{ page.createdAt |date('Y-m-d\\TH:i:sP') }}{% endif %}{% endblock %}
+{% block modifiedTime %}{% if page.updatedAt is not null %}{{ page.updatedAt |date('Y-m-d\\TH:i:sP') }}{% else %}{{ page.createdAt |date('Y-m-d\\TH:i:sP') }}{% endif %}{% endblock %}
+{% block content %}
+{% if app.user %}
+	{% include 'Frontend/generale/__button_edit_page.html.twig' %}
+{% endif %}
+
+<section class="page-single">
+    <div class="center-content">
+        <div class="body-single flex content-space-between">
+            <div class="content-single-left"></div>
+            <div class="content-single-right">
+                <div class="editor">
+                    <div class="content-editor">
+                        <h1>{{ page.libelle }}</h1>
+                        {% for content in page.contents %}
+                            <h2>{{ content.title }}</h2>
+                            {{ content.text|raw }}
+                            &nbsp;
+                        {% endfor %}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
+

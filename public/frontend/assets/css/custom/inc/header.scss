@@ -1,0 +1,885 @@
+#header {
+    padding-top: 40px;
+
+    &.skiplinks-active {
+        .header-top {
+            top: 50px;
+            @include transitions;
+
+        }
+
+        .logo {
+            margin: 70px auto 0;
+        }
+    }
+
+    .header-top {
+        position: fixed;
+        width: 100%;
+        top: 0;
+        z-index: 4;
+        @include transitions;
+
+
+
+        .header-border {
+            .burger {
+                display: none;
+            }
+
+            .contact {
+                line-height: 1.2;
+                letter-spacing: 2px;
+
+                .text-contact {
+                    @include transitions;
+
+                    &:hover {
+                        color: $black;
+                        @include transitions;
+                    }
+
+
+                }
+
+
+                &.focus-visible,
+                &:focus-within:focus-visible {
+                    .text-contact {
+                        outline: 2px solid $white !important;
+                        outline-offset: 4px !important;
+                    }
+                }
+
+            }
+
+            .search {
+                width: auto;
+                max-width: auto;
+                @include transitions;
+
+
+
+                .loop-search {
+                    margin-left: auto;
+                    cursor: pointer;
+                    @include transitions;
+
+                    &.focus-visible,
+                    &:focus-within:focus-visible {
+                        outline: 2px solid $white !important;
+                        outline-offset: 1px !important;
+                    }
+
+                    .triangle {
+                        width: 8px;
+                        height: 10px;
+                        background-image: url('../inc/img/triangle.svg');
+                        background-repeat: no-repeat;
+                        background-position: center;
+                        background-size: cover;
+                        margin-right: 20px;
+                        @include transitions;
+                    }
+
+                    .loop {
+                        width: 20px;
+                        height: 20px;
+                        background-image: url('../inc/img/loop.svg');
+                        background-repeat: no-repeat;
+                        background-position: center;
+                        background-size: cover;
+                        @include transitions;
+                    }
+                }
+
+                .form-search {
+                    width: 0px;
+                    margin-left: 0;
+                    @include transitions;
+
+                    .input-text-search {
+                        width: 0%;
+                        border: none;
+                        padding: 0;
+                        @include transitions;
+                        display: none;
+
+                        &.user-is-tabbing {
+                            outline: 2px solid $white !important;
+                            outline-offset: 4px !important;
+                        }
+                    }
+
+                    .submit-search {
+                        border: none;
+                        font-size: 0;
+                        display: none;
+
+                        padding: 0;
+                        @include transitions;
+
+                        &.user-is-tabbing {
+                            outline: 2px solid $white !important;
+                            outline-offset: 1px !important;
+                        }
+                    }
+                }
+
+                &.active {
+                    @include transitions;
+                    background-color: $blue;
+                    max-width: 550px;
+                    width: 100%;
+                    margin-right: -25px;
+
+                    .loop-search {
+                        padding: 0 10px;
+
+                        .triangle {
+                            visibility: hidden;
+                            opacity: 0;
+                            margin-right: 0;
+                            display: none;
+                            @include transitions;
+                        }
+
+                        .loop {
+                            background-image: url('../inc/img/loop-black.svg');
+                            padding: 0 10px;
+                            @include transitions;
+                        }
+                    }
+
+                    .form-search {
+                        width: 100%;
+                        margin-left: 20px;
+                        @include transitions;
+
+                        .input-text-search {
+                            width: 100%;
+                            border: none;
+                            font-size: 17px;
+                            @include transitions;
+                            display: block;
+                        }
+
+                        .submit-search {
+                            border: none;
+                            font-size: 17px;
+                            cursor: pointer;
+                            padding: 0 10px;
+                            @include transitions;
+                            display: block;
+
+                        }
+                    }
+                }
+
+            }
+        }
+    }
+
+    .logo {
+        width: 100%;
+        max-width: 250px;
+        margin: 20px auto 0;
+
+        .image {
+            width: 100%;
+            height: 100%;
+
+            &.focus-visible,
+            &:focus-within:focus-visible {
+                outline: 2px solid $orange !important;
+                outline-offset: 4px !important;
+            }
+
+        }
+
+
+    }
+
+    .nav-bar {
+        margin-top: 35px;
+        padding: 0 15px;
+        z-index: 2;
+        position: relative;
+
+        .content-nav {
+            .list-nav {
+                width: 100%;
+                max-width: 1010px;
+                margin: 0 auto;
+
+                .item-nav {
+                    list-style: none;
+                    margin-left: 40px;
+                    // overflow: hidden;
+                    width: max-content;
+                    @include transitions;
+
+                    &:first-child {
+                        margin-left: 0;
+                    }
+
+                    .link-item-nav {
+                        display: block;
+                        cursor: pointer;
+                        // white-space: nowrap;
+                        letter-spacing: 2px;
+                        line-height: 1.2;
+                        width: 100%;
+                        @include transitions;
+
+                        &::after {
+                            content: '';
+                            width: 0%;
+                            height: 2px;
+                            background-color: $black;
+                            display: block;
+                            visibility: hidden;
+                            opacity: 0;
+                            @include transitions;
+                        }
+                    }
+
+                    // Menu
+                    .menu {
+                        display: none;
+                        position: absolute;
+                        left: 0;
+                        background-color: $white;
+                        width: 100%;
+                        visibility: hidden;
+                        opacity: 0;
+                        box-shadow: 0px 4px 4px rgba(0, 0, 0, 0.25);
+                        height: 0;
+
+                        .item-menu:first-child {
+                            border-top: none;
+                        }
+
+                        .item-menu:last-child {
+                            border-bottom: none;
+                        }
+
+                        .item-menu {
+                            // border-top: 1px solid $grey;
+                            border-bottom: 1px solid $grey;
+                            max-width: 1010px;
+                            width: 100%;
+                            margin: 0 auto;
+                            // overflow: hidden;
+                            @include transitions;
+
+                            .link-item-menu {
+                                display: block;
+                                padding: 8px 15px;
+                                width: 100%;
+                                @include transitions;
+
+                                &.active {
+                                    color: $white;
+                                    background-color: $blue;
+                                }
+
+
+                            }
+
+                            &.active {
+                                @include transitions;
+
+                                .sub-menu {
+                                    // margin-top: 5px;
+                                    // margin-bottom: 5px;
+                                    opacity: 1;
+                                    visibility: visible;
+                                    height: auto;
+                                    @include transitions;
+                                }
+                            }
+
+                            &.focus-visible-outline {
+                                outline: 2px solid $orange !important;
+
+                            }
+
+                            &:focus-visible,
+                            &:focus-within:focus-visible {
+                                outline: 2px solid $orange !important;
+                            }
+
+                            @media (min-width:1024px) {
+                                &:hover {
+                                    cursor: pointer;
+                                    @include transitions;
+
+                                    .link-item-menu {
+                                        color: $white;
+                                        background-color: $blue;
+                                        @include transitions;
+                                    }
+                                }
+                            }
+
+
+
+
+                            .sub-menu {
+                                visibility: hidden;
+                                opacity: 0;
+                                height: 0px;
+                                @include transitions;
+
+                                .item-sub-menu:first-child {
+                                    border-top: none;
+                                }
+
+                                .item-sub-menu:last-child {
+                                    border-bottom: none;
+                                }
+
+                                .item-sub-menu {
+                                    // border-top: 1px solid $grey;
+                                    border-bottom: 1px solid $grey;
+                                    @include transitions;
+
+
+
+                                    .link-item-sub-menu {
+                                        margin-left: 35px;
+                                        padding: 8px 0;
+
+                                        &:after {
+                                            width: 5px;
+                                            height: 10px;
+                                            content: '';
+                                            background-image: url('../inc/img/arrow-right.svg');
+                                            background-position: center;
+                                            background-repeat: no-repeat;
+                                            background-size: cover;
+                                            color: $orange;
+                                            display: inline-flex;
+                                            margin-left: 27px;
+                                            visibility: hidden;
+                                            opacity: 0;
+                                            @include transitions;
+                                        }
+
+                                        &:focus-visible,
+                                        &:focus-within:focus-visible {
+                                            outline: 2px solid $orange !important;
+                                        }
+                                    }
+
+                                    .popup-sub-menu {
+                                        display: none;
+                                    }
+
+                                    @media (min-width:1024px) {
+                                        &:hover {
+                                            cursor: pointer;
+                                            @include transitions;
+
+                                            .link-item-sub-menu {
+                                                color: $orange;
+                                                @include transitions;
+
+                                                &:after {
+                                                    visibility: visible;
+                                                    opacity: 1;
+                                                    @include transitions;
+                                                }
+                                            }
+                                        }
+                                    }
+
+
+                                }
+                            }
+
+
+                        }
+                    }
+
+                    // hover Item nav
+                    @media (min-width:1024px) {
+
+                        &:hover,
+                        &.active-focus {
+                            .link-item-nav {
+                                color: $black;
+                                @include transitions;
+
+                                &::after {
+                                    width: 110%;
+                                    visibility: visible;
+                                    opacity: 1;
+                                    @include transitions;
+                                }
+                            }
+
+                            .menu {
+                                display: block;
+                                opacity: 1;
+                                z-index: 1;
+                                visibility: visible;
+                                padding: 22px 15px;
+                                height: auto;
+                                @include transitions;
+                            }
+                        }
+                    }
+
+                    // Active Item nav
+                    &.active {
+                        .link-item-nav {
+                            color: $orange;
+                            /*  &::after {
+                                content: '';
+                                width: 110%;
+                                height: 2px;
+                                background-color: $orange;
+                                display: block;
+                                opacity: 1;
+                                visibility: visible;
+                            } */
+                        }
+                    }
+
+                    &:focus-visible,
+                    &:focus-within:focus-visible {
+                        outline: 2px solid $orange !important;
+                        outline-offset: 4px !important;
+                    }
+                }
+            }
+        }
+
+        .search-mobile {
+            display: none;
+        }
+    }
+}
+
+@media (max-width:1023px) {
+    #header {
+        .header-border {
+            align-items: center;
+
+            .burger {
+                display: block !important;
+                margin-left: 0;
+                max-width: 14px;
+                width: 100%;
+                @include transitions;
+
+                .line {
+                    display: block;
+                    margin-top: 2px;
+                    width: 100%;
+                    height: 2px;
+                    @include transitions;
+
+                    &.line-one {}
+
+                    &.line-two {}
+
+                    &.line-three {}
+                }
+
+                &.active {
+                    @include transitions;
+
+                    .line-one {
+                        transform: rotate(45deg) translateX(0);
+                        margin-top: 2px;
+                        @include transitions;
+                    }
+
+                    .line-two {
+                        display: none;
+                    }
+
+                    .line-three {
+                        transform: rotate(-45deg) translateX(0);
+                        margin-top: -2px;
+                        @include transitions;
+                    }
+                }
+            }
+
+            .contact {
+                float: right;
+            }
+
+            .search {
+                display: none;
+            }
+        }
+
+        .nav-bar {
+            display: none;
+            position: fixed;
+            top: 4px;
+            bottom: 0;
+            background-color: $white;
+            width: 100%;
+            padding: 0 0;
+
+            &::after {
+                background-image: linear-gradient(to right, rgba(255, 255, 255, 0.65), rgb(255, 255, 255));
+                display: block;
+                content: " ";
+                filter: blur(0.2rem);
+                height: 2.5rem;
+                right: -4px;
+                pointer-events: none;
+                position: absolute;
+                top: 15px;
+                width: 3.5rem;
+            }
+
+            .content-nav {
+                width: 100%;
+                overflow-x: scroll;
+                padding: 15px 0;
+
+                .list-nav {
+                    .item-nav:last-child {
+                        border-right: none;
+                    }
+
+                    .item-nav {
+                        border: 1px solid $grey-light;
+                        margin-left: 0;
+                        padding: 10px 20px;
+                        border-left: none;
+
+                        .link-item-nav {
+                            white-space: nowrap;
+                            width: auto;
+
+                            &:after {
+                                width: 100% !important;
+                                background-color: $black !important;
+                            }
+                        }
+
+                        .menu {
+                            display: block;
+                            box-shadow: none;
+                            visibility: hidden;
+                            opacity: 0;
+                            border-top: none;
+                            // padding: 70px 10px;
+                            padding: 16px 10px;
+                            top: 57px;
+
+                            &.active {
+                                visibility: visible;
+                                opacity: 1;
+                                z-index: 1;
+                                background-color: $white;
+                                height: 100vh;
+                            }
+
+                            &.menu-mobile-open {
+                                visibility: visible;
+                                opacity: 1;
+                                overflow: auto;
+                                padding-bottom: 110px;
+                                height: 100%;
+                            }
+
+                            .item-menu {
+                                padding: 0 0;
+                                border-top: none;
+
+                                // border-bottom: 0;
+                                .link-item-menu {
+                                    padding: 10px 10px 2px !important;
+                                    width: max-content;
+                                    font-size: 11px;
+                                    letter-spacing: 3px;
+                                    line-height: 1.9;
+                                    display: table-cell;
+
+                                    &::after {
+                                        content: "";
+                                        width: 100%;
+                                        height: 2px;
+                                        background-color: transparent;
+                                        display: block;
+                                    }
+                                }
+
+                                .sub-menu {
+                                    .item-sub-menu {
+                                        border-top: 0;
+                                        border-bottom: 0;
+
+                                        .link-item-sub-menu {
+                                            color: $orange;
+                                            letter-spacing: 3px;
+                                            line-height: 1.9;
+                                            padding-top: 0;
+                                            display: block;
+                                            // padding-bottom: 0;
+                                        }
+
+                                        &.has-sub-menu {
+                                            .link-item-sub-menu {
+                                                &:after {
+                                                    visibility: visible;
+                                                    opacity: 1;
+                                                    @include transitions;
+                                                }
+                                            }
+                                        }
+
+                                        .popup-sub-menu {
+                                            display: block;
+                                            position: absolute;
+                                            min-height: 100vh;
+                                            width: auto;
+                                            background-color: $white;
+                                            left: 0;
+                                            bottom: 0;
+                                            top: 0;
+                                            right: 30px;
+                                            -webkit-box-shadow: 26px 6px 24px -24px rgba(0, 0, 0, 0.1);
+                                            -moz-box-shadow: 26px 6px 24px -24px rgba(0, 0, 0, 0.1);
+                                            box-shadow: 26px 6px 24px -24px rgba(0, 0, 0, 0.1);
+                                            transform: translateX(-110%);
+                                            transition: all 0.5s;
+
+                                            .title-popup {
+                                                display: block;
+                                                margin-top: 25px;
+                                                margin-left: 0;
+                                                cursor: pointer;
+
+                                                &::before {
+                                                    width: 5px;
+                                                    height: 10px;
+                                                    content: '';
+                                                    background-image: url('../inc/img/arrow-right.svg');
+                                                    background-position: center;
+                                                    background-repeat: no-repeat;
+                                                    background-size: cover;
+                                                    transform: rotate(180deg);
+                                                    color: $orange;
+                                                    display: inline-flex;
+                                                    margin-right: 15px;
+                                                    @include transitions;
+                                                }
+                                            }
+
+                                            .menu-popup {
+                                                padding-top: 35px;
+                                                // padding-bottom: 115px;
+                                                // min-height: 100vh;
+                                                margin-right: -15px;
+                                                -webkit-box-shadow: 26px 6px 24px -24px rgba(0, 0, 0, 0.3);
+                                                -moz-box-shadow: 26px 6px 24px -24px rgba(0, 0, 0, 0.3);
+                                                box-shadow: 26px 6px 24px -24px rgba(0, 0, 0, 0.3);
+
+                                                .items-menu-popup {
+                                                    padding-right: 15px;
+                                                    padding-bottom: 135px;
+                                                    overflow: scroll;
+
+                                                    .item-popup:first-child {
+                                                        border-top: none;
+                                                    }
+
+                                                    .item-popup:last-child {
+                                                        border-bottom: none;
+                                                    }
+
+                                                    .item-popup {
+                                                        padding: 15px 0;
+                                                        border-top: 1px solid $grey-light;
+                                                        border-bottom: 1px solid $grey-light;
+
+                                                        .title-menu-popup {
+                                                            letter-spacing: 2px;
+                                                        }
+                                                    }
+                                                }
+                                            }
+
+                                            &.active {
+                                                transform: translateX(0);
+                                                transition: all 0.5s;
+                                            }
+                                        }
+                                    }
+                                }
+
+                                &.active {
+                                    .link-item-menu {
+                                        background: transparent !important;
+                                        color: $orange;
+
+                                        &::after {
+                                            background-color: $orange;
+                                        }
+                                    }
+
+                                    .sub-menu {
+                                        visibility: visible;
+                                        opacity: 1;
+                                        height: auto;
+                                        margin-top: 10px;
+                                    }
+                                }
+                            }
+                        }
+
+                        &.active {
+                            .link-item-nav {
+                                color: $black;
+
+                                &::after {
+                                    content: '';
+                                    width: 110%;
+                                    height: 2px;
+                                    background-color: $black;
+                                    display: block;
+                                    opacity: 1;
+                                    visibility: visible;
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+
+            &.active {
+                display: block;
+                @include transitions;
+
+                .content-nav {
+                    .list-nav {
+                        .item-nav {
+                            .link-item-nav {
+                                white-space: nowrap;
+                            }
+                        }
+                    }
+                }
+            }
+
+            .search-mobile {
+                display: flex;
+                width: 100%;
+                max-width: 100%;
+                @include transitions;
+                position: absolute;
+                bottom: 0;
+                z-index: 3;
+
+                .loop-search {
+                    margin-left: auto;
+                    cursor: pointer;
+                    @include transitions;
+
+                    .triangle {
+                        width: 8px;
+                        height: 10px;
+                        background-image: url('../inc/img/triangle.svg');
+                        background-repeat: no-repeat;
+                        background-position: center;
+                        background-size: cover;
+                        margin-right: 20px;
+                        @include transitions;
+                    }
+
+                    .loop {
+                        width: 20px;
+                        height: 20px;
+                        background-image: url('../inc/img/loop.svg');
+                        background-repeat: no-repeat;
+                        background-position: center;
+                        background-size: cover;
+                        @include transitions;
+                    }
+                }
+
+                .form-search {
+                    width: 0px;
+                    margin-left: 0;
+                    @include transitions;
+
+                    .input-text-search {
+                        width: 0%;
+                        border: none;
+                        padding: 0;
+                        @include transitions;
+                    }
+
+                    .submit-search {
+                        border: none;
+                        font-size: 0;
+                        padding: 0;
+                        @include transitions;
+                    }
+                }
+
+                &.active {
+                    @include transitions;
+                    background-color: $blue;
+                    max-width: 100%;
+                    width: 100%;
+
+                    .loop-search {
+                        .triangle {
+                            visibility: hidden;
+                            opacity: 0;
+                            margin-right: 0;
+                            display: none;
+                            @include transitions;
+                        }
+
+                        .loop {
+                            background-image: url('../inc/img/loop-black.svg');
+                            @include transitions;
+                        }
+                    }
+
+                    .form-search {
+                        width: 100%;
+                        margin-left: 20px;
+                        @include transitions;
+
+                        .input-text-search {
+                            width: 100%;
+                            border: none;
+                            font-size: 17px;
+                            @include transitions;
+                        }
+
+                        .submit-search {
+                            border: none;
+                            font-size: 17px;
+                            cursor: pointer;
+                            @include transitions;
+                        }
+                    }
+                }
+            }
+        }
+
+        &.active {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            z-index: 99;
+        }
+    }
+}

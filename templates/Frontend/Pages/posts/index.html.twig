@@ -1,0 +1,49 @@
+{% extends 'Frontend/_layouts.html.twig' %}
+{% block canonical %}{{ siteUrl ~ scientificPage.canonicalUrl }}.html/{% endblock %}
+{% block schemaAricle %}
+	{{ render(controller('App\\Controller\\Frontend\\SchemaOrgController::generateScriptSchemaOrgOfArticle', { 'scientificPage': scientificPage })) }}
+{% endblock %}
+{% block title %}{% if scientificPage.metaTitle is not null %}{{ scientificPage.metaTitle|raw }}{% endif %}{% endblock %}
+{% block description %}{% if scientificPage.metaDescription is not null %}{{ scientificPage.metaDescription|raw }}{% endif %}{% endblock %}
+{% block OgTitle %}{% if scientificPage.metaTitle is not null %}{{ scientificPage.metaTitle|raw }}{% endif %}{% endblock %}
+{% block OgAuthor %}
+	<meta name="author" content="Dr Bernard Poletto - ARCAGY-GINECO">
+{% endblock %}
+{% block OgDescription %}{% if scientificPage.metaDescription is not null %}{{ scientificPage.metaDescription|raw }}{% endif %}{% endblock %}
+{% block imageSeo %}
+	{% if scientificPage.ogImage %}
+		{{ scientificPage.ogImage }}
+	{% else %}
+		{{siteUrl}}uploads/images/img/LOCALISATIONS/IMAGE-HOME-INFOCANCER.png
+	{% endif %}
+{% endblock %}
+{% block publishedTime %}
+	{% if scientificPage.publishDate is not null %}
+		{{ scientificPage.publishDate |date('Y-m-d\\TH:i:sP') }}
+	{% endif %}
+{% endblock %}
+{% block modifiedTime %}
+	{% if scientificPage.publishDate is not null %}
+		{{ scientificPage.publishDate |date('Y-m-d\\TH:i:sP') }}
+	{% endif %}
+{% endblock %}
+{% block jsonld %}
+	{% if scientificPage.showBlocFaq %}
+		{% include 'Frontend/Pages/posts/block-faq/jsonld.html.twig' %}
+	{% endif %}
+{% endblock %}
+{% block content %}
+	{% include 'Frontend/Pages/posts/breadcrumb.html.twig' %}
+	{% include 'Frontend/Pages/posts/popup-mobile.html.twig' %}
+
+	{% if app.user %}
+		{% include 'Frontend/generale/__button_edit_page.html.twig' %}
+	{% endif %}
+
+	{% if scientificPage.paragraphes is not empty %}
+		{% include 'Frontend/Pages/posts/page-content/index.html.twig' %}
+	{% else %}
+		{% include 'Frontend/Pages/posts/page-portail/index.html.twig' %}
+		{% include 'Frontend/generale/last-posts.html.twig' %}
+	{% endif %}
+{% endblock %}

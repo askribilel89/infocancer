@@ -1,0 +1,50 @@
+<div class="first box-pages childrenLevelOne level-1">
+  <div class="childrebLevelOne-pages" id="childrebLevelOne-pages">
+    {% for child in Menus['childLevelOne'] %}
+      {% set classOffline = '' %}
+      {% if child.online == 0 %}
+        {% set classOffline = 'page-offline' %}
+      {% endif %}
+      <div class="box-page {{ classOffline }}" data-id="{{ child.id }}" data-level="1">
+        <div class=" title-page title-page {{ child.id }}">{{ child.libelle }}</div>
+        <input type="hidden" class="order-menu" data-id="{{ child.id }}" data-level="1" value="{{ child.ordre }}" />
+        <div class="icon-actions">
+          <div class="dropdown-actions">
+            <button class="dropbtn-actions"><i class="fa-solid fa-gear color-white"></i></button>
+            <div class="dropdown-content-actions">
+              {% if is_granted('ROLE_ADMIN') %}
+                <a class="duplicate-item">
+                  <i class="fa fa-copy"></i>
+                  Dupliquer
+                </a>
+              {% endif %}
+              <a href="{{siteUrl}}/{{child.slug }}.html/" target="_blank" rel="noopener noreferrer">
+                <i class="fa fa-eye"></i>
+                Détail
+              </a>
+              <a href="{{ child.routerEditMenu }}" target="_blank" rel="noopener noreferrer" >
+                <i class="fa fa-edit"></i>
+                Modifier
+              </a>
+              <a class="remove-page">
+                <i class="fa fa-trash"></i>
+                Supprimer
+              </a>
+              <a class="changeStatus">
+                <i class="fa fa-lock"></i>
+                Change Status
+              </a>
+              <a class="get-children" data-parentid="{{child.id}}">
+                <i class="fa fa-chevron-right"></i>
+                Sous menu
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    {% endfor %}
+  </div>
+  <div class="btn-add-new-pages" data-input-parentId="0">
+    <a class="link-btn-add btn-add-new"  data-parentid="0" data-level="1" type="button" data-bs-toggle="modal" >Ajouter un élement</a>
+  </div>
+</div>

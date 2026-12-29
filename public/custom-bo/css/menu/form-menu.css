@@ -1,0 +1,37 @@
+/* start tabs seo */
+
+div#Page_metas,
+div#Page_banner {
+/*     margin-top: -40px;
+ */}
+
+
+/* start sorttable */
+
+.ghost {
+    opacity: 0.5;
+    background: #66b8dc;
+    cursor: move;
+}
+
+.preview-image-media {
+    display: flex;
+    flex-direction: column;
+}
+
+.btn-delete {
+    cursor: pointer;
+    margin-top: 15px;
+}
+
+.btn-generate-faq {
+    margin: 0 0 16px 0;
+}
+
+.btn-generate-faq[disabled] {
+    opacity: 0.7;
+    cursor: wait;
+}
+
+
+/* end sorttable */
